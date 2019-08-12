@@ -1,0 +1,19 @@
+diff a/partials/clients/block_meeting.html b/partials/clients/block_meeting.html	(rejected hunks)
+@@ -26,10 +26,13 @@
+             
+             <div class="field">
+                 <select ng-change="update()" ng-disabled="locked || (status === 'invalid' && !client.selectedSlot) || !meeting_options.must_confirm" class="form-control input-sm" ng-model="meeting_options.telephone_preference_choice">                
+-                    <option value="">- {{t('select-preference-number')}} -</option>
+-                    <option value="phone1" ng-show="isValidPhoneNumber(client.phone1)">{{t('home:')}} {{client.phone1}}</option>
+-                    <option value="phone2" ng-show="isValidPhoneNumber(client.phone2)">{{t('office:')}} {{client.phone2}}</option>
+-                    <option value="phone3" ng-show="isValidPhoneNumber(client.phone3)">{{t('mobile:')}} {{client.phone3}}</option>
++                    <option value="">* {{t('select-preference-number')}} *</option>
++                    <!-- ibm -->
++                    <option value="phone1" ng-show="isValidPhoneNumber(client.phone1)">Tél {{t('home:')}} {{client.phone1}}</option>
++                    <option value="phone2" ng-show="isValidPhoneNumber(client.phone2)">Tél {{t('office:')}} {{client.phone2}}</option>
++                    <option value="phone3" ng-show="isValidPhoneNumber(client.phone3)">Tél {{t('mobile:')}} {{client.phone3}}</option>
++                    <option value="sms" ng-show="true">SMS</option>
++                    <option value="email" ng-show="true">Email</option>
+                     <option value="other">&gt; {{t('other-number')}}</option>
+                 </select>
+             </div>

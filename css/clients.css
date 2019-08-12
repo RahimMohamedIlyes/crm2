@@ -1,0 +1,923 @@
+#print_client i {margin: 0px;}
+#print_client,
+#client_print {
+    display: none;
+}
+html.clients #print_client {
+    display: block;
+}
+@media print {
+    html.clients #header,
+    html.clients #footer,
+    html.clients #clientNavigation,
+    html.clients #clientInfos,
+    html.clients #clientDetails {
+      display: none;
+    }
+    #client_print {
+      display: block;
+    }
+}
+
+
+
+/**
+ * NAVIGATION
+ */
+#clientContainer .navbar {
+  box-shadow: none;
+  border: 0px;
+}
+#clientNavSections {width: 100%;}
+#clientNavSections li {
+  text-align: center;
+  border: #eee solid 1px;
+  border-left: 0px;
+}
+#clientNavSections li:last-child {
+  border-right: 0px;
+}
+#clientNavSections li.active a {
+  background: white;
+  box-shadow: none;
+  color: #2d6ca2; 
+  font-weight: bold;
+}
+#clientNavSections li.active {
+  border-bottom-color: white;
+}
+#clientNavigation {
+  background-color: white;
+}
+#clientNavigation.affix {
+  top: 0px;
+  right: 0px;
+  width: 100%;
+  margin: 0px;
+  z-index: 10;
+}
+#clientContainer.is_affixed #clientNavSections li.active {
+  border-bottom: #ddd solid 1px;
+}
+#clientContainer h2 {
+  margin-top: 15px;
+}
+#clientContainer h2.first {
+  margin-top: 0px;
+}
+#clientContainer .row.title h2 {
+  margin-top: 0px;
+}
+#clientContainer .box:last-child {
+  margin-bottom: 0px;
+}
+
+/**
+ *   SIDEBAR FIXED
+ */
+#clientContainer.is_affixed #clientInfos {
+  position: fixed;
+  top: 52px;
+  z-index: 10;
+}
+#clientContainer.is_affixed #clientDetails {
+  float: right;
+  margin-top: 52px;
+}
+
+#clientContainer .row.navigation .left a {
+  display: block;
+  padding: 15px;
+  text-align: center;
+}
+#clientContainer .row.navigation .right button {
+  display: inline-block;
+  float: left;
+  padding: 15px;
+  width: 50%;
+}
+#clientInfos {
+  padding: 0px 30px 30px 30px;
+}
+#clientDetails {
+  padding: 0px 30px 30px 30px;
+}
+#clientContainer .navbar {margin-bottom: 0px;}
+#clientInfos,
+#clientDetails {
+  padding-top: 30px;
+}
+#clientInfos {
+  background-color: #f6f6f6;
+  border-radius: 0px 0px 15px 0px;
+  box-shadow: 0px 10px 10px -10px rgba(0, 0, 0, 0.5);
+}
+#clientInfos .row {
+  background-color: transparent;
+}
+
+/**
+ *   CLIENT INFOS
+ */
+#clientInfos .infos input[type="text"] {
+  margin-bottom: 5px;
+}
+#clientInfos .infos .col-sm-8 {
+  padding-left: 5px !important;
+}
+#clientInfos .footer {
+  margin-top: 15px;
+}
+#clientInfos .footer .actions .col-sm-6:first-child {
+  padding-right: 7.5px;
+}
+#clientInfos .footer .actions .col-sm-6:last-child {
+  padding-left: 7.5px;
+}
+#clientInfos .footer .actions button,
+#clientInfos .footer .actions a {
+  width: 100%;
+  padding-top: 4px;
+}
+#clientInfos .footer .actions {
+  margin-bottom: 15px;
+}
+#clientInfos .infos .middle {
+  margin: 10px 0px;
+}
+#clientInfos .infos {
+  margin-bottom: 15px;
+}
+
+#clientInfos .infos input[type="text"],
+#clientInfos .infos select {
+  font-size: 1.2em;
+  line-height: 1.2em;
+}
+#clientInfos .consent_postal,
+#clientInfos .consent_email {
+  color: red;
+}
+#clientInfos .consent_postal:focus,
+#clientInfos .consent_email:focus {
+  outline: 0;
+}
+#clientInfos .consent_postal.accept,
+#clientInfos .consent_email.accept {
+  color: green;
+}
+#clientInfos .consent_postal.unknown,
+#clientInfos .consent_email.unknown {
+  color: gray !important;
+}
+#clientInfos .consent_email i {
+  font-size: 1.2em;
+  font-weight: bold;
+  margin-top: -2px;
+}
+#clientInfos .infos .input-group input[type="text"] {
+    margin-bottom: 0;    
+}
+#clientInfos .infos .input-group {
+    margin-bottom: 5px;
+}
+
+#clientDetails .meeting:not(.locked) table tr.highlight:not(.locked),
+#clientDetails .meeting:not(.locked) table tr:hover:not(.locked) {
+  border-left: #3e8f3e solid 1px;
+  border-right: #3e8f3e solid 1px;
+}
+#clientDetails .meeting:not(.locked) table tr.highlight:not(.locked) td,
+#clientDetails .meeting:not(.locked) table tr:hover:not(.locked) td {
+  border: #3e8f3e solid 1px !important;
+  border-right: 0px !important;
+  border-left: 0px !important;
+}
+#clientDetails .meeting:not(.locked) table tr:not(.locked) td.outside,
+#clientDetails .meeting:not(.locked) table tr:hover:not(.locked) td.outside {
+  background-color: transparent !important;
+}
+
+.box.memo table tfoot td {
+  padding: 5px 0px;
+}
+#clientDetails .memo .see_all {text-align: right;}
+.memo input{
+  border-radius: 5px 0px 0px 5px;
+}
+.memo button {
+  border-radius: 0px 5px 5px 0px;
+}
+#clientDetails .box.memo tbody {
+  border: #428bca solid 3px;
+}
+#clientDetails .box.calls_history .see_all {
+  text-align: right;
+  margin-bottom: -10px;
+}
+.box.car .form-group input[type="text"] {
+  margin-right: 15px;
+  width: 100%;
+}
+.comments textarea {
+  min-height: 100px;
+  resize: none;
+}
+.box.schedule .form-inline label {
+  width: 70px;
+}
+.box.schedule .form-inline input {
+  min-width: 185px;
+}
+.box.schedule .form-inline .form-group {
+  margin-bottom: 15px;
+}
+.box.schedule .form-inline .form-group:last-child {
+  margin-bottom: 0px;
+}
+.box.schedule .link {
+  padding-top: 30px;
+  text-align: center;
+}
+#clientContainer .meeting:not(.locked) table tr:hover:not(.locked) td {
+  cursor: pointer;
+}
+.box.satisfaction .row {
+  margin-bottom: 15px;
+}
+.box.satisfaction .row:last-child {
+  margin-bottom: 0px;
+}
+.box.rating strong {
+  width: 120px;
+  display: inline-block;
+}
+.communications .heading {
+  margin-bottom: 10px;
+  font-weight: bold;
+  padding-bottom: 5px;
+  border-bottom: #ccc solid 1px;
+}
+.communications .heading .annotation,
+.communications .data .annotation {
+  text-align: right;
+}
+.communications .data .ld {
+  margin-top: 4px;
+  text-align: left;
+}
+.communications .heading .annotation {
+  text-align: center;
+}
+.communications .heading .ld {
+    text-align: left;
+}
+.communications .heading .ld span {
+    padding: 0px 4px;
+    display: inline-block;
+}
+.communications .data {
+  margin-bottom: 5px;
+}
+.communications .heading .preference {
+    text-align: right;
+}
+.communications .data .preference {
+    padding-top: 4px;
+    text-align: right;
+}
+#clientInfos .communications button {
+  height: 30px;
+  top: 0px
+}
+#clientInfos .communications input[type="email"],
+#clientInfos .communications input[type="text"],
+#clientInfos .communications input[type="phone"] {
+  font-size: 1.2em;
+}
+
+/**
+ * CALL NUMBER
+ */
+.calls_in_progress {
+  margin-top: 30px;
+}
+.calls_in_progress #clientGetNumber {
+  width: 100%;
+  text-transform: uppercase;
+  font-weight: bold;
+  font-size: 1.5em;
+  border-radius: 5px 5px 0px 0px;
+}
+.calls_in_progress .btn-group {
+  width: 100%;
+}
+.calls_in_progress .btn-group .btn {
+  width: 33.3%;
+  font-size: 12px;
+  border-color: #999;
+}
+.calls_in_progress .btn-group .btn i {
+  font-size: 0.9em;
+}
+.calls_in_progress .btn-group4 .btn {
+  width: 28.333%;
+}
+.calls_in_progress .btn-group4 .btn.unknown {
+    width: 15.1%;
+}
+.calls_in_progress .btn-group .btn:first-child {
+  border-radius: 0px 0px 0px 5px;
+}
+.calls_in_progress .btn-group .btn:last-child {
+  border-radius: 0px 0px 5px 0px;
+}
+#clientCallNumber .message.big {
+  font-size: 2em;
+  border-radius: 0px;
+  padding: 29px 0px 35px;
+  margin-bottom: 0px;
+  border-bottom: 0px;
+  border-top: 0px;
+  border-color: #999;
+  width: calc(100% - 2px);
+}
+#clientCallNumber .message.big i {
+    font-size: 0.8em;
+}
+#clientCallNumber .message.big.bg-success {
+  color: #3e8f3e;
+}
+#clientCallNumber .message.big.bg-danger {
+  color: rgba(255, 0, 0, 0.5);
+}
+#clientCallNumber .message.big.bg-warning {
+  background-color: rgba(255, 165, 0, 0.15);
+  color: orange;
+}
+#clientGetNumber span.smaller {
+  font-size: 0.9em;
+}
+#clientCallNumber .message.big .name {
+  font-size: 0.8em;
+}
+.calls_in_progress .faulty-sheet a {
+    color: inherit;
+}
+.calls_in_progress .faulty-sheet.disabled a {
+    pointer-events: none;   
+    color: #ccc;
+}
+.calls_in_progress .faulty-sheet.active a {  
+    color: green;
+    font-weight: bold;
+}
+.calls_in_progress h3.faulty-sheet  {
+    font-size: 0.9em;
+    top: -36px !important;
+}
+ul.selectors {
+  list-style-type: none;
+  margin: 0px;
+  padding: 0px;
+  
+}
+ul.selectors li {
+  padding: 5px 15px;
+  border: #ccc solid 1px;
+  border-radius: 5px;
+  margin-bottom: 5px;
+  position: relative;
+  cursor: pointer;
+  color: #333;
+}
+ul.selectors li:last-child {
+  margin-bottom: 0px;
+}
+ul.selectors li:hover,
+ul.selectors li.active {
+  color: #333;
+  border-color: #3e8f3e;
+}
+ul.selectors li.active {
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+ul.selectors li.active .icon {
+  font-family: 'Glyphicons Halflings';
+  padding: 5px 0px 0px 9px;
+  color: white;
+  height: 100%;
+}
+ul.selectors li.active.positive {
+  border-color: #3e8f3e;
+  color: #3e8f3e;
+  background-color: rgba(0, 255, 0, 0.1);
+}
+ul.selectors li.active.positive .icon {
+  background-color: #3e8f3e;
+}
+ul.selectors li.active.positive .icon:before {
+  content: "\e013";
+}
+ul.selectors li.active.negative {
+  border-color: #e38d13;
+  color: #e38d13;
+}
+ul.selectors li.active.negative .icon {
+  background-color: #e38d13;
+}
+ul.selectors li.active.negative .icon:before {
+  content: "\e014";
+}
+ul.selectors > li .icon {
+  position: absolute;
+  top: 0px;
+  right: 0px;
+  border-radius: 0px 3px 3px 0px;
+  width: 32px;
+  height: 30px;
+}
+ul.selectors.disabled > li {
+  color: #aaa;
+  background-color: #eee;
+  cursor: default;
+  border-color: #ccc;
+}
+ul.selectors .with-btn-group {
+    padding: 0;
+    border: 0;
+}
+ul.selectors .with-btn-group .btn-group > button {
+    width: auto;
+    background: white;
+    border-color: #ccc;
+    text-align: left;
+    padding: 5px 15px;
+    font-size: 14px;
+}
+ul.selectors .with-btn-group .btn-group > button:hover {
+    border-color: #3e8f3e;
+}
+ul.selectors .with-btn-group .btn-group > button:first-child {
+    border-radius: 5px;
+}
+ul.selectors .with-btn-group .btn-group > button:first-child {
+    width: 100%;
+}
+ul.selectors .with-btn-group .btn-group > button .caret {
+    float: right;
+    margin-top: 9px;
+}
+ul.selectors .with-btn-group.active .btn-group > button .caret {
+    margin-right: 30px;
+}
+ul.selectors.disabled > li.with-btn-group > .btn-group > button {
+    color: #aaa;
+    background-color: #eee;
+    cursor: default;
+    border-color: #ccc;
+    pointer-events: none;
+}
+ul.selectors> li.with-btn-group > .btn-group ul.dropdown-menu {
+    padding: 5px;
+    width: 100%;
+}
+ul.selectors> li.with-btn-group > .btn-group ul.dropdown-menu > li > a:hover {
+    background: transparent !important;
+}
+ul.selectors> li.with-btn-group > .btn-group ul.dropdown-menu > li {
+  padding: 0;
+}
+ul.selectors li.active.positive.with-btn-group > .btn-group > button {
+border-color: #3e8f3e;
+    color: #3e8f3e;
+    background-color: rgba(0, 255, 0, 0.1);
+    font-weight: bold;
+}
+ul.selectors li.active.positive.with-btn-group > .btn-group > button .icon {
+    border-radius: 0;
+}
+
+#clientContainer .satisfaction .answers {
+  float: right;
+  width: auto;
+}
+#clientContainer .satisfaction .answers label {
+  margin-right: 5px;
+}
+#clientContainer .satisfaction .answers label input {
+  margin-right: 5px;
+}
+
+#clientDetails fieldset {
+  margin-top: 15px;
+}
+#clientDetails fieldset.first {
+    margin-top: 0px;
+}
+#clientDetails legend {
+  margin: 0px;
+  border: 0px;
+  width: auto;
+  padding: 0px 15px;
+}
+
+/**
+ * MÉMOS
+ */
+#clientDetails .box.memo .date {
+  width: 200px;
+}
+#clientDetails .box.memo .agent {
+  width: 250px;
+}
+
+/**
+ * POSTPONE
+ */
+#postpone .right {
+  text-align: center;
+  padding-top: 30px;
+}
+#postpone .right table {
+  margin: 0px auto;
+}
+
+/**
+ * MEETING (SLOTS)
+ */
+#clientDetails .selected,
+#clientDetails .selected:hover td.hour {
+  font-weight: bold;
+  border: #3e8f3e solid 1px !important;
+  color: #3e8f3e !important;
+}
+#clientDetails .selected td {
+  border-top: #3e8f3e solid 1px !important;
+  border-bottom: #3e8f3e solid 1px !important;
+  background-color: rgba(0, 255, 0, 0.1) !important;
+}
+#clientDetails .selected td.slot,
+#clientDetails .selected:hover td.slot {
+  background-color: #3e8f3e !important;
+  color: white !important;
+  padding: 0px;
+}
+
+#clientDetails .selected td.slot .icon {
+  font-family: 'Glyphicons Halflings';
+  font-size: 0.8em;
+}
+#clientDetails .selected td.slot .icon:before {
+  content: "\e013";
+}
+#clientDetails .rdv {
+  background-color: rgba(0, 255, 0, 0.1);
+  padding: 5px;
+  border-radius: 5px;
+  margin-top: 10px;
+  border: #3e8f3e solid 1px;
+  color: #3e8f3e;
+  text-align: center;
+  padding-right: 31px;
+}
+#clientDetails .rdv .icon {
+  font-family: 'Glyphicons Halflings';
+  font-size: 0.8em;
+  position: absolute;
+  right: 0px;
+  background-color: #3e8f3e;
+  color: white;
+  padding: 8px 10px;
+  top: 0px;
+  border-radius: 0px 3px 3px 0px;
+}
+#clientDetails .rdv .icon:before {
+  content: "\e013";
+}
+#clientDetails fieldset.meetings_small .rdv {
+  margin-top: 0px;
+}
+#meeting_outbound .row .right {
+  text-align: center;
+  padding-top: 30px;
+}
+#meeting_outbound .row .right table {
+  margin: 0px auto;
+}
+
+#meeting_options .modal-dialog {
+  width: 300px;
+}
+#meeting_options .field + .field {
+  margin-top: 15px;
+}
+
+#clientDetails label.nomin {min-width: 0px !important;}
+
+
+#clientDetails .calls_in_progress .status h3 {
+  background-color: white;
+  top: -39px;
+  position: absolute;
+  padding: 0px 15px;
+  margin-left: -15px;
+  color: #666;
+  text-transform: uppercase;
+}
+
+#clientDetails fieldset.schedule {margin-top: 0px;}
+
+#clientDetails .confirm {
+  margin-bottom: 15px;
+  overflow: hidden;
+}
+#clientDetails .confirm label {
+  margin-top: 3px;
+}
+#clientDetails .confirm .field {
+  float: left;
+  margin-right: 15px;
+}
+#clientDetails .confirm .field.other {
+  width: 200px;
+}
+
+
+
+
+
+#clientDetails .numbers .btn {
+  padding: 5px;
+  font-size: 1.5em;
+}
+#clientDetails .numbers .btn:first-child {
+  border-radius: 5px 0px 0px 0px;
+}
+#clientDetails .numbers .btn:last-child {
+  border-radius: 0px 5px 0px 0px;
+}
+#clientDetails .numbers .btn {
+  color: green;
+}
+#clientDetails .numbers .btn.invalid {
+  color: red;
+}
+#clientDetails .numbers .btn.npc {
+  color: red;
+}
+#clientDetails .numbers .btn.nostatus {
+  color: orange;
+} 
+
+
+
+
+
+#clientDetails .meetings fieldset {
+  margin-top: 0px;
+}
+#clientDetails .meetings .confirm .field {
+  display: inline-block;
+  margin-right: 15px;
+}
+#clientDetails .meetings .confirm {
+  margin-bottom: 15px;
+}
+#clientDetails .meetings .confirm .field.other input {
+  width: 200px;
+}
+
+#clientInfos .communications input.good.selected {
+  border: green solid 2px;
+}
+#clientInfos .communications input.bad.selected {
+  border: red solid 2px;
+}
+#clientInfos .communications input.nostatus.selected {
+  border: orange solid 2px;
+}
+#clientInfos .communications input.selected.office.phone {
+  border-right: 0px;
+}
+#clientInfos .communications input.selected.office.ext {
+  border-left: 0px;
+}
+#clientInfos input[type=phone],
+#clientInfos input[type=email],
+#clientInfos input[type=text] {
+  padding: 5px;
+}
+#clientCustomMeeting a.btn {
+  margin-left: 5px;
+  margin-top: -4px;
+}
+#client_errors button.fix {
+  font-size: 1.2em;
+  letter-spacing: 2px;
+  margin-left: 15px;
+}
+#client_errors button.continue {
+  font-size: 0.8em;
+}
+#clientDetails .btn.logs {
+  margin-top: 15px;
+  width: 100%;
+  font-size: 1.2em;
+}
+
+#clientDetails fieldset.meetings_small .right {
+  text-align: center;
+}
+#clientDetails fieldset.meetings_small .right input {
+  width: 100%;
+}
+#clientDetails fieldset.meetings_small .right table {
+  margin: 0px auto;
+}
+#clientNavigation.affix {
+  z-index: 100;
+  box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.25) !important;
+}
+#clientDetails fieldset.meetings_small {
+  position: relative;
+}
+#clientDetails fieldset.meetings_small .rdv_container {
+  position: absolute;
+  right: 15px;
+  top: 0px;
+  background-color: white;
+  padding: 0px 15px;
+
+}
+#clientDetails fieldset.meetings_small .rdv {
+  position: relative;
+  padding-right: 35px;
+}
+.error label {color: red;}
+.error input {
+  border-color: red !important;
+  color: red !important;
+  background-color: rgba(255, 0, 0, 0.05);
+}
+#clientNavSections li {
+  padding: 16px;
+  height: 52px;
+  width: 12%;
+}
+#clientNavSections li.not_empty {
+  border-bottom: 0px;
+  border-top: 0px;
+  padding: 11px;
+  font-weight: bold;
+  font-size: 1.5em;
+  outline: rgba(255, 255, 255, 0.5) outset 3px;
+  outline-offset: -3px;
+}
+#clientNavSections li.next {
+  width: 64%;
+}
+#clientNavSections li.not_empty.rdv {
+  background-color: #3e8f3e;
+  color: white;
+}
+#clientNavSections li.not_empty.evening {
+  background-color: olivedrab;
+  color: white;
+}
+#clientNavSections li.not_empty.postpone {
+  background-color: darkslateblue;
+  color: white;
+}
+#clientNavSections li.next {
+  padding: 16px;
+  font-size: 1em;
+  font-weight: normal;
+}
+#clientNavSections li.not_empty.next {
+  background-color: SlateBlue;
+  color: white;
+  outline: 0px;
+}
+#clientInfos .more {
+  right: 5px;
+  position: absolute;
+  z-index: 50;
+}
+#clientInfos .more ul {
+  position: absolute;
+  left: 20px;
+  top: 0px;
+  margin: 0px;
+  padding: 0px;
+  list-style-type: none;
+  border: #ccc solid 1px;
+  box-shadow: -3px 5px 0px rgba(0, 0, 0, 0.05);
+}
+#clientInfos .more ul li a {
+  display: block;
+  padding: 5px 15px;
+  white-space: pre;
+  background-color: white;
+}
+#clientInfos .more ul li a:hover {
+  background-color: #eee;
+}
+#clientInfos .more a {
+  cursor: pointer;
+  text-decoration: none;
+}
+#clientDetails .rdv:hover {
+  cursor: pointer; 
+}
+#client_block_logs_form {
+  padding-bottom: 15px;
+  text-align: right;
+  border-bottom: #ccc solid 1px;
+}
+#client_block_logs_form label {
+  padding-top: 4px;
+}
+#clientDetails .logs ul {
+  margin: 0px;
+  padding: 0px;
+}
+#clientCustomMeeting small {
+  margin-top: 10px;
+  display: block;
+}
+#clientDetails .meetings_small .appointment_url {
+  display: inline-block;
+  margin-top: 75px;
+  font-size: 1.25em;
+}
+#clientDetails .box.logs .created_at,
+#clientDetails .box.logs .agent {
+  min-width: 150px;
+}
+#clientDetails .meeting_date strong {
+  font-weight: bold;
+  border: #3e8f3e solid 1px;
+  color: #3e8f3e;
+  background-color: rgba(0, 255, 0, 0.1);
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+#clientDetails .postpone_date strong {
+  color: #6154a5;
+  border: #6154a5 solid 1px;
+  font-weight: bold;
+  background-color: rgba(97, 84, 165, 0.1);
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+#clientDetails fieldset.meetings_small legend select {
+  display: inline;
+  position: relative;
+  top: -3px;
+  width: auto;
+  margin-left: 5px; 
+}
+#clientDetails fieldset.meetings_small .alert {
+  margin-bottom: 0px;
+}
+#clientDetails fieldset.meetings_small .heading {
+  text-align: center;
+}
+.meeting table tr.locked.holiday td {
+  background-color: red;
+  color: white;
+  opacity: 0.15;
+  filter: alpha(opacity=15);
+}
+#clientDetails fieldset.meetings_small .legend .holiday {
+  background-color: red;
+}
+#clientDetails fieldset.meetings_small .right .meeting {
+  margin: 0px auto;
+  float: none;
+}
+#clientDetails fieldset.meetings_small .legend {
+  margin-top: 15px;
+}
+#clientDetails fieldset.meetings_small .left {
+  text-align: center;
+}
+
+#clientContainer .calls_history .deleted {
+  text-decoration: line-through;
+}
+#clientInfos .find-place-section .find-place {
+  left: calc(100% - 40px);
+}
+#clientInfos .find-place-section {
+  text-align: right;
+}
+#clientInfos .find-place-section .btn {
+  margin-top: 5px;
+}
+#clientInfos .find-place-section .btn > i {
+  position: relative;
+  top: 3px;
+}

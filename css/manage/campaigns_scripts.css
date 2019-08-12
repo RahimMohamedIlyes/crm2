@@ -1,0 +1,35 @@
+#manageCampaignsScriptsView .cke {
+  margin-top: 15px;
+}
+#manageCampaignsScriptsView .actions {
+  overflow: hidden; 
+}
+#manageCampaignsScriptsView table {
+  margin-top: 15px;
+}
+#manageCampaignsScriptsView td {
+  width: auto;
+  text-align: left;
+  vertical-align: top;
+  padding: 0px 0px 15px 0px;
+}
+#manageCampaignsScriptsView td.code_title {
+  width: 120px;
+}
+#manageCampaignsScriptsView td.codes {
+  padding: 0px 15px;
+}
+#manageCampaignsScriptsView td.actions {
+  width: 200px;
+  text-align: right;
+}
+#manageCampaignsScriptsView td.codes > span:after {
+  content: ", ";
+}
+#manageCampaignsScriptsView td.codes > span:last-child:after {
+  content: "";
+}
+#manageCampaignsScriptsView td.codes span span:hover {
+  text-decoration: underline;
+  cursor: pointer;
+}

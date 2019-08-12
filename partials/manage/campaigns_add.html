@@ -1,0 +1,64 @@
+<div class="main row">
+  
+  <div ng-include="'partials/navigation.html'"></div>
+  
+  <div id="manageCampaignsAddView" class="col-sm-10" ng-controller="ManageCampaignsAddViewController">
+    
+    <p><a href="#/manage/campaigns"><i class="glyphicon glyphicon-arrow-left"></i> {{t('return-campaign-manage')}}</a></p>
+    
+    <div class="box">
+      <form ng-submit="save(campaign)">
+        <div class="row">
+          <div class="col-sm-6">
+            <div class="control-group">
+              <label class="control-label" for="textinput">{{t('dealer')}}</label>
+              <div class="controls">
+                <input class="form-control input-sm" type="text" ng-model="campaign.dealer" typeahead="dealer.name for dealer in dealers | filter:$viewValue"  required>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-sm-6">
+            <div class="control-group">
+              <label class="control-label" for="textinput">Type</label>
+              <div class="controls">
+                <select class="form-control input-sm" ng-model="campaign.type" ng-options="type.name for type in types" required>
+                  <option value="">- {{t('select')}} -</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="row">
+          <div class="col-sm-6">  
+            <div class="control-group">
+              <label class="control-label" for="textinput">{{t('starting-date')}}</label>
+              <div class="controls">
+                <input ng-model="campaign.date_start" type="date" placeholder="JJ/MM/AAAA" class="form-control" required />
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-sm-6">
+            <div class="control-group">
+              <label class="control-label" for="textinput">{{t('ending-date')}}</label>
+              <div class="controls">
+                <input ng-model="campaign.date_end" type="date" placeholder="JJ/MM/AAAA" class="form-control" required />
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="row">
+          <div class="col-sm-12">
+            <div class="actions">
+              <input type="submit" class="btn btn-primary input-sm" value="Créez" />
+              <a href="#/manage/campaigns" class="btn btn-default input-sm">{{t('cancel')}}</a>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,38 @@
+  <table class="table table-striped lists">
+    <thead class="sortable">
+      <tr>
+        <th class="list_name" ng-class="selectedStatsListCls('list_name')" ng-click="changeStatsListSorting('list_name')">{{t('list-name')}}</th>
+        <th class="total_clients simple_data" ng-class="selectedStatsListCls('total_clients')" ng-click="changeStatsListSorting('total_clients')">{{t('client_s')}}</th>
+        <th class="total_has_status data" ng-class="selectedStatsListCls('total_has_status')" ng-click="changeStatsListSorting('total_has_status')">{{t('statused_s')}}</th>
+        <th class="total_not_called data" ng-class="selectedStatsListCls('total_not_called')" ng-click="changeStatsListSorting('total_not_called')">{{t('virgin_s')}}</th>
+        <th class="total_meetings data" ng-class="selectedStatsListCls('total_meetings')" ng-click="changeStatsListSorting('total_meetings')">{{t('meeting_s')}}</th>
+        <th class="total_pi data" ng-class="selectedStatsListCls('total_pi')" ng-click="changeStatsListSorting('total_pi')">{{t('not-interested_s')}}</th>
+        <th class="total_invalid data" ng-class="selectedStatsEventCls('total_invalid')" ng-click="changeStatsEventSorting('total_invalid')">{{t('invalid_s')}}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr ng-repeat="list in filteredItems = (list_stats | filter: stats.searchList | orderBy: statsSortList.column : statsSortList.descending)">
+        <td class="list_name">{{list.list_name}}</td>
+        <td class="total_clients simple_data" ng-class="{'not_empty': list.total_clients > 0}">{{list.total_clients}}</td>
+        <td class="total_has_status data" ng-class="{'not_empty': list.total_has_status > 0}">{{list.total_has_status}}</td>
+        <td class="total_not_called data" ng-class="{'not_empty': list.total_not_called > 0}">{{list.total_not_called}}</td>
+        <td class="total_meetings data" ng-class="{'not_empty': list.total_meetings > 0}">{{list.total_meetings}}</td>
+        <td class="total_pi data" ng-class="{'not_empty': list.total_pi > 0}">{{list.total_pi}}</td>
+        <td class="total_invalid data" ng-class="{'not_empty': list.total_invalid > 0}">{{list.total_invalid}}</td>
+      </tr>
+      <tr ng-show="!filteredItems.length">
+        <td class="empty" colspan="10">{{t('no-list-found')}}</td>
+      </tr>
+    </tbody>
+    <tfoot>
+        <tr>
+            <th class="total">{{t('totaux')}} :</th>
+            <td class="total_clients simple_data">{{getTotal(filteredItems, 'total_clients')}}</td>
+            <td class="total_has_status data">{{getTotal(filteredItems, 'total_has_status')}}</td>
+            <td class="total_not_called data">{{getTotal(filteredItems, 'total_not_called')}}</td>
+            <td class="total_meetings data">{{getTotal(filteredItems, 'total_meetings')}}</td>
+            <td class="total_pi data">{{getTotal(filteredItems, 'total_pi')}}</td>
+            <td class="total_invalid data">{{getTotal(filteredItems, 'total_invalid')}}</td>
+        </tr>
+    </tfoot>
+  </table>

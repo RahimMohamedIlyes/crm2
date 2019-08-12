@@ -1,0 +1,66 @@
+#configurationsSearch .glyphicon-for-input-left .glyphicon {
+  padding-left: 12px;
+}
+#configurationsSearch {
+  border-bottom: #ccc solid 1px;
+  padding-bottom: 15px;
+}
+#configurationsView .heading .btn {
+    width: 100%;
+}
+#configurationsView table td {
+  vertical-align: top;
+}
+#configurationsView table td.title {
+  width: 30%;
+  padding-top: 12px;
+}
+#configurationsView table td.value textarea {
+  resize: none;
+  height: 150px;
+}
+#configurationsView .datas {
+  margin-top: 15px;
+  border: #ccc solid 1px;
+  padding: 15px;
+  border-radius: 5px;
+}
+#configurationsView .datas legend {
+    margin: 0px;
+    border: 0px;
+    padding: 0px 15px;
+    width: auto;
+    display: inline-block;
+    text-transform: uppercase;
+    font-size: 1em;
+}
+#configurationsView .datas ul {
+  margin: 0px;
+  padding: 0px;
+  list-style-type: none;
+}
+#configurationsView .datas ul li {
+  float: left;
+  margin: 0px 5px 5px 0px;
+  display: block;
+  padding: 5px 15px;
+  background-color: #eee;
+  border-radius: 5px;
+  font-size: 0.7em;
+  text-transform: uppercase;
+  border: #ccc solid 1px;
+}
+#configurationsView .datas ul li:hover {
+  background-color: #ccc;
+  cursor: pointer;
+}
+#configurationsView h3 {
+  margin-top: 15px;
+  padding: 15px 5px;
+  border-bottom: #ccc solid 1px;
+}
+#configurationsView h3 select {
+  width: auto !important;
+  display: inline-block !important;
+  margin-left: 30px;
+}

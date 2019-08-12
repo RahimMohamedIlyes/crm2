@@ -1,0 +1,55 @@
+<fieldset class="box calls_history">
+    <legend class="client_nav_section" id="clientHistory">{{t('calling-history')}}</legend>
+    
+    <table class="table table-striped">
+        <thead>
+          <tr>
+            <th class="nowrap">{{t('call-date')}}</th>
+            <th class="nowrap">{{t('phone-number')}}</th>
+            <th class="nowrap">{{t('call-status')}}</th>
+            <th class="event nowrap">{{t('event')}}</th>
+            <th class="nowrap">{{t('agent')}}</th>
+            <th ng-if="is_viewing_client"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="call in filteredCalls = (client.calls | filterByCalls:client.cal_event_id:client.NumeroReferenceActivite:this | orderBy: 'created_at':true | limitTo: historyLimit)">
+            <td>{{call.created_at | normalDateLong}}</td>
+            <td>
+                <strong>{{call.phone_number | phoneFormat}}</strong>
+            </td>
+            <td>
+                <span>{{call.status | toStatusName}}</span>
+                <span ng-show="call.status === 'rdv' && (toDate(call.rdv_date) > toDate(client.event_startend) || toDate(call.rdv_date) < toDate(client.event_startdate))">{{t('off-event')}}</span>
+                <strong ng-show="call.rdv_is_deleted == 1 && call.status === 'rdv'" class="danger">({{t('obsolete')}})</strong>
+                <span class="meeting_date pull-right" ng-show="call.status === 'rdv'" ng-class="{deleted: call.rdv_is_deleted == 1}"><strong>{{(call.meeting_date || call.rdv_date) | normalDateLong}}</strong></span>
+                <span class="postpone_date pull-right" ng-show="call.status === 'ar'"><strong>{{call.postpone_date | normalDateLong}}</strong></span>
+            </td>
+            <td>{{call.dealer_storename}}</td>
+            <td>{{getAgentById(call.agent_id).complete_name}}</td>
+            <td ng-if="is_viewing_client">
+                <button class="btn btn-danger" ng-click="removeCall(call)"><i class="fa fa-remove"></i></button>
+            </td>
+          </tr>
+          <tr ng-show="!filteredCalls.length">
+            <td class="empty" colspan="6">{{t('no-calling-history')}}</td>
+          </tr>
+        </tbody>
+        <tfoot ng-show="client.calls.length > 3">
+          <tr>
+            <td colspan="6">
+              
+                <p class="see_all_types" ng-hide="client.id_service_fmt === 1 || callEvents.length <= 1">
+                    <a href="" ng-show="!seeAllCallTypes" ng-click="seeAllCallTypes = true">{{t('see-all-calls-types-on')}}</a>
+                    <a href="" ng-show="seeAllCallTypes" ng-click="seeAllCallTypes = false">{{t('see-all-calls-types-off')}}</a>
+                </p>
+              
+                <div class="see_all">
+                    <a href="" ng-show="client.calls.length > 3 && historyLimit === 3" ng-click="setHistoryLimit(999)">{{t('see-all-calls')}}</a>
+                    <a href="" ng-show="client.calls.length > 3 && historyLimit !== 3" ng-click="setHistoryLimit(3)">{{t('see-last-x-calls', {':amount': 3})}}</a>
+                </div>
+            </td>
+          </tr>
+        </tfoot>
+    </table>
+</fieldset>

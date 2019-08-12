@@ -1,0 +1,8 @@
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^ga\.fmt2001\.net [NC]
+RewriteCond %{SERVER_PORT} 80
+RewriteRule ^(.*)$ https://ga.fmt2001.net/$1 [R,L]
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+        Header set Access-Control-Allow-Credentials true
+</IfModule>

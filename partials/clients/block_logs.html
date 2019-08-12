@@ -1,0 +1,57 @@
+<button ng-hide="logs" class="btn btn-primary logs" ng-click="loadLogs(client)">{{t('load-logs')}}</button>
+
+<fieldset ng-show="logs" class="box logs">
+    <legend class="client_nav_section" id="clientLogs">{{t('modifications-logs')}}</legend>
+    
+    <form id="client_block_logs_form" class="form-horizontal" novalidate>
+        <div class="row nopadding_outside">
+          <div class="col-sm-6">&nbsp;</div>
+          <div class="col-sm-3">
+              <label>{{t('filter-by-agent:')}}</label>
+          </div>
+          <div class="col-sm-3">
+              <select name="type" class="form-control input-sm"
+                  ng-model="filter_log_agent">
+                  <option value="">- {{t('select-agent')}} -</option>
+                  <option value="{{agent.aid}}" ng-repeat="agent in agents">{{agent.complete_name}}</option>
+              </select>
+          </div>
+        </div>
+    </form>
+    
+    <table class="table table-striped selectall">
+        <thead>
+          <tr>
+            <th class="created_at">{{t('modification-date')}}</th>
+            <th>{{t('modification-done')}}</th>
+            <th class="agent">{{t('agent')}}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="log in filteredLogs = (logs | filter: {empty: '!true'} | filter: {agent_id: filter_log_agent} | orderBy: 'created_at':true | limitTo: logsLimit)">
+            <td class="created_at">{{log.created_at}}</td>
+            <td>
+                <ul>
+                    <li ng-repeat="modif in log.modifications">
+                        <span ng-bind-html="modif"></span>
+                    </li>
+                </ul>
+            </td>
+            <td class="agent">{{getAgentById(log.agent_id).complete_name}}</td>
+          </tr>
+          <tr ng-show="!filteredLogs.length">
+            <td class="empty" colspan="3">{{t('no-change-applied-yet')}}</td>
+          </tr>
+        </tbody>
+        <tfoot ng-if="logs.length > 3">
+          <tr>
+            <td colspan="4">
+                <div class="see_all">
+                    <a href="" ng-show="logs.length > 3 && logsLimit === 3" ng-click="setLogsLimit(999)" class="pull-right">{{t('see-all-modifications')}}</a>
+                    <a href="" ng-show="logs.length > 3 && logsLimit !== 3" ng-click="setLogsLimit(3)" class="pull-right">{{t('see-last-x-modifications', {':amount': 3})}}</a>
+                </div>
+            </td>
+          </tr>
+        </tfoot>
+    </table>
+</fieldset>

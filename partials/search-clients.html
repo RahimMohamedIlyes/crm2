@@ -1,0 +1,136 @@
+<div id="search_clients" class="main row">
+	
+	<div ng-include="'partials/navigation.html'"></div>
+
+	<div id="searchClientsView" class="col-sm-10" ng-controller="SearchClientsViewController">
+		<div class="box">
+			<form id="searchClientsSearch" name="searchClientsSearch" class="form-horizontal" ng-submit="search(keywords, filter_mode, filter_type, date_start, date_end, phoneNumber, code, vin)">
+				<div class="row nopadding_outside">
+					<div class="col-sm-4 glyphicon-for-input-left">
+						<span class="glyphicon glyphicon-search"></span>
+						<input name="search" type="text" placeholder="{{t('keywords')}}..." class="form-control input-sm" autofocus="autofocus"ng-model="keywords" />
+					</div>
+					<div class="col-sm-2 glyphicon-for-input-left">
+						<span class="glyphicon glyphicon-phone-alt"></span>
+						<input name="text" type="text" placeholder="{{t('phone')}}" class="form-control input-sm" ng-model="phoneNumber" />
+					</div>
+					
+					<div class="col-sm-2 glyphicon-for-input-left">
+						<span class="glyphicon glyphicon-barcode"></span>
+						<input name="text" type="text" placeholder="{{t('code')}}" class="form-control input-sm" ng-model="code" />
+					</div>
+
+					
+					
+					<div class="col-sm-2">
+						<select class="form-control input-sm"
+							ng-model="filter_mode"
+							ng-options="mode.mode for mode in client_modes">
+							<option value="">{{t('all-modes-filter')}}</option>
+						</select>
+					</div>
+						
+					<!--<div class="col-sm-2">
+							<select class="form-control input-sm"
+								ng-model="filter_type"
+								ng-options="type.type for type in client_types">
+								<option value="">Tous les types</option>
+							</select>
+					</div-->
+					
+					<div class="col-sm-2 button">
+						<input type="submit" class="btn input-sm" ng-class="{'btn-default': !keywords , 'btn-primary': keywords}" value="{{t('launch-search')}}" ng-disabled="!keywords && !phoneNumber && !code && !vin" />
+					</div>
+				</div>
+				<div class="row" style="margin-top: 10px;">
+					<div class="col-sm-2">
+						<p class="input-group">
+							<input type="text" class="form-control input-sm" clear-text="{{t('cancel')}}" close-text="{{t('close')}}" show-button-bar="false" current-text="{{t('today')}}" datepicker-popup="{{dateFormat}}" ng-model="date_start" is-open="dpOpened1" datepicker-options="dateOptions" ng-required="true" close-text="{{t('close')}}" />
+							<span class="input-group-btn">
+								<button type="button" class="btn btn-default input-sm" ng-click="openDatePicker($event, 1)"><i class="glyphicon glyphicon-calendar"></i></button>
+							</span>
+						</p>
+					</div>
+						
+					<div class="col-sm-2">
+						<p class="input-group">
+							<input type="text" class="form-control input-sm" clear-text="{{t('cancel')}}" close-text="{{t('close')}}" show-button-bar="false" current-text="{{t('today')}}" datepicker-popup="{{dateFormat}}" ng-model="date_end" is-open="dpOpened2" datepicker-options="dateOptions" ng-required="true" close-text="{{t('close')}}" />
+							<span class="input-group-btn">
+								<button type="button" class="btn btn-default input-sm" ng-click="openDatePicker($event, 2)"><i class="glyphicon glyphicon-calendar"></i></button>
+							</span>
+						</p>
+					</div>
+
+                   <div class="col-sm-2 glyphicon-for-input-left">
+						<span class="glyphicon glyphicon-barcode"></span>
+						<input name="text" type="text" placeholder="Vin" class="form-control input-sm" ng-model="vin" />
+					</div>
+
+					<div class="col-sm-2 left" ng-show="clients.length > 0">
+						<strong>{{t('sub-filter')}} :</strong>
+					</div>
+					<div class="col-sm-4 right" ng-show="clients.length > 0">
+						<select class="form-control input-sm"
+							ng-model="filter_dealer"
+							ng-options="dealer.display_name for dealer in dealers">
+							<option value="">{{t('all-events-filter')}}</option>
+						</select>
+					</div>
+				</div>
+			</form>
+			
+			<table class="table table-striped">
+				<thead class="sortable">
+					<tr>
+						<th class="last_name" ng-class="selectedCls('last_name')" ng-click="changeSorting('last_name')">{{t('last-name')}}</th>
+						<th class="first_name" ng-class="selectedCls('first_name')" ng-click="changeSorting('first_name')">{{t('first-name')}}</th>
+						<th class="phone" ng-class="selectedCls('phone_home')" ng-click="changeSorting('phone_home')">{{t('phone-number_s')}}</th>
+						<th class="mode" ng-class="selectedCls('communication_mode')" ng-click="changeSorting('communication_mode')">{{t('mode')}}</th>
+						<th class="type" ng-class="selectedCls('client_type')" ng-click="changeSorting('client_type')">{{t('type')}}</th>
+						<th class="code" ng-class="selectedCls('code')" ng-click="changeSorting('code')">{{t('code')}}</th>
+						<th class="events" ng-class="selectedCls('event_date_end')" ng-click="changeSorting('event_date_end')">{{t('event')}}</th>
+						<th class="car" ng-class="selectedCls('car_brand')" ng-click="changeSorting('car_brand')">{{t('car')}}</th>
+						<th class="options"></th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr ng-repeat="client  in filteredItems = (clients | filter: {cal_event_id: filter_dealer.id} | startFrom: current_page * limit | limitTo: limit | orderBy: sort.column : sort.descending)">
+						<td class="last_name">{{client.last_name}}</td>
+						<td class="first_name">{{client.first_name}}</td>
+						<td class="phone">
+								
+								<span ng-show="isValidPhoneNumber(client.phone_home)" ng-class="{selected: isPreferedNumber(client, client.phone_home)}"><span class="badge">{{t('home-badge')}}</span> <strong><span ng-show="client.phone1_long_distance">1 </span>{{client.phone_home | phoneFormat}}</strong><br /></span>
+								<span ng-show="isValidPhoneNumber(client.phone_office)" ng-class="{selected: isPreferedNumber(client, client.phone_office)}"><span class="badge">{{t('office-badge')}}</span> <strong><span ng-show="client.phone2_long_distance">1 </span>{{client.phone_office | phoneFormat}} <span ng-show="client.phone_office_ext">#{{client.phone_office_ext}}</span></strong><br /></span>
+								<span ng-show="isValidPhoneNumber(client.phone_mobile)" ng-class="{selected: isPreferedNumber(client, client.phone_mobile)}"><span class="badge">{{t('mobile-badge')}}</span> <strong><span ng-show="client.phone3_long_distance">1 </span>{{client.phone_mobile | phoneFormat}}</strong></span>
+						</td>
+						<td class="mode">{{client.communication_mode}}</td>
+						<td class="type">
+								{{client.client_type | clientType}}
+						</td>
+						<td class="code">{{client.code}}</td>
+						<td class="events">
+							<strong>{{client.event_name}}</strong>
+							<span ng-show="client.event_date_end">
+								<br />
+								<span ng-show="client.is_automated">{{client.event_auto_date}}</span>
+								<span ng-hide="client.is_automated">{{client.event_date_start}} {{t('date-to')}} {{client.event_date_end}}</span>
+							</span>
+							<span ng-show="client.service_fmt"><br />{{client.service_fmt}}</span>
+						</td>
+						<td class="car">
+							<span ng-show="client.car_brand"><strong>{{t('brand')}}:</strong> {{client.car_brand}}</span>
+							<span ng-show="client.car_model"><br /><strong>{{t('model')}}:</strong> {{client.car_model}}</span>
+							<span ng-show="client.car_year"><br /><strong>{{t('year')}}:</strong> {{client.car_year}}</span>
+						</td>
+						<td class="options">
+							<a href="#/client/view/{{client.client_action_id}}" class="btn btn-default input-sm">{{t('see')}}</a>
+						</td>
+					</tr>
+					<tr ng-show="!filteredItems.length">
+						<td class="empty" colspan="12">{{t('no-client-found')}}</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>

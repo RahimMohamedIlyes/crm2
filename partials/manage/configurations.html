@@ -1,0 +1,103 @@
+<div id="configurations" class="main row">
+  
+  <div ng-include="'partials/navigation.html'"></div>
+
+  <div id="configurationsView" class="col-sm-10" ng-controller="ConfigurationsViewController">
+    <div class="box">
+        
+      <form id="configurationsSearch" name="configurationsSearch" ng-submit="save(configs, eventConfigs)" class="form-horizontal" novalidate>
+        
+        <div class="row heading">
+            <div class="col-sm-7 glyphicon-for-input-left">
+            <span class="glyphicon glyphicon-search"></span>
+            <input name="search" type="text" placeholder="Entrer une série de mot-clés" class="form-control input-sm"
+              autofocus="autofocus"
+              ng-model="search"
+              ng-model-options="{updateOn: 'blur'}"
+              required>
+            </div>
+            
+            <div class="col-sm-3">
+                <input type="submit" ng-disabled="!has_update" value="Sauvegarder" class="btn input-sm" ng-class="{'btn-default': !has_update, 'btn-success': has_update}" />
+            </div>
+            <div class="col-sm-2">
+                <button type="button" ng-disabled="!has_update" ng-click="cancel()" class="btn btn-default input-sm">{{t('cancel')}}</button>
+            </div>
+        </div>
+      </form>
+      
+      <h3>
+        {{t('event')}}
+        <select class="form-control input-sm pull-right"
+            ng-model="filter.event"
+            ng-change="getByEvent(filter.event)"
+            ng-options="event.complete_name for event in events | orderBy: event">
+  
+            <option value="">- {{t('all-events-filter')}} -</option>
+        </select>
+      </h3>
+      
+      <table class="all_event_configs table table-striped">
+        <thead class="sortable">
+          <tr>
+              <th class="title">{{t('name')}}</th>
+              <th class="value">{{t('value')}}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-init="row_idx = $index" ng-repeat="config in filteredEventItems = (eventConfigs | filter: search | orderBy: sort.column : sort.descending)">
+              <td class="title">
+                  {{t('config-' + config.name)}}
+              </td>
+              <td class="value">
+                  <input ng-if="config.type === 'NUMBER'" ng-change="setUpdate()" class="form-control input-sm" type="number" ng-model="config.value" integer />
+                  <input ng-if="config.type === 'TEXT'" ng-change="setUpdate()" class="form-control input-sm" type="text" ng-model="config.value" />
+                  <textarea ng-if="config.type === 'TEXTAREA'" ng-change="setUpdate()" class="form-control input-sm" ng-model="config.value"></textarea>
+                  <textarea ck-editor ng-if="config.type === 'WYSIWYG'" ng-change="setUpdate()" class="form-control input-sm" ng-model="config.value"></textarea>
+              </td>
+          </tr>
+          <tr ng-show="!filteredEventItems.length">
+            <td class="empty" colspan="5">{{t('no-config-found')}}</td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <h3>{{t('general')}}</h3>
+      <table class="all_configs table table-striped">
+        <thead class="sortable">
+          <tr>
+              <th class="title">{{t('name')}}</th>
+              <th class="french">{{t('french')}}</th>
+              <th class="english">{{t('english')}}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-init="row_idx = $index" ng-repeat="config in filteredItems = (configs | filter: search | orderBy: sort.column : sort.descending)">
+              <td class="title">
+                  {{config.title}}
+                  <fieldset class="datas" ng-show="config.datas.length > 0">
+                        <legend>{{t('variables')}} &raquo;</legend>
+                        <ul ng-show="config.datas.length > 0">
+                            <li ng-click="addVar(row_idx, config, data)" ng-repeat="data in config.datas">{{data}}</li>
+                        </ul>
+                  </fieldset>
+              </td>
+              <td class="french">
+                  <input ng-if="config.type === 'TEXT'" ng-change="setUpdate()" class="form-control input-sm" type="text" ng-model="config.value_fr" />
+                  <textarea ng-if="config.type === 'TEXTAREA'" ng-change="setUpdate()" class="form-control input-sm" ng-model="config.value_fr"></textarea>
+                  <textarea ck-editor ng-if="config.type === 'WYSIWYG'" ng-change="setUpdate()" class="form-control input-sm" ng-model="config.value_fr"></textarea>
+              </td>
+              <td class="english">
+                  <input ng-if="config.type === 'TEXT'" ng-change="setUpdate()" class="form-control input-sm" type="text" ng-model="config.value_en" />
+                  <textarea ng-if="config.type === 'TEXTAREA'" ng-change="setUpdate()" class="form-control input-sm" ng-model="config.value_en"></textarea>
+                  <textarea ck-editor ng-if="config.type === 'WYSIWYG'" ng-change="setUpdate()" class="form-control input-sm" ng-model="config.value_en"></textarea>
+              </td>
+          </tr>
+          <tr ng-show="!filteredItems.length">
+            <td class="empty" colspan="5">{{t('no-config-found')}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

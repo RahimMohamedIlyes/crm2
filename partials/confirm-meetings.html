@@ -1,0 +1,189 @@
+<div id="export_list" class="main row">
+  
+  <div ng-include="'partials/navigation.html'"></div>
+
+  <div id="confirmMeetingsView" class="col-sm-10" ng-controller="ConfirmMeetingsViewController">
+    <div class="box">
+        
+        <p ng-show="!user_infos.is_agent" class="alert alert-info"><i class="glyphicon glyphicon-info-sign"></i> &nbsp;&nbsp; {{t('confirm-supervisor-alert')}}</p>
+        
+      <form id="confirmMeetingsSearch" name="confirmMeetingsSearch" class="form-horizontal">
+        <div class="row nopadding_outside">
+          <div class="col-sm-3 glyphicon-for-input-left">
+            <span class="glyphicon glyphicon-search"></span>
+            <input name="search" type="text" placeholder="{{t('enter-keywords')}}" class="form-control input-sm"
+              autofocus="autofocus"
+              ng-model="search"
+              required>
+          </div>
+          <div class="col-sm-3">
+              <select name="type" class="form-control input-sm"
+                ng-model="filter_event"
+                ng-options="event.label for event in filter_events">
+                <option value="">{{t('all-events-filter')}}</option>
+              </select>
+          </div>
+          <div class="col-sm-3">
+              <select name="type" class="form-control input-sm"
+                ng-model="filter_date"
+                ng-options="date.title for date in filter_dates">
+                <option value="">{{t('all-dates-filter')}}</option>
+              </select>
+          </div>
+          <div class="col-sm-3">
+              <select name="type" class="form-control input-sm"
+                ng-model="filter_confirmed">
+                <option value="">{{t('all-status-filter')}}</option>
+                <option value="0">{{t('not-confirmed-filter')}}</option>
+                <option value="1">{{t('confirmed-filter')}}</option>
+              </select>
+          </div>
+        </div>
+      </form>
+      
+      <table class="table table-striped">
+        <thead class="sortable">
+          <tr>
+              <th class="last_name" ng-class="selectedCls('last_name')" ng-click="changeSorting('last_name')">{{t('last-name')}}</th>
+              <th class="first_name" ng-class="selectedCls('first_name')" ng-click="changeSorting('first_name')">{{t('first-name')}}</th>
+              <th class="language" ng-class="selectedCls('language')" ng-click="changeSorting('language')">{{t('language')}}</th>
+              <th class="dealer_name" ng-class="selectedCls('dealer_name')" ng-click="changeSorting('dealer_name')">{{t('event')}}</th>
+              <th class="meeting_datetime" ng-class="selectedCls('meeting_datetime')" ng-click="changeSorting('meeting_datetime')">{{t('meeting-date')}}</th>
+              <th class="phone_numbers">{{t('phone-number_s')}}</th>
+              <th class="options"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="infos" ng-mouseenter="client.is_hovering = true;" ng-mouseleave="client.is_hovering = false;" ng-class="{surround: client.memos.length > 0, hover: client.is_hovering}" ng-repeat-start="client in filteredItems = (clients | filter: search | filter: {cal_event_id: filter_event.value.cal_event_id} | filter: {meeting_date: filter_date.date} | filter: {confirmed: filter_confirmed} | orderBy: sort.column : sort.descending | startFrom: current_page * limit | limitTo: limit)">
+              <td class="last_name">{{client.last_name}}</td>
+              <td class="first_name">{{client.first_name}}</td>
+              <td class="language">
+                  <span ng-show="client.language === 'FR'">{{t('french')}}</span>
+                  <span ng-show="client.language === 'EN'">{{t('english')}}</span>
+              </td>
+              <td class="dealer_name">
+                  <strong>{{client.dealer_name}}</strong>
+                  <span ng-show="client.event_date_end">
+                    <br />
+                    <span ng-show="client.is_automated">{{client.event_auto_date}}</span>
+                    <span ng-hide="client.is_automated">{{client.event_date_start}} {{t('date-to')}} {{client.event_date_end}}</span>
+                  </span>
+                  <span ng-hide="client.event_date_end">
+                      <br />{{client.service_type}}
+                      <br />{{t('meeting-with:')}} <strong>{{client.seller_name}}</strong>
+                  </span>
+                  <span ng-show="client.director_name"><br /><i>{{t('director')}} : {{client.director_name}}</i></span>
+              </td>
+              <td class="meeting_datetime">
+                  <strong>
+                      <span ng-hide="client.meeting_confirmation_datetime">{{client.meeting_datetime | normalDateLong}}<u ng-show="toDate(client.meeting_datetime) > toDate(client.event_date_end) || toDate(client.meeting_datetime) < toDate(client.event_date_start)"><br />{{t('off-event')}}</u></span>
+                    <span ng-show="client.meeting_confirmation_datetime">{{client.meeting_confirmation_datetime | normalDateLong}}<u ng-show="toDate(client.meeting_confirmation_datetime) > toDate(client.event_date_end) || toDate(client.meeting_confirmation_datetime) < toDate(client.event_date_start)"><br />{{t('off-event')}}</u></span>
+                  </strong>
+              </td>
+              <td class="phone_numbers">
+                  
+                  <!-- PHONE TYPE BUTTON ICONS -->
+                <span ng-if="!user_infos.can_sip">
+                  <span class="selected" ng-show="client.confirmation_telephone_preference && !isPreferedNumber(client, client.phone1) && !isPreferedNumber(client, client.phone2) && !isPreferedNumber(client, client.phone3)"><span class="badge">?</span> <strong>{{client.confirmation_telephone_preference | phoneFormat}}</strong><br /></span>
+                  
+                  <span ng-show="isValidPhoneNumber(client.phone1) && !client.phone1_invalid && !client.phone1_do_not_call" ng-class="{selected: isPreferedNumber(client, client.phone1)}"><span class="badge">M</span> <strong><span ng-show="client.phone1_long_distance">1 </span>{{client.phone1 | phoneFormat}}</strong><br /></span>
+                  <span ng-show="isValidPhoneNumber(client.phone2) && !client.phone2_invalid && !client.phone2_do_not_call" ng-class="{selected: isPreferedNumber(client, client.phone2)}"><span class="badge">B</span> <strong><span ng-show="client.phone2_long_distance">1 </span>{{client.phone2 | phoneFormat}}<span ng-show="client.phone2_ext"> #{{client.phone2_ext}}</span></strong><br /></span>
+                  <span ng-show="isValidPhoneNumber(client.phone3) && !client.phone3_invalid && !client.phone3_do_not_call" ng-class="{selected: isPreferedNumber(client, client.phone3)}"><span class="badge">C</span> <strong><span ng-show="client.phone3_long_distance">1 </span>{{client.phone3 | phoneFormat}}</strong></span>
+                </span>
+                  
+                <span ng-if="user_infos.can_sip"> 
+                  <a ng-href="sip:{{client.sip_phone_extn}}{{ (cleanNumber(client.confirmation_telephone_preference)) }}" class="selected" ng-show="client.confirmation_telephone_preference && !isPreferedNumber(client, client.phone1) && !isPreferedNumber(client, client.phone2) && !isPreferedNumber(client, client.phone3)"><span class="badge">?</span> <strong>{{client.confirmation_telephone_preference | phoneFormat}}</strong><br /></a>
+                  
+                  <a ng-href="sip:{{client.sip_phone_extn}}{{ ((client.phone1_long_distance ? 1 : '') + cleanNumber(client.phone1)) }}" ng-show="isValidPhoneNumber(client.phone1) && !client.phone1_invalid && !client.phone1_do_not_call" ng-class="{selected: isPreferedNumber(client, client.phone1)}"><span class="badge">M</span> <strong><span ng-show="client.phone1_long_distance">1 </span>{{client.phone1 | phoneFormat}}</strong><br /></a>
+                  <a ng-href="sip:{{client.sip_phone_extn}}{{ ((client.phone2_long_distance ? 1 : '') + cleanNumber(client.phone2)) }}" ng-show="isValidPhoneNumber(client.phone2) && !client.phone2_invalid && !client.phone2_do_not_call" ng-class="{selected: isPreferedNumber(client, client.phone2)}"><span class="badge">B</span> <strong><span ng-show="client.phone2_long_distance">1 </span>{{client.phone2 | phoneFormat}}<span ng-show="client.phone2_ext"> #{{client.phone2_ext}}</span></strong><br /></a>
+                  <a ng-href="sip:{{client.sip_phone_extn}}{{ ((client.phone3_long_distance ? 1 : '') + cleanNumber(client.phone3)) }}" ng-show="isValidPhoneNumber(client.phone3) && !client.phone3_invalid && !client.phone3_do_not_call" ng-class="{selected: isPreferedNumber(client, client.phone3)}"><span class="badge">C</span> <strong><span ng-show="client.phone3_long_distance">1 </span>{{client.phone3 | phoneFormat}}</strong></a>
+                </span>
+              </td>
+              <td class="options">
+                  
+                  <div ng-show="client.completed">
+                      <span class="badge">{{t('completed')}}</span>
+                  </div>
+                  <div ng-hide="client.completed">
+                      <span ng-show="client.confirmed == 1" class="badge"><i class="glyphicon glyphicon-check stick-left"></i> {{t('confirmed')}}!</span>
+
+                        <p><a class="btn btn-default input-sm" ng-class="{'stick-right': client.confirmed != 1}" ng-href="#/client/view/{{client.client_action_id}}/confirm">{{t('see')}}</a>
+                        <button ng-show="client.confirmed != 1" type="button" class="btn btn-warning input-sm stick-left stick-right" ng-click="cancel(client)" data-tooltip="{{t('cancel-meeting')}}"><i class="glyphicon glyphicon-remove"></i></button>
+                        <button ng-show="client.confirmed != 1" class="btn btn-primary input-sm stick-left stick-right" ng-click="modify(client)" data-tooltip="{{t('edit-meeting')}}"><i class="glyphicon glyphicon-pencil"></i></button>
+                        <button ng-show="client.confirmed != 1" class="btn btn-success input-sm stick-left" ng-click="confirm(client)" data-tooltip="{{t('confirm-meeting')}}"><i class="glyphicon glyphicon-check"></i></button></p>
+                  </div>
+              </td>
+          </tr>
+          <tr class="memos" ng-repeat-end ng-if="client.memos" ng-class="{surround: client.memos, hover: client.is_hovering, nobottomborder: filteredItems[$index + 1].is_hovering && filteredItems[$index + 1].memos.length > 0}" ng-mouseenter="client.is_hovering = true;" ng-mouseleave="client.is_hovering = false;">
+              <td colspan="7">
+                    <table class="table">
+                      <thead>
+                        <tr>
+                          <th class="title">{{t('memo')}}</th>
+                          <th class="date">{{t('date')}}</th>
+                          <th class="agent">{{t('agent')}}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr ng-repeat="memo in client.memos | orderBy: 'created_at':true | limitTo: memoLimit">
+                          <td>{{memo.memo}}</td>
+                          <td>{{memo.created_at | normalDate}}</td>
+                          <td>{{getAgentById(memo.agent_id).complete_name}}</td>
+                        </tr>
+                      </tbody>
+                      <tfoot ng-show="client.memos.length > 3">
+                        <tr>
+                          <td colspan="3">
+                              <p class="see_all">
+                                  <a href="" ng-show="client.memos.length > 3 && memoLimit === 3" ng-click="memoLimit = 999">{{t('see-all-memo')}}</a>
+                                  <a href="" ng-show="client.memos.length > 3 && memoLimit !== 3" ng-click="memoLimit = 3">{{t('see-last-x-memo', {':amount':3})}}</a>
+                              </p>
+                          </td>
+                        </tr>
+                      </tfoot>
+                  </table>
+              </td>
+          </tr>
+          <tr ng-show="!filteredItems.length">
+            <td class="empty" colspan="7">{{t('no-meeting-found')}}</td>
+          </tr>
+        </tbody>
+      </table>
+        
+        <div ng-show="total_pages > 1" class="pagination_container">
+            <ul class="pagination">
+              <li ng-class="{disabled: current_page == 0}"><a href="" ng-click="current_page = (current_page - 1 < 1) ? 0 : current_page - 1">&laquo;</a></li>
+              <li ng-repeat="n in [] | range:total_pages" ng-class="{active: current_page == n}"><a href="" ng-click="$parent.current_page = n">{{n + 1}}</a></li>
+              <li ng-class="{disabled: current_page + 1 >= total_pages}"><a href="" ng-click="current_page = (current_page + 1 >= total_pages) ? current_page : current_page + 1">&raquo;</a></li>
+            </ul>
+        </div>
+    </div>
+      
+      <div class="modal" id="confirm_meeting" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">{{t('modal-close')}}</span></button>
+              <h4 class="modal-title" id="myModalLabel">{{t('edit-meeting-date')}}</h4>
+            </div>
+            <div class="modal-body">
+              <div class="row">
+
+                <div class="col-sm-8 left">
+                  <datepicker ng-model="client_confirm._meeting_date" init-date="init_clip_date" min-date="minDate" show-weeks="true" class="well well-sm"></datepicker>
+                </div>
+                <div class="col-sm-4 right">
+                    <h2>{{t('hour:')}}</h2>
+                    <timepicker ng-model="client_confirm._meeting_hour" hour-step="1" minute-step="30" show-meridian="ismeridian"></timepicker>
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-default" data-dismiss="modal">{{t('cancel')}}</button>
+              <button type="button" class="btn btn-success" ng-click="confirm(client_confirm, true)" ng-disabled="!client_confirm.meeting_date || !client_confirm.meeting_hour">{{t('edit-meeting')}}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+</div>

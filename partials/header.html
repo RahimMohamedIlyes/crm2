@@ -1,0 +1,35 @@
+<div id="header" class="row">
+	
+	<div class="time"><i class="fa fa-clock-o"></i>{{current_time}}</div>
+		
+	<div ng-class="{'col-sm-2': routeName !== 'clients', 'col-sm-3': routeName === 'clients'}">
+		<img src="images/logo.png" />
+	</div>
+	
+	<div ng-class="{'col-sm-4': routeName !== 'clients', 'col-sm-3': routeName === 'clients'}">
+		<h1>
+			{{pageTitle}}
+			<small ng-if="pageSubtitle"><br /><span ng-bind-html="pageSubtitle"></span></small>
+		</h1>
+	</div>
+	
+	<div class="col-sm-6">
+		<ul class="nav nav-pills pull-right">  
+			<li ng-show="user_infos.is_admin"><a id="debug_phone" href="" ng-click="twilio.debugCall()"><i class="glyphicon glyphicon-phone-alt nomargin"></i></a></li>
+			<li ng-show="alerts.lost_postponed"><a id="alert_panel" href="" ng-click="OpenAlerts()"><i class="glyphicon glyphicon-warning-sign"></i></a></li>
+			<li id="messaging" ng-show="socket" class="btn-group">
+				<a href="" data-toggle="dropdown" ng-class="{nobody: !onlineAgents.length}"><i class="glyphicon glyphicon-comment"></i></a>
+				<ul class="dropdown-menu" role="menu">
+					<li class="logged" ng-click="openChat(agent)" ng-repeat="agent in onlineAgents = (agents | filter: {is_logged: true} | filter: {aid: '!' + user_infos.id} | filter: {is_active: 1} | chatAgent: user_infos.is_agent | orderBy: complete_name)"><a href=""><span class="status">&#8226;</span> {{agent.complete_name}}</a></li>
+					<li class="divider" ng-show="onlineAgents.length"></li>
+					<li class="not_logged" ng-click="openChat(agent)" ng-repeat="agent in agents | filter: {is_logged: false} | filter: {aid: '!' + user_infos.id} | filter: {is_active: 1} | chatAgent: user_infos.is_agent | orderBy: complete_name"><a href=""><span class="status">&#8226;</span> {{agent.complete_name}}</a></li>
+				</ul>
+			</li>
+			<li ng-show="!user_infos.is_agent"><a id="print_client" href="" ng-click="printClient()"><i class="glyphicon glyphicon-print"></i></a></li>
+			<li ng-show="!user_infos.is_agent"><a id="stats_panel" href="" ng-click="openStats(true)"><i class="glyphicon glyphicon-stats"></i></a></li>
+			<li ng-show="hotkeys"><a id="shortcut_panel" href="" ng-click="hotkeys.toggleCheatSheet()"><i class="glyphicon glyphicon-question-sign"></i></a></li>
+			<li><a href="" class="empty">{{user_infos.complete_name}} <strong class="uppercase">({{user_infos.type}})</strong></a></li>
+			<li><a href="?disconnect=1"><i class="glyphicon glyphicon-eject"></i> {{t('head-logout')}}</a></li>
+		</ul>
+	</div>
+</div>

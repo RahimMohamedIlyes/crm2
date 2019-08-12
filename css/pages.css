@@ -1,0 +1,30 @@
+ul.pages {
+  display: block;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+}
+ul.pages > li {
+  display: inline-block;
+  padding: 5px 10px;
+  border: #ccc solid 1px;
+  border-radius: 4px;
+}
+ul.pages > li:hover {
+  cursor: pointer;
+  background-color: #ccc;
+}
+ul.pages > li + li {
+  margin-left: 10px;
+}
+ul.pages > li[disabled],
+ul.pages > li[disabled]:hover {
+  border-color: transparent;
+  background-color: transparent;
+  cursor: default;
+}
+ul.pages > li.page[disabled] {
+  background-color: #279BE8;
+  color: white;
+}

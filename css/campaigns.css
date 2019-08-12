@@ -1,0 +1,122 @@
+#campaignsSearch {
+  border-bottom: #ccc solid 1px;
+  padding-bottom: 15px;
+}
+#campaignsView table {
+  margin-bottom: 0px;
+}
+#campaignsView .pagination_container {
+  text-align: center;
+}
+#clientInboundSearch input {border-radius: 5px 0px 0px 5px;}
+#clientInboundSearch button {
+  border-radius: 0px 5px 5px 0px;
+  width: 100%;
+}
+
+#campaignsView table .date_start,
+#campaignsView table .date_end {
+  min-width: 100px;
+}
+#campaignsView table tr td.action a.btn {
+  width: 100%;
+}
+
+#campaignsView .glyphicon-for-input-left .glyphicon {
+  padding-left: 12px;
+}
+#campaignsView table tr td.action {
+  text-align: center;
+  width: 150px;
+}
+#campaignsView table tr td.action a.btn.half {
+  float: left;
+  width: 70%;
+}
+#campaignsView table tr td.action a.btn.half.stick-right {
+  width: 30%;
+}
+#campaignsView .data {
+  width: 1px;
+  max-width: 100%;
+  white-space: nowrap;
+  text-overflow: initial;
+}
+#campaignsView .data {
+  width: auto;
+  text-align: center;
+}
+#campaignsView td.data.not_empty {
+  font-weight: bold;
+  color: white;
+  font-size: 1.5em;
+  border: white solid 1px;
+}
+#campaignsView td.data.total_clients_postponed.not_empty {
+  background-color: darkslateblue;
+}
+#campaignsView td.data.total_meetings.not_empty {
+  background-color: #3e8f3e;
+}
+#campaignsView td.data.total_postpone_evening.not_empty {
+  background-color: olivedrab;
+}
+#campaignsView td.data.total_clients_completed.not_empty {
+  background-color: DarkCyan ;
+}
+#campaignsView td.data.total_clients_contacted.not_empty {
+  background-color: gray;
+}
+#campaignsView td.data {
+    color: rgba(255, 255, 255, 0.5);
+}
+#campaignsView td.data {
+  color: white;
+  background-color: #aaa;
+  border: white solid 1px;
+}
+
+
+#find_client .modal-dialog {
+    width: 870px;
+}
+#find_client tbody {
+    overflow: auto;
+    max-height: 400px;
+    width: 828px;
+    display: block;
+}
+#find_client .empty {width: 828px;}
+
+#find_client .table {margin-bottom: 0px;}
+#find_client .glyphicon-for-input-left .glyphicon {padding-left: 12px;}
+#find_client form {
+  padding-bottom: 15px;
+  border-bottom: #ccc solid 1px;
+}
+#find_client thead tr {
+    display: block;
+    position: relative;
+}
+#find_client thead tr th {
+    max-width: none;
+}
+
+#find_client .action {
+  width: 150px;
+}
+#find_client .first_name,
+#find_client .last_name {
+  width: 154px;
+}
+#find_client .status {
+  width: 200px;
+}
+#find_client .created_at {
+  width: 170px;
+}
+#find_client .badge {
+    display: inline-block;
+    width: 24px;
+    margin-right: 5px;
+}

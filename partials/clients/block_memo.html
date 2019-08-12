@@ -1,0 +1,58 @@
+<fieldset class="box memo first" ng-show="client.memos.length">
+    <legend>{{t('memos-between-agents')}}</legend>
+    
+    <table class="table table-striped">
+        <thead>
+          <tr>
+            <th class="title">{{t('memo')}}</th>
+            <th class="event nowrap">{{t('event')}}</th>
+            <th class="date nowrap">{{t('date')}}</th>
+            <th class="agent nowrap">{{t('agent')}}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="memo in memosFiltered = (client.memos | filterByMemos:client.cal_event_id:client.NumeroReferenceActivite:this | orderBy: 'created_at':true | limitTo: memoLimit)">
+            <td>{{memo.memo}}</td>
+            <td>{{memo.dealer_storename}}</td>
+            <td>{{memo.created_at | normalDateLong}}</td>
+            <td>{{getAgentById(memo.agent_id).complete_name}}</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="4">
+                
+                <p class="see_all_types" ng-hide="client.id_service_fmt === 1 || memoEvents.length <= 1">
+                    <a href="" ng-show="!seeAllMemoTypes" ng-click="seeAllMemoTypes = true">{{t('see-all-memos-types-on')}}</a>
+                    <a href="" ng-show="seeAllMemoTypes" ng-click="seeAllMemoTypes = false">{{t('see-all-memos-types-off')}}</a>
+                </p>
+              
+                <p class="see_all">
+                    <a href="" ng-show="client.memos.length > 3 && memoLimit === 3" ng-click="memoLimit = 999">{{t('see-all-memos')}}</a>
+                    <a href="" ng-show="client.memos.length > 3 && memoLimit !== 3" ng-click="memoLimit = 3">{{t('see-last-x-memos', {':amount': 3})}}</a>
+                </p>
+
+                <form ng-submit="addMemo()" class="row nopadding">
+                    <div class="col-sm-9">
+                        <input type="text" ng-change="update()" ng-class="{error: errors.memos}" ng-model="memoText" class="form-control input-sm stick-right" placeholder="{{t('memo-between-agents...')}}" autocomplete="off" />
+                    </div>
+                    <div class="col-sm-3 input-full">
+                        <button class="btn btn-default input-sm">{{t('add-memo')}}</button>
+                    </div>
+                </form>
+            </td>
+          </tr>
+        </tfoot>
+    </table>
+</fieldset>
+
+<div class="memo" ng-show="!client.memos.length" ng-class="{error: errors.memos}">
+  <form ng-submit="addMemo()" class="row nopadding">
+    <div class="col-sm-9">
+      <input type="text" ng-change="update()" ng-model="memoText" ng-class="{error: errors.memos}" class="form-control input-sm stick-right" placeholder="{{t('memo-between-agents...')}}" autocomplete="off" />
+    </div>
+    <div class="col-sm-3 input-full">
+      <button class="btn btn-default input-sm">{{t('add-memo')}}</button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,274 @@
+<div class="main row">
+  
+  <div ng-include="'partials/navigation.html'"></div>
+  
+  <div id="manageListsView" class="col-sm-10" ng-controller="ManageListsViewController">
+    <div class="box">
+        
+        <p ng-show="is_saved && !has_update" class="alert alert-success">{{t('modification-success')}}</p>
+        <p ng-show="deleted && !has_update" class="alert alert-warning">{{t('removed-list-alert')}}</p>
+
+        <div class="row heading">
+            <div class="col-sm-6">
+                
+                <div class="row">
+                    <div class="col-sm-5">
+                        <h3>{{t('event')}}</h3>
+                    </div>
+                    <div class="col-sm-6">
+                        <select ng-disabled="!is_saved && has_update"
+                            class="form-control input-sm"
+                            ng-model="selected_event"
+                            ng-change="selectEvent(selected_event)"
+                            ng-options="event.name for event in events">
+                            
+                            <option value="">- {{t('select-event')}} -</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-1 filters">
+                        <button ng-disabled="!selected_event" class="btn btn-default input-sm" ng-click="openFilter('event', event_custom_filters)"><i class="glyphicon glyphicon-filter"></i></button>
+                    </div>
+                </div>
+                <div class="list left" ng-class="{enabled: eventSelected}">
+                    <table>
+                        <thead class="filters">
+                            <tr>
+                                <th ng-class="filter.name" ng-repeat="filter in event_custom_filters_final">{{filter.title}}</th>
+                                <th class="meeting_date">{{t('rv-date')}}</th>
+                                <th class="status">{{t('status')}}</th>
+                                <th class="options"></th>
+                            </tr>
+                        </thead>
+                        <tbody when-scrolled="loadMore('event')" sortable id="event_clients" collection="event_clients" class="event_clients clients sortable_list">
+                            <tr id="eventclient_{{client.id}}" ng-repeat="client in event_clients | limitTo: scroll_max_left track by $index">
+                                <td ng-class="filter.name" ng-repeat="filter in event_custom_filters_final">{{client[filter.name]}}</td>
+                                
+                                <td class="meeting_date"><span ng-show="client.meeting_date">{{t('yes')}}<span ng-hide="client.meeting_confirmed">, {{t('but-not-confirmed')}}</span></span><span ng-hide="client.meeting_date">{{t('no')}}</span></td>
+                                <td class="status">
+                                    <span ng-show="client.status_1"><strong>M:</strong> {{client.status_1 | toStatusName}}</span>
+                                    <span ng-show="client.status_2"><br /><strong>B:</strong> {{client.status_2 | toStatusName}}</span>
+                                    <span ng-show="client.status_3"><br /><strong>C:</strong> {{client.status_3 | toStatusName}}</span>
+                                </td>
+                                <td class="options"><a target="_blank" href="#/client/view/{{client.client_action_id}}" class="btn btn-default glyphicon glyphicon-eye-open"></a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="stats">
+                        <span ng-show="event_clients.length > 1" ng-bind-html="t('client-left-to-place_plural', {':amount_left' : event_clients.length + event_clients_tmp.length, ':amount_total' : event_clients_all.length})"></span>
+                        <span ng-show="event_clients.length === 1" ng-bind-html="t('client-left-to-place', {':amount_total' : event_clients_all.length})"></span>
+                        <span ng-show="event_clients.length === 0" ng-bind-html="t('client-left-to-place_empty', {':amount_total' : event_clients_all.length})"></span>
+                    </div>
+                    
+                    <div class="quick_mover row nopadding">
+                        <div class="col-md-9">
+                            <select
+                                ng-disabled="!selected_list"
+                                class="form-control input-sm noborderradius stick-right"
+                                ng-model="selected_first_col_moving_left">
+                                <option value="">- {{t('move-to-right')}} -</option>
+                                <option value="{{col[event_custom_filters_final[0].name]}}" ng-repeat="col in firstColUniqLeft">{{col[event_custom_filters_final[0].name]}}</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <button ng-click="moveFirstColRight(selected_first_col_moving_left)" ng-class="{'btn-default': !selected_first_col_moving_left, 'btn-primary': selected_first_col_moving_left}" ng-disabled="!selected_first_col_moving_left" class="btn input-sm stick-left noborderradius fullwidth">{{t('move')}} <i class="glyphicon glyphicon-arrow-right right"></i></button>
+                        </div>
+                    </div>
+                    
+                    <!--<div class="quick_mover row nopadding">
+                        <div class="col-md-9">
+                            <select
+                                ng-disabled="!lists || !selected_event"
+                                class="form-control input-sm noborderradius stick-right"
+                                ng-model="selected_list_moving_1">
+                                
+                                <option value="">- Déplacer vers une liste -</option>
+                                <option value="{{list.title}}" ng-repeat="list in lists" ng-if="list.id !== 'create'">{{list.title}}</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <button ng-click="moveToList(selected_list_moving_1, 'event')" class="btn input-sm stick-left noborderradius fullwidth" ng-class="{'btn-default': !selected_list_moving_1, 'btn-primary': selected_list_moving_1}" ng-disabled="!selected_list_moving_1">Exécuter</button>
+                        </div>
+                    </div>-->
+                </div>
+                
+                <div class="selection_total" ng-show="total_selection_left > 0" ng-bind-html="t('list-selection-msg', {':amount': total_selection_left})"></div>
+            </div>
+            <div class="col-sm-6">
+                
+                <form ng-show="selected_list.id === 'create'" ng-submit="addList(new_list_name)" class="row create_list nopadding">
+                    <div class="col-sm-6 input">
+                        <input type="text" maxlength="64" class="form-control input-sm" id="manage_lists_add_list" ng-model="new_list_name" placeholder="{{t('list-name')}}" />
+                    </div>
+                    <div class="col-sm-3 add">
+                        <input type="submit" class="btn input-sm" ng-class="{'btn-default': !new_list_name, 'btn-primary': new_list_name}" ng-disabled="!new_list_name" value="{{t('add')}}" >
+                    </div>
+                    <div class="col-sm-3 cancel">
+                        <button type="button" class="btn btn-default input-sm" ng-click="selected_list = ''; new_list_name = '';">{{t('cancel')}}</button>
+                    </div>
+                </form>
+                
+                <div class="row" ng-show="selected_list.id !== 'create'">
+                    <div class="col-sm-5">
+                        <h3>{{t('list')}}</h3>
+                    </div>
+                    <div class="col-sm-6">
+                        <select ng-disabled="!is_saved && has_update || !selected_event"
+                                ng-options="list.title for list in lists"
+                                class="form-control input-sm"
+                                ng-change="selectList(selected_list)"
+                                ng-model="selected_list">
+                            <option value="">- {{t('select-list')}} -</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-1 filters">
+                        <button ng-disabled="!selected_list" class="btn btn-default input-sm" ng-click="openFilter('list', list_custom_filters)"><i class="glyphicon glyphicon-filter"></i></button>
+                    </div>
+                </div>
+                
+                <div class="list right" ng-class="{enabled: listSelected}">
+                    <table>
+                        <thead class="filters">
+                            <tr>
+                                <th ng-model="list_filters" ng-class="filter.name" ng-repeat="filter in list_custom_filters_final">{{filter.title}}</th>
+                                <th class="meeting_date">{{t('rv-date')}}</th>
+                                <th class="status">{{t('status')}}</th>
+                                <th class="options"></th>
+                            </tr>
+                        </thead>
+                        <tbody when-scrolled="loadMore('list')" sortable id="list_clients" class="list_clients clients sortable_list" collection="list_clients">
+                            <tr id="listclient_{{client.id}}" ng-repeat="client in list_clients | limitTo: scroll_max_right track by $index ">
+                                <td ng-class="filter.name" ng-repeat="filter in list_custom_filters_final">{{client[filter.name]}}</td>
+                                <td class="meeting_date"><span ng-show="client.meeting_date">{{t('yes')}}<span ng-hide="client.meeting_confirmed">, {{t('but-not-confirmed')}}</span></span><span ng-hide="client.meeting_date">{{t('no')}}</span></td>
+                                <td class="status">
+                                    <span ng-show="client.status_1"><strong>M:</strong> {{client.status_1 | toStatusName}}</span>
+                                    <span ng-show="client.status_2"><br /><strong>B:</strong> {{client.status_2 | toStatusName}}</span>
+                                    <span ng-show="client.status_3"><br /><strong>C:</strong> {{client.status_3 | toStatusName}}</span>
+                                </td>
+                                <td class="options"><a target="_blank" href="#/client/view/{{client.client_action_id}}" class="btn btn-default glyphicon glyphicon-eye-open"></a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="stats">
+                        <span ng-show="list_clients.length > 1" ng-bind-html="t('list-count-msg_plural', {':amount' : list_clients.length + list_clients_tmp.length})"></span>
+                        <span ng-show="list_clients.length === 1">
+                            {{t('list-count-msg')}}
+                        </span>
+                        <span ng-show="list_clients.length === 0">
+                            {{t('list-count-msg_empty')}}
+                        </span>
+                    </div>
+                    
+                    <div class="actions">
+                        <button ng-click="shuffle(list_clients)" ng-disabled="!listSelected" class="btn stick-left btn-default">{{t('shuffle')}}</button>
+                        <button ng-click="cancel()" ng-disabled="!has_update" ng-class="{'btn-default': !has_update, 'btn-warning': has_update}" class="btn">{{t('cancel')}}</button>
+                        <button ng-click="save(selected_list, list_clients.concat(list_clients_tmp))" ng-disabled="!has_update" ng-class="{'btn-default': !has_update, 'btn-success': has_update}" class="btn">{{t('save')}}</button>
+                        <button ng-click="delete(selected_list)" ng-disabled="!listSelected || is_new" ng-class="{'btn-default': !listSelected || is_new, 'btn-danger': listSelected && !is_new}" class="btn stick-right">{{t('clear')}}</button>
+                    </div>
+                    
+                    <div class="quick_mover row nopadding">
+                        <div class="col-md-3">
+                            <button ng-click="moveFirstColLeft(selected_first_col_moving_right)" class="btn input-sm stick-left noborderradius fullwidth" ng-class="{'btn-default': !selected_first_col_moving_right, 'btn-primary': selected_first_col_moving_right}" ng-disabled="!selected_first_col_moving_right"><i class="glyphicon glyphicon-arrow-left left"></i> {{t('move')}}</button>
+                        </div>
+                        <div class="col-md-9">
+                            
+                            <select
+                                ng-disabled="!selected_list"
+                                class="form-control input-sm noborderradius stick-right"
+                                ng-model="selected_first_col_moving_right">
+
+                                <option value="">- {{t('move-to-left')}} -</option>
+                                <option value="{{col[list_custom_filters_final[0].name]}}" ng-repeat="col in firstColUniqRight">{{col[list_custom_filters_final[0].name]}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="quick_mover row nopadding">
+                        <div class="col-md-9">
+                            <select
+                                ng-disabled="!lists || !selected_event"
+                                class="form-control input-sm noborderradius stick-right"
+                                ng-model="selected_list_moving_2">
+                                
+                                <option value="">- {{t('move-to-list')}} -</option>
+                                <option value="{{list.id}}" ng-repeat="list in lists" ng-if="list.id !== 'create' && list.id !== selected_list.id">{{list.title}}</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <button ng-click="moveToList(selected_list_moving_2, 'list')" class="btn input-sm stick-left noborderradius fullwidth" ng-class="{'btn-default': !selected_list_moving_2, 'btn-primary': selected_list_moving_2}" ng-disabled="!selected_list_moving_2">{{t('execute')}}</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="selection_total" ng-show="total_selection_right > 0" ng-bind-html="t('list-selection-count-msg', {':amount' : total_selection_right})"></div>
+            </div>
+        </div>
+    </div>
+      
+    <!-- DELETE LIST -->
+    <div class="modal" id="delete_list" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">{{t('close')}}</span></button>
+            <h4 class="modal-title" id="myModalLabel">{{t('delete-a-list')}}</h4>
+          </div>
+          <div class="modal-body">
+            {{t('delete-list-confirm', {':title' : erase.title})}}
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-dismiss="modal">{{t('cancel')}}</button>
+            <button type="button" class="btn btn-danger" ng-click="delete(erase, true)">{{t('clear')}}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- FILTERS -->
+    <div class="modal" id="list_filters" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">{{t('close')}}</span></button>
+            <h4 class="modal-title" id="myModalLabel">
+                {{t('manage-filters')}}
+                <span ng-show="filter_type === 'event'">{{t('manage-filters-event')}}</span>
+                <span ng-show="filter_type === 'list'">{{t('manage-filters-list')}}</span>
+            </h4>
+          </div>
+          <div class="modal-body">
+              
+              <div ng-if="filter_type === 'event'">
+                  <ul id="event_custom_filters" class="custom_filters" helper-tag="li" sortable collection="event_custom_filters">
+                    <li id="eventfilters_{{filter.id}}" ng-repeat="filter in filter_list">
+                        <button class="btn btn-default input-sm sort sort-{{filter.sort}}" ng-click="toggleSortFilter(filter)"></button>
+                        <span class="name">{{filter.title}}</span>
+                    </li>
+                </ul>
+              </div>
+              
+              <div ng-if="filter_type === 'list'">
+                  <ul id="list_custom_filters" class="custom_filters" helper-tag="li" sortable collection="list_custom_filters">
+                    <li id="listfilters_{{filter.id}}" ng-repeat="filter in filter_list">
+                        <button class="btn btn-default input-sm sort sort-{{filter.sort}}" ng-click="toggleSortFilter(filter)"></button>
+                        <span class="name">{{filter.title}}</span>
+                    </li>
+                </ul>
+              </div>
+              
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-default"ng-click="cancelFilters(filter_type, filter_list)">{{t('cancel')}}</button>
+            <button type="button" class="btn btn-primary" ng-click="applyFilters(filter_type, filter_list)">{{t('apply')}}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!--<fieldset ng-show="list_stats" class="stats">
+        <legend>Statistiques</legend>
+        <div ng-include="'partials/manage/lists.stats.html'"></div>
+    </fieldset>-->
+  </div>
+</div>

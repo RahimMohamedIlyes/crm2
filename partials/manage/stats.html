@@ -1,0 +1,166 @@
+<div class="modal stats no_append_to_body" id="stats" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">{{t('close')}}</span></button>
+        <h4 class="modal-title" id="myModalLabel">Statistiques</h4>
+      </div>
+      <div class="modal-body">
+          
+            <ul class="nav main-nav-tabs nav-tabs" role="tablist">
+              <li data-rel="events" class="active"><a href="#stats_events" role="tab" data-toggle="tab">{{t('events')}}</a></li>
+              <li data-rel="lists"><a href="#stats_lists" role="tab" data-toggle="tab">{{t('lists')}}</a></li>
+              <li data-rel="agents"><a href="#stats_agents" role="tab" data-toggle="tab">{{t('agents')}}</a></li>
+            </ul>
+          
+          <div class="tab-content">
+              <div class="tab-pane active" id="stats_events">
+                  
+                  <form id="statsEventsSearch" class="form-horizontal" ng-submit="loadStats(true, false, undefined, 'events')" novalidate>
+
+                    <div class="row nopadding_outside">
+                        
+                      <div class="col-sm-6 glyphicon-for-input-left">
+                        <span class="glyphicon glyphicon-search"></span>
+                        <input type="text" placeholder="{{t('enter-keywords')}}" class="form-control input-sm search"
+                          autofocus="autofocus"
+                          ng-model="stats.searchEvents"
+                          ng-model-options="{updateOn: 'blur'}"
+                          required>
+                      </div>
+                        
+                        <div class="col-sm-2">
+                            <p class="input-group">
+                              <input type="text" class="form-control input-sm" show-button-bar="false" datepicker-popup="{{stats_events_cal.date_format}}" ng-model="stats_events_cal.date_start" is-open="stats_events_cal.dp_opened1" max-date="stats_events_cal.max_date" datepicker-options="stats_events_cal.date_options" placeholder="{{t('starting-date')}}" />
+                              <span class="input-group-btn">
+                                <button type="button" class="btn btn-default input-sm" ng-click="statsEventsOpenDatePicker($event, 1)"><i class="glyphicon glyphicon-calendar"></i></button>
+                              </span>
+                            </p>
+                        </div>
+
+                        <div class="col-sm-2">
+                            <p class="input-group">
+                              <input type="text" class="form-control input-sm" show-button-bar="false" datepicker-popup="{{stats_events_cal.date_format}}" ng-model="stats_events_cal.date_end" is-open="stats_events_cal.dp_opened2" max-date="stats_events_cal.max_date" datepicker-options="stats_events_cal.date_options" placeholder="{{t('ending-date')}}" />
+                              <span class="input-group-btn">
+                                <button type="button" class="btn btn-default input-sm" ng-click="statsEventsOpenDatePicker($event, 2)"><i class="glyphicon glyphicon-calendar"></i></button>
+                              </span>
+                            </p>
+                        </div>
+                        
+                        <div class="col-sm-2">
+                            <input type="submit" class="fullwidth btn btn-primary input-sm" value="{{t('search')}}" />
+                        </div>
+                    </div>
+                  </form>
+
+                  <div ng-include="'partials/manage/stats.events.html'"></div>
+              </div>
+              <div class="tab-pane" id="stats_lists">
+                  
+                  <form id="statsListsSearch" class="form-horizontal" ng-submit="loadStats(true, false, undefined, 'lists')" novalidate>
+                    <div class="row nopadding_outside">
+                      <div class="col-sm-6 glyphicon-for-input-left">
+                        <span class="glyphicon glyphicon-search"></span>
+                        <input type="text" placeholder="{{t('enter-keywords')}}" class="form-control input-sm search"
+                          autofocus="autofocus"
+                          ng-model="stats.searchLists"
+                          ng-model-options="{updateOn: 'blur'}"
+                          required>
+                      </div>
+                        
+                        <div class="col-sm-2">
+                            <p class="input-group">
+                              <input type="text" class="form-control input-sm" show-button-bar="false" datepicker-popup="{{stats_lists_cal.date_format}}" ng-model="stats_lists_cal.date_start" is-open="stats_lists_cal.dp_opened1" max-date="stats_lists_cal.max_date" datepicker-options="stats_lists_cal.date_options" placeholder="{{t('starting-date')}}" />
+                              <span class="input-group-btn">
+                                <button type="button" class="btn btn-default input-sm" ng-click="statsListsOpenDatePicker($event, 1)"><i class="glyphicon glyphicon-calendar"></i></button>
+                              </span>
+                            </p>
+                        </div>
+
+                        <div class="col-sm-2">
+                            <p class="input-group">
+                              <input type="text" class="form-control input-sm" show-button-bar="false" datepicker-popup="{{stats_lists_cal.date_format}}" ng-model="stats_lists_cal.date_end" is-open="stats_lists_cal.dp_opened2" max-date="stats_lists_cal.max_date" datepicker-options="stats_lists_cal.date_options" placeholder="{{t('ending-date')}}" />
+                              <span class="input-group-btn">
+                                <button type="button" class="btn btn-default input-sm" ng-click="statsListsOpenDatePicker($event, 2)"><i class="glyphicon glyphicon-calendar"></i></button>
+                              </span>
+                            </p>
+                        </div>
+                        
+                        <div class="col-sm-2">
+                            <input type="submit" class="fullwidth btn btn-primary input-sm" value="{{t('search')}}" />
+                        </div>
+                    </div>
+                  </form>
+                  
+                  <div ng-include="'partials/manage/stats.lists.html'"></div>
+              </div>
+              <div class="tab-pane" id="stats_agents">
+                  
+                  <form id="statsAgentsSearch" class="form-horizontal" novalidate>
+                    <div class="row nopadding_outside">
+                      <div class="col-sm-2 glyphicon-for-input-left">
+                        <span class="glyphicon glyphicon-search"></span>
+                        <input type="text" placeholder="{{t('filter-agents')}}..." class="form-control input-sm search"
+                          autofocus="autofocus"
+                          ng-model="stats.searchAgent"
+                          ng-model-options="{updateOn: 'blur'}"
+                          required>
+                      </div>
+                        
+                        <div class="col-sm-3">
+                            <select class="form-control input-sm"
+                              ng-model="stats.agentFilterEvent"
+                              ng-change="statsAgentLoadEvent(stats.agentFilterEvent)">
+                              <option value="">- {{t('all-current-event-filter')}} -</option>
+                              <option value="{{event.event_id}}" ng-repeat="event in stats.current_events  | orderBy: 'dealer_name' track by $index">                                
+                                {{event.dealer_name}} - {{ event.id_service_fmt != 1 ? event.type + ' -' : '' }} {{event.date_start}} {{ t('date-to') }} {{event.date_end}}
+                              </option>
+                              
+                            </select>
+                        </div>
+                        
+                        <div class="col-sm-3">
+                            <select class="form-control input-sm"
+                              ng-model="stats.agentFilterEventList"
+                              ng-disabled="!stats.agentFilterEvent"
+                              ng-change="statsAgentLoadList(stats.agentFilterEventList)">
+                              <option value="">- {{t('all-event-list-filter')}} -</option>
+                              <option value="{{list.list_id}}" ng-repeat="list in stats.current_lists track by $index">{{list.list_name}}</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-sm-2">
+                            <p class="input-group">
+                              <input type="text" class="form-control input-sm" show-button-bar="false" datepicker-popup="{{stats_agents_cal.date_format}}" ng-model="stats_agents_cal.date_start" is-open="stats_agents_cal.dp_opened1" max-date="stats_agents_cal.max_date" datepicker-options="stats_agents_cal.date_options" ng-required="true" disabled />
+                              <span class="input-group-btn">
+                                <button type="button" class="btn btn-default input-sm" ng-click="statsAgentsOpenDatePicker($event, 1)"><i class="glyphicon glyphicon-calendar"></i></button>
+                              </span>
+                            </p>
+                        </div>
+
+                        <div class="col-sm-2">
+                            <p class="input-group">
+                              <input type="text" class="form-control input-sm" show-button-bar="false" datepicker-popup="{{stats_agents_cal.date_format}}" ng-model="stats_agents_cal.date_end" is-open="stats_agents_cal.dp_opened2" max-date="stats_agents_cal.max_date" datepicker-options="stats_agents_cal.date_options" ng-required="true" disabled />
+                              <span class="input-group-btn">
+                                <button type="button" class="btn btn-default input-sm" ng-click="statsAgentsOpenDatePicker($event, 2)"><i class="glyphicon glyphicon-calendar"></i></button>
+                              </span>
+                            </p>
+                        </div>
+                    </div>
+                  </form>
+                  
+                  <div ng-include="'partials/manage/stats.agents.html'"></div>
+              </div>
+          </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary refresh" ng-click="refreshStats()"><i class="glyphicon glyphicon-refresh"></i> {{t('refresh')}}</button>
+        <button type="button" class="btn btn-default" data-dismiss="modal">{{t('close')}}</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div ng-include="'partials/manage/stats.status-details.html'"></div>
+<div ng-include="'partials/manage/stats.events.details.html'"></div>
+<div ng-include="'partials/manage/stats.agents.calling_history.html'"></div>

@@ -1,0 +1,356 @@
+.stats .modal-dialog {
+  min-width: 800px;
+  width: calc(100% - 120px);
+}
+.stats_smaller .modal-dialog {
+  margin-top: 60px;
+  min-width: 680px;
+  width: calc(100% - 240px);  
+}
+#statsAgentHistoryForm .glyphicon-for-input-left .glyphicon,
+.stats .glyphicon-for-input-left .glyphicon {
+  padding-left: 12px;
+}
+#statsListsSearch,
+#statsEventsSearch,
+#statsAgentsSearch,
+#statsAgentHistoryForm,
+#statsEventTypesSearch,
+#statsEventDailySearch,
+#searchStatusDetailsSearch {
+  border-bottom: #ccc solid 1px;
+  padding-bottom: 15px;
+}
+.stats table.lists th.day {
+  width: 100px;
+}
+.stats table.lists th.data {
+  max-width: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.stats table.lists .data,
+.stats table.lists .simple_data {
+  text-align: center;
+}
+.stats table.lists td.data {
+  color: white;
+  background-color: #aaa;
+  border: white solid 1px;
+}
+.stats table.lists td.data.not_empty {
+  font-weight: bold;
+  background-color: #3e8f3e;
+  font-size: 1.5em;
+}
+#stats_status_details.rdc .modal-header,
+.stats table.lists td.data.total_rdc.not_empty {
+    background-color: red;
+}
+#stats_status_details.invalid .modal-header,
+.stats table.lists td.data.total_invalid.not_empty {
+    background-color: orange;
+}
+#stats_status_details.mec .modal-header,
+#stats_status_details.has_status .modal-header,
+.stats table.lists td.data.total_calls.not_empty,
+.stats table.lists td.data.total_has_status.not_empty,
+.stats table.lists td.data.total_mec.not_empty {
+    background-color: olivedrab;
+}
+.stats table.lists td.data.total_not_called.not_empty {
+    background-color: slategray;
+}
+#stats_status_details.ar .modal-header,
+.stats table.lists td.data.total_postponed.not_empty,
+.stats table.lists td.data.total_postpone.not_empty {
+    background-color: darkslateblue;
+}
+
+
+#stats_status_details .modal-header {
+  background-color: black;
+  border-radius: 3px 3px 0px 0px;
+}
+#stats_status_details .modal-title,
+#stats_status_details .modal-header button.close {
+  color: white;
+}
+
+
+.stats table.lists .simple_data {
+  text-align: center;
+}
+.stats table.lists td.simple_data {
+  color: #999;
+}
+.stats table.lists .total_meetings_to_confirm {
+  width: 120px;  
+}
+.stats table.lists td.simple_data.not_empty {
+  font-weight: bold;
+  color: #666;
+}
+.stats table {
+    margin-bottom: 0px;
+}
+.stats .nav-tabs {
+  margin-bottom: 15px;
+}
+.stats tfoot td,
+.stats tfoot th {
+  border-top: #ccc solid 2px !important;
+  background-color: white !important;
+  color: #666 !important;
+}
+#stats_calling_history .modal-dialog {
+  margin-top: 60px;
+}
+#stats_calling_history table {
+  margin-bottom: 0px;
+}
+#stats_calling_history .modal-dialog {
+  min-width: 900px;
+}
+#stats_calling_history .first_name,
+#stats_calling_history .last_name {
+  min-width: 100px;
+}
+#statsAgentsSearch .btn {
+  width: 100%;
+}
+
+#stats th.first_name,
+#stats th.last_name,
+#stats th.list_name,
+#stats th.day,
+#stats th.type,
+#stats th.dealer_name,
+#stats th.actions {
+  width: 1px;
+}
+#statsAgentsSearch .input-group,
+#statsListsSearch .input-group,
+#statsEventsSearch .input-group {
+    margin-bottom: 0px;
+}
+
+.stats table.lists th.total_meetings, 
+.stats table.lists th.total_mec, 
+.stats table.lists th.total_invalid,
+.stats table.lists th.total_rdc,
+.stats table.lists th.total_pi,
+.stats table.lists th.total_nr,
+.stats table.lists th.total_d,
+.stats table.lists th.total_ap {
+  background-color: lightcoral;
+  color: white;
+}
+.stats table.lists th.total_empty,
+.stats table.lists th.total_has_status,
+.stats table.lists th.total_postpone {
+  background-color: lightgreen;
+}
+#stats_status_details.pi .modal-header,
+#stats_status_details.nr .modal-header,
+.stats table.lists td.data.total_pi.not_empty,
+.stats table.lists td.data.total_nr.not_empty {
+  background-color: peru;
+}
+#stats_status_details.d .modal-header,
+.stats table.lists td.data.total_d.not_empty {
+    background-color: #222;
+}
+#stats_status_details.empty .modal-header,
+.stats table.lists td.data.total_empty.not_empty {
+  background-color: gray;
+}
+
+#stats table thead th,
+#stats_event_types table thead th {
+  border-left: white solid 1px;
+}
+.stats table.lists td.data {
+  color: rgba(255, 255, 255, 0.5);
+}
+.stats table.lists td.data.not_empty {
+  color: white;
+}
+.stats table.lists .data {
+  padding: 8px 4px;
+}
+.stats table.lists .simple_data {
+  padding: 8px 0px;
+}
+.stats table.lists .data_small {
+  width: 50px;
+}
+
+
+
+.stats table.lists td.total_meetings.not_empty:hover,
+.stats table.lists td.total_mec.not_empty:hover,
+.stats table.lists td.total_invalid.not_empty:hover,
+.stats table.lists td.total_rdc.not_empty:hover,
+.stats table.lists td.total_pi.not_empty:hover,
+.stats table.lists td.total_nr.not_empty:hover,
+.stats table.lists td.total_d.not_empty:hover,
+.stats table.lists td.total_empty.not_empty:hover,
+.stats table.lists td.total_has_status.not_empty:hover,
+.stats table.lists td.total_postpone.not_empty:hover {
+  cursor: pointer;
+}
+.stats table.lists td.total_mec.not_empty:hover,
+.stats table.lists td.total_has_status.not_empty:hover {
+  background-color: #85a83d;
+}
+.stats table.lists td.total_invalid.not_empty:hover {
+  background-color: #f8c231;
+}
+.stats table.lists td.total_rdc.not_empty:hover {
+  background-color: #ff642d;
+}
+.stats table.lists td.total_pi.not_empty:hover,
+.stats table.lists td.total_nr.not_empty:hover {
+  background-color: #eda059;
+}
+.stats table.lists td.total_d.not_empty:hover {
+    background-color: #4e4e4e;
+}
+.stats table.lists td.total_postpone.not_empty:hover {
+  background-color: #6154a5;
+}
+.stats table.lists td.total_empty.not_empty:hover {
+  background-color: #999;
+}
+#stats_status_details table td.created_at {
+  width: 200px;
+}
+#stats_status_details table td.first_name,
+#stats_status_details table td.last_name {
+  width: 150px;
+}
+#stats_status_details table td.action {
+  width: 57px;
+}
+#stats_status_details table td.still_has_car {
+  min-width: 175px;
+}
+.stats_smaller.modal-over-2 .modal-dialog {
+    margin-top: 90px;
+    min-width: 680px;
+    width: calc(100% - 360px);
+}
+.stats table thead .data,
+.stats table thead .simple_data,
+.stats table tbody .data,
+.stats table tbody .simple_data {
+  padding: 8px 8px !important;
+  min-width: 40px;
+  width: 1px;
+}
+
+
+.stats table.lists td.data.total_separation {
+  padding: 0px !important;
+}
+.stats table.lists td.data.total_separation table {
+  width: 100%;
+}
+.stats table.lists td.data.total_separation table td {
+    padding: 7px 5px;
+}
+.stats table.lists td.data.total_separation table tr:first-child td {
+  border-bottom: rgba(255, 255, 255, 0.25) solid 1px;
+  width: 50%;
+}
+.stats table.lists td.data.total_separation table tr:first-child td.deleted {
+  border-left: rgba(255, 255, 255, 0.25) solid 1px;
+}
+.stats table.lists td.data.total_separation.not_empty table tr:first-child td {
+  font-size: 0.6em;
+  font-weight: normal;
+}
+
+.stats table.lists td.data.total_separation.not_empty table tr td:not(.is_empty):not(.deleted):hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  cursor: pointer !important;
+}
+.stats table.lists td.data.total_separation.not_empty table tr td.deleted:not(.is_empty) {
+  background-color: rgba(0, 0, 0, 0.25);
+}
+.stats table.lists td.data.total_separation.not_empty table tr td.deleted:not(.is_empty):hover {
+  background-color: rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+#stats_status_details.rdv .modal-header {
+  background-color: #59aa56;
+}
+.stats table.lists td.total_separation.not_empty td.is_empty,
+.stats table.lists td.total_separation.not_empty td.is_empty:hover {
+  cursor: default;
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: normal;
+}
+.stats table.lists td.total_separation:hover {
+  
+}
+.stats table.lists td.total_separation.not_empty td:not(.is_empty).deleted:hover {
+  background-color: rgba(0, 0, 0, 0.25);  
+}
+.stats_calling_history .modal-dialog {
+    width: calc(100% - 180px);
+}
+.stats table.lists td.data.total_has_status.not_empty {
+  padding: 0px !important;
+}
+.stats table.lists td.data.total_has_status.not_empty:hover {
+  background-color: olivedrab;
+  cursor: default;
+}
+.stats table.lists td.data.total_has_status.not_empty table td:hover {
+  background-color: #85a83d;
+  cursor: pointer;
+}
+.stats table.lists td.data.total_has_status table {
+  width: 100%;
+}
+.stats table.lists td.data.total_has_status table td {
+  padding: 7px 5px;
+}
+.stats table.lists td.data.total_has_status table td.touched {
+  font-size: 0.6em;
+  border-top: rgba(255, 255, 255, 0.25) solid 1px;
+}
+.stats table.lists td.total_npv.not_empty,
+.stats table.lists td.total_no_car.not_empty,
+.stats table.lists td.total_clients.not_empty {
+  background-color: #bbb;
+}
+.stats table.lists td.total_npv.not_empty:hover,
+.stats table.lists td.total_no_car.not_empty:hover {
+  background-color: #ccc; 
+  cursor: pointer;
+}
+.stats table.lists td.total_ap.not_empty {
+  background-color: purple;
+}
+.stats table.lists td.total_ap.not_empty:hover {
+  cursor: pointer;
+  background-color: rgb(164,0,164);
+}
+#stats_status_details.ap .modal-header {
+  background-color: purple;
+}
+#stats_event_types table thead th.dealer_name {
+  width: 200px;
+}
+#stats table thead th .actions {
+  max-width: 100px;
+}
+
+
+#stats_agents table.lists td.total_has_status.not_empty:hover {
+  background-color: #85a83d;
+  cursor: pointer;
+}

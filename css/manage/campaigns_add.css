@@ -1,0 +1,6 @@
+#manageCampaignsAddView .row + .row {
+  margin-top: 15px;
+}
+#manageCampaignsAddView .actions {
+  float: right;
+}

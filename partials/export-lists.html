@@ -1,0 +1,70 @@
+<div id="export_list" class="main row">
+  
+  <div ng-include="'partials/navigation.html'"></div>
+
+  <div id="exportListsView" class="col-sm-10" ng-controller="ExportListsViewController">
+    <div class="box">
+        
+      <form id="exportListsSearch" name="exportListsSearch" class="form-horizontal" novalidate>
+        <div class="row">
+          <div class="col-sm-8 glyphicon-for-input-left">
+            <span class="glyphicon glyphicon-search"></span>
+            <input name="search" type="text" placeholder="Entrer une série de mot-clés" class="form-control input-sm"
+              autofocus="autofocus"
+              ng-model="search"
+              ng-model-options="{updateOn: 'blur'}"
+              required>
+          </div>
+          <div class="col-sm-4 see_empty">
+              <label><input type="checkbox" ng-model="see_empty" /> {{t('see-all-empty-events')}}</label>
+          </div>
+        </div>
+      </form>
+      
+      <table class="table table-striped">
+        <thead class="sortable">
+          <tr>
+              <th class="dealer_name" ng-class="selectedCls('dealer_name')" ng-click="changeSorting('dealer_name')">{{t('event-name')}}</th>
+              <th class="data total_meetings" ng-class="selectedCls('total_meetings')" ng-click="changeSorting('total_meetings')">{{t('rdv-abbr')}}</th>
+              <th class="data total_meetings_outbound" ng-class="selectedCls('total_meetings_outbound')" ng-click="changeSorting('total_meetings_outbound')">{{t('rdv-he-abbr')}}</th>
+              <th class="data total_mec" ng-class="selectedCls('total_mec')" ng-click="changeSorting('total_mec')">{{t('mec-abbr')}}</th>
+              <th class="data total_rdc" ng-class="selectedCls('total_rdc')" ng-click="changeSorting('total_rdc')">{{t('rdc-abbr')}}</th>
+              <th class="data total_invalid" ng-class="selectedCls('total_invalid')" ng-click="changeSorting('total_invalid')">{{t('invalid')}}</th>
+              <th class="data total_ap" ng-class="selectedCls('total_ap')" ng-click="changeSorting('total_ap')">{{t('ap-abbr')}}</th>
+              <th class="data total_others" ng-class="selectedCls('total_others')" ng-click="changeSorting('total_others')">{{t('others')}}</th>
+              <th class="options"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-show="!(!see_empty && (list.total_meetings + list.total_meetings_outbound + list.total_mec + list.total_rdc + list.total_invalid + list.total_others) === 0)" ng-init="initList(list)" ng-repeat="list in filteredItems = (lists | filter: search | orderBy: sort.column : sort.descending | startFrom: current_page * limit | limitTo: limit)">
+              <td class="dealer_name">
+                  <strong>{{list.dealer_name}}</strong>
+                  <span ng-show="list.date_end">
+                    <br />
+                    <span ng-show="client.is_automated">{{list.event_auto_date}}</span>
+                    <span ng-hide="client.is_automated">{{list.date_start}} {{t('date-to')}} {{list.date_end}}</span>
+                  </span>
+                  <span ng-show="list.type"><br >{{list.type}}</span>
+              </td>
+              <td class="data total_meetings" ng-class="{'not_empty': list.total_meetings > 0}">{{list.total_meetings}}</td>
+              <td class="data total_meetings_outbound" ng-class="{'not_empty': list.total_meetings_outbound > 0}">{{list.total_meetings_outbound}}</td>
+              <td class="data total_mec" ng-class="{'not_empty': list.total_mec > 0}">{{list.total_mec}}</td>
+              <td class="data total_rdc" ng-class="{'not_empty': list.total_rdc > 0}">{{list.total_rdc}}</td>
+              <td class="data total_invalid" ng-class="{'not_empty': list.total_invalid > 0}">{{list.total_invalid}}</td>
+              <td class="data total_ap" ng-class="{'not_empty': list.total_ap > 0}">{{list.total_ap}}</td>
+              <td class="data total_others" ng-class="{'not_empty': (list.total_others) > 0}">{{list.total_others}}</td>
+              <td class="options">
+                  <a class="btn btn-default input-sm stick-right" ng-click="doValidate(list)">{{t('verify')}}</a>
+                  <a class="btn btn-primary input-sm stick-left" ng-href="/call.php?action=lists/preview&id={{list.id}}&event_id={{list.event_id}}&init=1">{{t('send')}}</a>
+              </td>
+          </tr>
+          <tr ng-show="!filteredItems.length">
+            <td class="empty" colspan="9">{{t('no-list-found')}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+      
+      <div ng-include="'/partials/export-lists.validate.html'"></div>
+  </div>
+</div>

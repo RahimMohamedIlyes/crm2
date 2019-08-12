@@ -1,0 +1,142 @@
+#manageCampaignsScheduleView .actions {
+  margin-top: 10px;
+}
+#manageCampaignsScheduleView .all_horizontal,
+#manageCampaignsScheduleView .all_vertical {
+  padding: 0px;
+}
+#manageCampaignsScheduleView .all_vertical button,
+#manageCampaignsScheduleView .all_horizontal button {
+  width: 100%;
+  height: 100%;
+  border-radius: 0px;
+}
+#manageCampaignsScheduleView .all_horizontal button {
+  border-top: 0px;
+  border-left: 0px;
+  border-bottom: 0px;
+  min-height: 46px;
+}
+#manageCampaignsScheduleView .all_vertical button {
+  border: 0px;
+  min-height: 36px;
+}
+#manageCampaignsScheduleView .schedule .items li .meeting {
+    width: 160px;
+}
+#manageCampaignsScheduleView .schedule .items li:first-child .meeting {
+  width: 200px;
+}
+#manageCampaignsScheduleView table thead .outside {
+  padding: 0px;
+  border: 0px;
+}
+#manageCampaignsScheduleView table thead .outside .btn {
+  border-radius: 0px;
+  border-top: 0px;
+  border-left: 0px;
+  border-bottom: 0px;
+  height: 36px;
+  width: 100%;
+}
+#manageCampaignsScheduleView .heading .btn {
+    width: 100%;
+}
+#manageCampaignsScheduleView .heading h2 {
+  margin-top: 1px;
+}
+#manageCampaignsScheduleView #apply_to_row .modal-dialog,
+#manageCampaignsScheduleView #apply_to_column .modal-dialog,
+#manageCampaignsScheduleView #apply_to_all .modal-dialog {
+    max-width: 450px;
+}
+#manageCampaignsScheduleView #apply_to_row .modal-dialog input[type=number],
+#manageCampaignsScheduleView #apply_to_column .modal-dialog input[type=number],
+#manageCampaignsScheduleView #apply_to_all .modal-dialog input[type=number]{
+    width: 60px;
+}
+#manageCampaignsScheduleView .filters .form-control {
+  display: inline;
+  margin: 0px 5px;
+  width: auto;
+}
+#manageCampaignsScheduleView .filters select.form-control {
+  width: 100%;
+  margin-left: 0px;
+}
+#manageCampaignsScheduleView .row.footer {
+  margin-top: 5px;
+}
+#manageCampaignsScheduleView .row.footer .btn {
+  width: 100%;
+}
+#manageCampaignsScheduleView .meeting:not(.locked) table tr.highlight:not(.locked) td:not(.all_vertical):not(.all_horizontal):not(.outside),
+#manageCampaignsScheduleView .meeting:not(.locked) table tr:hover:not(.locked) td:not(.all_vertical):not(.all_horizontal):not(.outside) {
+  background-color: #428bca;
+  color: white;
+}
+#manageCampaignsScheduleView .meeting:not(.locked) table tr.highlight:not(.locked) td:not(.all_vertical):not(.all_horizontal):not(.outside) .badge,
+#manageCampaignsScheduleView .meeting:not(.locked) table tr:hover:not(.locked) td:not(.all_vertical):not(.all_horizontal):not(.outside) .badge {
+  background-color: white;
+  color: #428bca;
+}
+#manageCampaignsScheduleView .row.heading {
+  margin-bottom: 15px;
+}
+#schedule_options .dropdown-menu {
+  width: 300px;
+}
+#schedule_options .dropdown-menu .form-control {
+  width: auto !important;
+  margin: 5px;
+}
+#manageCampaignsScheduleView .total {
+  clear: both;
+  text-align: center;
+  padding-top: 15px;
+}
+#manageCampaignsScheduleView .seller {
+  margin-bottom: 15px;
+}
+#manageCampaignsScheduleView .seller label {
+  margin-top: 3px;
+  float: right;
+}
+#manageCampaignsScheduleView .holidays ul {
+  margin: 0px;
+  padding: 0px;
+  list-style-type: none;
+}
+#manageCampaignsScheduleView .holidays ul li + li {
+  margin-left: 15px;
+}
+#edit_holidays .modal-dialog {
+  width: 300px;
+}
+#edit_holidays .modal-header,
+#edit_holidays .modal-footer {
+  text-align: center;
+}
+#edit_holidays .modal-content .meeting {
+  float: none;
+  width: auto;
+  margin: 0px auto;
+}
+#manageCampaignsScheduleView .holidays li {
+  float: left;
+}
+#edit_holidays .date_exiting {
+  text-align: center;
+  font-size: 1.25em;
+}
+#manageCampaignsScheduleView .table-striped > tbody > tr.holiday > td {
+  background-color: red !important;
+  color: white;
+}
+#manageCampaignsScheduleView .holidays {
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+#manageCampaignsScheduleView .badge.holiday {
+  background-color: red;
+}

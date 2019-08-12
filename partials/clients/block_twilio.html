@@ -1,0 +1,39 @@
+<fieldset class="box twilio_history">
+    <legend class="client_nav_section" id="twilioHistory">{{t('twilio-history')}}</legend>
+    
+    <table class="table table-striped">
+        <thead>
+          <tr>
+            <th class="nowrap">{{t('date-created')}}</th>
+            <th class="nowrap">{{t('number')}}</th>
+            <th class="nowrap">{{t('duration')}}</th>
+            <th class="event nowrap">{{t('event')}}</th>
+            <th>{{t('recording')}}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="call in filteredTwilioCalls = (twilioCalls | orderBy: 'dateCreated.date':true | limitTo: twilioHistoryLimit)">
+            <td>{{call.dateCreated.date | normalDateLong}}</td>
+            <td>{{call.phoneNumber | phoneFormat }}</td>
+            <td>{{call.duration | duration }}</td>
+            <td>{{call.event}}</td>
+            <td>
+                <audio controls ng-src="{{ 'https://api.twilio.com/' + call.apiVersion + '/Accounts/' + call.accountSid + '/Recordings/' + call.sid }}" type="audio/wav"></audio>
+            </td>
+          </tr>
+          <tr ng-show="!filteredTwilioCalls.length">
+            <td class="empty" colspan="6">{{t('no-calling-history')}}</td>
+          </tr>
+        </tbody>
+        <tfoot ng-show="twilioCalls.length > 3">
+          <tr>
+            <td colspan="6">
+                <div class="see_all">
+                    <a href="" ng-show="twilioCalls.length > 3 && twilioHistoryLimit === 3" ng-click="twilioHistoryLimit = 999">{{t('see-all-calls')}}</a>
+                    <a href="" ng-show="twilioCalls.length > 3 && twilioHistoryLimit !== 3" ng-click="twilioHistoryLimit = 3">{{t('see-last-x-calls', {':amount': 3})}}</a>
+                </div>
+            </td>
+          </tr>
+        </tfoot>
+    </table>
+</fieldset>

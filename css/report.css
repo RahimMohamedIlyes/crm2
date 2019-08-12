@@ -1,0 +1,108 @@
+body {
+    margin: 0;
+    padding: 0;
+    font: 12pt "Tahoma";
+    background-color: #f3f3f3;
+    color: #333;
+}
+* {
+    box-sizing: border-box;
+    -moz-box-sizing: border-box;
+}
+.hide {display: none !important;}
+h1,h2,h3,h4,h5,h6 {margin: 0px; text-transform: uppercase;}
+h4 {font-size: 1.5em;}
+.box {
+    margin-top: 0.25cm;
+    padding: 0.25cm 0.5cm;
+    border: #ccc solid 1px;
+    overflow: hidden;
+    border-radius: 5px;
+}
+.box:first-child {
+    margin-top: 0.5cm;
+}
+.page {
+    height: 27.7cm;
+    margin: 1cm auto;
+    border: 1px #D3D3D3 solid;
+    background: white;
+    width: 21cm;
+    padding: 2cm;
+    border-radius: 5px;
+    box-shadow: 0px 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+.page,
+.inner {
+  position: relative;
+}
+.page .header {
+    padding-bottom: 0.5cm;
+    border-bottom: #ccc solid 1px;
+    overflow: hidden;
+}
+.page .footer {
+  position: absolute;
+  bottom: 2cm;
+  left: 0px;
+  padding: 0px 2cm;
+  width: 17cm;
+}
+.page .header,
+.page .infos,
+.page .footer {
+  width: 100%;
+}
+.inner {clear: both; overflow: hidden;}
+.page .infos {
+    margin-top: 0.5cm;
+}
+.left,
+.middle,
+.right {
+  float: left;
+  width: 50%;
+}
+.right {
+  float: right;
+  text-align: right;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+table thead th {
+  border-top: 1px solid #ddd;
+  border-bottom: 2px solid #ddd;
+  text-align: left;
+}
+table th,
+table td {
+  padding: 5px 10px;
+}
+table tbody tr:nth-child(odd) td,
+table tbody tr:nth-child(odd) th {
+  background-color: #f9f9f9;
+}
+@page {
+    size: A4;
+    margin: 0;
+}
+@media print {
+    body {
+        margin: 0;
+    }
+    .page {
+        margin: 0;
+        border: initial;
+        border-radius: initial;
+        width: initial;
+        min-height: initial;
+        box-shadow: initial;
+        background: initial;
+        page-break-after: always;
+        border-radius: 0px;
+        box-shadow: none;
+    }
+}

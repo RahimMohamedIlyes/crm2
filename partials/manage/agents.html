@@ -1,0 +1,135 @@
+<div class="main row">
+  
+  <div ng-include="'partials/navigation.html'"></div>
+  
+  <div id="manageAgentsView" class="col-sm-10" ng-controller="ManageAgentsViewController">
+    <div class="box">
+        
+        <p class="alert alert-success" ng-show="!has_modifications && saved">{{t('modification-success')}}</p>
+        
+        <form id="manageAgentsSearch" class="form-horizontal" novalidate>
+          <div class="row nopadding_outside">
+            <div class="col-sm-4 glyphicon-for-input-left">
+              <span class="glyphicon glyphicon-search"></span>
+              <input type="text" placeholder="{{t('enter-keywords')}}..." class="form-control input-sm search"
+                autofocus="autofocus"
+                ng-model="search"
+                ng-model-options="{updateOn: 'blur'}"
+                required>
+            </div>
+            <div class="col-sm-3">
+                <select name="type" class="form-control input-sm"
+                    ng-model="filter_active">
+                    <option value="1">{{t('active-agent-filter')}}</option>
+                    <option value="0">{{t('inactive-agent-filter')}}</option>
+                    <option value="">{{t('all-agent-filter')}}</option>
+                </select>
+            </div>
+            <div class="col-sm-3">
+                <button class="btn input-sm" ng-class="{'btn-success': has_modifications, 'btn-default': !has_modifications}" ng-click="save(agents)" ng-disabled="!has_modifications">{{t('save')}}</button>
+            </div>
+            <div class="col-sm-2">
+                <button class="btn input-sm" ng-class="{'btn-warning': has_modifications, 'btn-default': !has_modifications}" ng-click="cancel()" ng-disabled="!has_modifications">{{t('cancel')}}</button>
+            </div>
+          </div>
+        </form>
+        
+        <table class="table table-striped">
+          <thead class="sortable">
+            <tr>
+              <th class="first_name" ng-class="selectedCls('first_name')" ng-click="changeSorting('first_name')">{{t('first-name')}}</th>
+              <th class="last_name" ng-class="selectedCls('last_name')" ng-click="changeSorting('last_name')">{{t('last-name')}}</th>
+              <th class="email" ng-class="selectedCls('email')" ng-click="changeSorting('email')">{{t('email')}}</th>
+              <th class="username" ng-class="selectedCls('username')" ng-click="changeSorting('username')">{{t('username')}}</th>
+              <th class="password">{{t('password')}}</th>
+              <th title="{{t('training')}}" class="in_training" ng-class="selectedCls('in_training')" ng-click="changeSorting('in_training')">F</th>
+              <th title="{{t('inbound-search')}}" class="search_clients" ng-class="selectedCls('search_clients')" ng-click="changeSorting('search_clients')">R</th>
+              <th title="{{t('agent-export-list')}}" class="export_lists" ng-class="selectedCls('export_lists')" ng-click="changeSorting('export_lists')">E</th>
+              <th title="{{t('supervisor')}}" class="is_supervisor" ng-class="selectedCls('is_supervisor')" ng-click="changeSorting('is_supervisor')">S</th>
+              <th title="{{t('active')}}" class="is_active" ng-class="selectedCls('is_active')" ng-click="changeSorting('is_active')">A</th>
+              <th title="{{t('alerts')}}" class="alerts" ng-class="selectedCls('alerts')" ng-click="changeSorting('alerts')">A</th>
+              <th title="{{t('sip')}}" class="sip" ng-class="selectedCls('sip')" ng-click="changeSorting('sip')">SIP</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="agent in filteredItems = (agents | filter: search | filter: {is_active: filter_active, is_system: '0'} | startFrom: current_page * limit | limitTo: limit | orderBy: sort.column : sort.descending)" ng-class="{training: agent.in_training === '1'}">
+              <td class="first_name"><input class="form-control input-sm" type="text" ng-model="agent.first_name" ng-change="setModifications(true)" /></td>
+              <td class="last_name"><input class="form-control input-sm" type="text" ng-model="agent.last_name" ng-change="setModifications(true)" /></td>
+              <td class="email"><input class="form-control input-sm" type="email" ng-model="agent.email" ng-change="setModifications(true)" /></td>
+              <td class="username"><input class="form-control input-sm" type="text" ng-model="agent.username" ng-change="setModifications(true)" /></td>
+              <td class="password">
+                <button class="btn btn-warning input-sm" ng-class="{hide: agent.modify_password}" ng-click="setPassword($event, agent)">{{t('modify')}}</button>
+                <input class="form-control input-sm" type="password" ng-class="{hide: !agent.modify_password}" ng-change="setModifications(true)" ng-model="agent.password" />
+              </td>
+              <td title="{{t('training')}}" class="in_training"><input type="checkbox" ng-model="agent.in_training" ng-true-value="1" ng-false-value="0" ng-change="setModifications(true)" /></td>
+              <td title="{{t('inbound-search')}}" class="search_clients"><input type="checkbox" ng-model="agent.permissions.search_clients" ng-change="setModifications(true)" /></td>
+              <td title="{{t('agent-export-list')}}" class="export_lists"><input type="checkbox" ng-model="agent.permissions.export_lists" ng-change="setModifications(true)" /></td>
+              <td title="{{t('supervisor')}}" class="is_supervisor"><input type="checkbox" ng-model="agent.is_supervisor" ng-true-value="1" ng-false-value="0" ng-change="setModifications(true)" /></td>
+              <td title="{{t('active')}}" class="is_active"><input type="checkbox" ng-model="agent.is_active" ng-true-value="1" ng-false-value="0" ng-change="setModifications(true)" /></td>
+              <td title="{{t('alerts')}}" class="alerts"><input type="checkbox" ng-model="agent.can_see_alerts" ng-true-value="1" ng-false-value="0" ng-change="setModifications(true)" /></td>
+              <td title="{{t('sip')}}" class="sip"><input type="checkbox" ng-model="agent.can_sip" ng-true-value="1" ng-false-value="0" ng-change="setModifications(true)" /></td>
+            </tr>
+            <tr ng-show="!filteredItems.length">
+              <td class="empty" colspan="12">{{t('no-agent-found')}}</td>
+            </tr>
+          </tbody>
+        </table>
+      
+      <form id="manageAgentsAdd" name="addAgent" ng-submit="save(add_agent)">
+        <table class="table add">
+         <tbody>
+            <tr>
+               <td title="{{t('first-name')}}" class="first_name"><input ng-change="setAutoValue(add_agent)" placeholder="{{t('first-name')}}" class="form-control input-sm" type="text" ng-model="add_agent.first_name" required /></td>
+               <td title="{{t('last-name')}}" class="last_name"><input ng-change="setAutoValue(add_agent)" placeholder="{{t('last-name')}}" class="form-control input-sm" type="text" ng-model="add_agent.last_name" required /></td>
+               <td title="{{t('email')}}" class="email"><input placeholder="{{t('email')}}" class="form-control input-sm" type="email" ng-model="add_agent.email" ng-change="add_agent.email_changed = true;" required /></td>
+               <td title="{{t('username')}}" class="username"><input placeholder="{{t('username')}}" class="form-control input-sm" type="text" ng-model="add_agent.username" ng-change="add_agent.username_changed = true;" required /></td>
+               <td title="{{t('password')}}" class="password"><input placeholder="{{t('password')}}" class="form-control input-sm" type="text" ng-model="add_agent.password" required /></td>
+               <td title="{{t('training')}}" class="in_training"><input type="checkbox" ng-model="add_agent.in_training" ng-true-value="1" ng-false-value="0" /></td>
+               <td title="{{t('inbound-search')}}" class="search_clients"><input type="checkbox" ng-model="add_agent.permissions.search_clients" /></td>
+               <td title="{{t('agent-list-export')}}" class="export_lists"><input type="checkbox" ng-model="add_agent.permissions.export_lists" /></td>
+               <td title="{{t('supervisor')}}" class="is_supervisor"><input type="checkbox" ng-model="add_agent.is_supervisor" ng-true-value="1" ng-false-value="0" /></td>
+               <td title="{{t('active')}}" class="is_active"><input type="checkbox" ng-model="add_agent.is_active" ng-true-value="1" ng-false-value="0" checked /></td>
+               <td title="{{t('alerts')}}" class="alerts"><input type="checkbox" ng-model="add_agent.can_see_alerts" ng-true-value="1" ng-false-value="0" checked /></td>
+               <td title="{{t('sip')}}" class="sip"><input type="checkbox" ng-model="add_agent.can_sip" ng-true-value="1" ng-false-value="0" checked /></td>
+            </tr>
+          <tbody>
+          <tfoot>
+            <tr>
+                <td colspan="12">
+                    <input type="submit" class="input-sm btn" ng-class="{'btn-default': addAgent.$invalid, 'btn-primary': addAgent.$valid}" value="{{t('add-this-agent')}}" ng-disabled="addAgent.$invalid" />
+                </td>
+            </tr>
+          </tfoot>
+        </table>
+      </form>
+      
+      <!--<div ng-show="filteredItems.length > 1" class="pagination_container">
+        <ul class="pagination">
+          <li ng-class="{disabled: current_page == 0}"><a href="" ng-click="current_page = (current_page - 1 < 1) ? 0 : current_page - 1">&laquo;</a></li>
+          <li ng-repeat="n in [] | range:total_pages" ng-class="{active: current_page == n}"><a href="" ng-click="$parent.current_page = n">{{n + 1}}</a></li>
+          <li ng-class="{disabled: current_page + 1 >= total_pages}"><a href="" ng-click="current_page = (current_page + 1 >= total_pages) ? current_page : current_page + 1">&raquo;</a></li>
+        </ul>
+      </div> -->
+    </div>
+    
+    <!-- DUPLICATE AGENT -->
+    <div class="modal" id="duplicate_agent" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">{{t('modal-close')}}</span></button>
+            <h4 class="modal-title" id="myModalLabel">{{t('agent-already-exist')}}</h4>
+          </div>
+          <div class="modal-body">
+            {{t('agent-duplicate-username')}} <strong>{{add_agent.username}}</strong>
+            {{t('agent-duplicate-or-email')}} <strong>{{add_agent.email}}</strong> 
+            {{t('agent-duplicate-already-exist')}} {{t('agent-duplicate-change-infos')}}            
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-dismiss="modal">OK</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

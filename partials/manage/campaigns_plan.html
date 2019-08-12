@@ -1,0 +1,83 @@
+<div class="main row">
+  
+  <div ng-include="'partials/navigation.html'"></div>
+  
+  <div id="manageCampaignsPlanView" class="col-sm-10" ng-controller="ManageCampaignsPlanViewController">
+    
+    <p class="return"><a href="#/manage/campaigns"><i class="glyphicon glyphicon-arrow-left"></i>  {{t('return-campaign-manage')}}</a></p>
+    
+    <div ng-include="'partials/manage/campaign_info.html'"></div>
+    
+    <div class="box">
+      <form ng-submit="save(planning)">
+        <table class="table table-striped">
+          <thead class="sortable">
+            <tr>
+              <th class="agent_last_name" ng-class="selectedCls('agent_last_name')" ng-click="changeSorting('agent_last_name')">{{t('last-name')}}</th>
+              <th class="agent_first_name" ng-class="selectedCls('agent_first_name')" ng-click="changeSorting('agent_first_name')">{{t('first-name')}}</th>
+              <th class="l">{{t('renting')}}</th>
+              <th class="l">{{t('funding')}}</th>
+              <th class="l">{{t('service')}}</th>
+              <th class="l">{{t('conquest')}}</th>
+              <th class="l">{{t('media-role')}}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="p in filteredItems = (planning | orderBy: sort.column : sort.descending)">
+              <td>{{p.agent_last_name}}</td>
+              <td>{{p.agent_first_name}}</td>
+              <td>
+                <div class="block">1<br /><input ng-true-value="1" ng-false-value="0" ng-change="update()" type="checkbox" ng-model="p.L1" ng-change="p.is_modified = true" /></div>
+                <div class="block">2<br /><input ng-true-value="1" ng-false-value="0" ng-change="update()" type="checkbox" ng-model="p.L2" ng-change="p.is_modified = true" /></div>
+                <div class="block">3<br /><input ng-true-value="1" ng-false-value="0" ng-change="update()" type="checkbox" ng-model="p.L3" ng-change="p.is_modified = true" /></div>
+                <div class="block">4<br /><input ng-true-value="1" ng-false-value="0" ng-change="update()" type="checkbox" ng-model="p.L4" ng-change="p.is_modified = true" /></div>
+                <div class="block">5<br /><input ng-true-value="1" ng-false-value="0" ng-change="update()" type="checkbox" ng-model="p.L5" ng-change="p.is_modified = true" /></div>
+              </td>
+              <td>
+                <div class="block">1<br /><input ng-true-value="1" ng-false-value="0" ng-change="update()" type="checkbox" ng-model="p.F1" ng-change="p.is_modified = true" /></div>
+                <div class="block">2<br /><input ng-true-value="1" ng-false-value="0" ng-change="update()" type="checkbox" ng-model="p.F2" ng-change="p.is_modified = true" /></div>
+                <div class="block">3<br /><input ng-true-value="1" ng-false-value="0" ng-change="update()" type="checkbox" ng-model="p.F3" ng-change="p.is_modified = true" /></div>
+                <div class="block">4<br /><input ng-true-value="1" ng-false-value="0" ng-change="update()" type="checkbox" ng-model="p.F4" ng-change="p.is_modified = true" /></div>
+                <div class="block">5<br /><input ng-true-value="1" ng-false-value="0" ng-change="update()" type="checkbox" ng-model="p.F5" ng-change="p.is_modified = true" /></div>
+              </td>
+              <td>
+                <div class="block">1<br /><input ng-true-value="1" ng-false-value="0" ng-change="update()" type="checkbox" ng-model="p.S1" ng-change="p.is_modified = true" /></div>
+                <div class="block">2<br /><input ng-true-value="1" ng-false-value="0" ng-change="update()" type="checkbox" ng-model="p.S2" ng-change="p.is_modified = true" /></div>
+                <div class="block">3<br /><input ng-true-value="1" ng-false-value="0" ng-change="update()" type="checkbox" ng-model="p.S3" ng-change="p.is_modified = true" /></div>
+                <div class="block">4<br /><input ng-true-value="1" ng-false-value="0" ng-change="update()" type="checkbox" ng-model="p.S4" ng-change="p.is_modified = true" /></div>
+                <div class="block">5<br /><input ng-true-value="1" ng-false-value="0" ng-change="update()" type="checkbox" ng-model="p.S5" ng-change="p.is_modified = true" /></div>
+              </td>
+              <td>
+                <div class="block">1<br /><input ng-true-value="1" ng-false-value="0" ng-change="update()" type="checkbox" ng-model="p.C1" ng-change="p.is_modified = true" /></div>
+                <div class="block">2<br /><input ng-true-value="1" ng-false-value="0" ng-change="update()" type="checkbox" ng-model="p.C2" ng-change="p.is_modified = true" /></div>
+                <div class="block">3<br /><input ng-true-value="1" ng-false-value="0" ng-change="update()" type="checkbox" ng-model="p.C3" ng-change="p.is_modified = true" /></div>
+                <div class="block">4<br /><input ng-true-value="1" ng-false-value="0" ng-change="update()" type="checkbox" ng-model="p.C4" ng-change="p.is_modified = true" /></div>
+                <div class="block">5<br /><input ng-true-value="1" ng-false-value="0" ng-change="update()" type="checkbox" ng-model="p.C5" ng-change="p.is_modified = true" /></div>
+              </td>
+              <td>
+                <div class="block">1<br /><input ng-true-value="1" ng-false-value="0" ng-change="update()" type="checkbox" ng-model="p.M1" ng-change="p.is_modified = true" /></div>
+                <div class="block">2<br /><input ng-true-value="1" ng-false-value="0" ng-change="update()" type="checkbox" ng-model="p.M2" ng-change="p.is_modified = true" /></div>
+                <div class="block">3<br /><input ng-true-value="1" ng-false-value="0" ng-change="update()" type="checkbox" ng-model="p.M3" ng-change="p.is_modified = true" /></div>
+                <div class="block">4<br /><input ng-true-value="1" ng-false-value="0" ng-change="update()" type="checkbox" ng-model="p.M4" ng-change="p.is_modified = true" /></div>
+                <div class="block">5<br /><input ng-true-value="1" ng-false-value="0" ng-change="update()" type="checkbox" ng-model="p.M5" ng-change="p.is_modified = true" /></div>
+              </td>
+            </tr>
+            <tr ng-show="!filteredItems.length">
+              <td class="empty" colspan="25">{{t('no-agent-found')}}</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="25">
+                <div class="actions">
+                  <input ng-disabled="!updated" class="btn btn-success input-sm" type="submit" value="Sauvegarder" />
+                  <button ng-disabled="!updated" class="btn btn-default input-sm" ng-click="reset()">{{t('cancel')}}</button>
+                </div>
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+      </form>
+    </div>
+  </div>
+</div>

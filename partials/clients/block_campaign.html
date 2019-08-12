@@ -1,0 +1,126 @@
+<fieldset class="box calls_in_progress">
+	<legend class="client_nav_section" id="clientCampaign">{{t('clients-campaign-title')}}</legend>
+		
+	<div class="row nopadding_outside">
+		<div class="col-sm-4" id="clientCallNumber">
+			
+			<!-- PHONE TYPE BUTTON ICONS -->
+			<div class="btn-group numbers" ng-if="!user_infos.can_sip">
+				<button ng-click="getNumber(1)" class="btn btn-default" ng-class="{active: phone_idx === 1, invalid: client.phone1_invalid, npc: client.phone1_do_not_call, nostatus: !client.phone1_valid && !client.phone1_invalid && !client.phone1_do_not_call}"><i class="glyphicon glyphicon-home"></i></button>
+				<button ng-click="getNumber(2)" class="btn btn-default" ng-class="{active: phone_idx === 2, invalid: client.phone2_invalid, npc: client.phone2_do_not_call, nostatus: !client.phone2_valid && !client.phone2_invalid && !client.phone2_do_not_call}"><i class="glyphicon glyphicon-briefcase"></i></button>
+				<button ng-click="getNumber(3)" class="btn btn-default" ng-class="{active: phone_idx === 3, invalid: client.phone3_invalid, npc: client.phone3_do_not_call, nostatus: !client.phone3_valid && !client.phone3_invalid && !client.phone3_do_not_call}"><i class="glyphicon glyphicon-phone"></i></button>
+			</div>
+			
+			<!-- PHONE TYPE BUTTON ICONS -->
+			<div class="btn-group numbers" ng-if="user_infos.can_sip">
+				<a ng-href="sip:{{eventConfigs.sip.value}}{{ ((client.phone1_long_distance ? 1 : '') + cleanNumber(getPhoneFromIdx(1))) }}" ng-click="getNumber(1)" class="btn btn-default" ng-class="{active: phone_idx === 1, invalid: client.phone1_invalid, npc: client.phone1_do_not_call, nostatus: !client.phone1_valid && !client.phone1_invalid && !client.phone1_do_not_call}"><i class="glyphicon glyphicon-home" style="margin: 0"></i></a>
+				<a ng-href="sip:{{eventConfigs.sip.value}}{{ ((client.phone2_long_distance ? 1 : '') + cleanNumber(getPhoneFromIdx(2))) }}" ng-click="getNumber(2)" class="btn btn-default" ng-class="{active: phone_idx === 2, invalid: client.phone2_invalid, npc: client.phone2_do_not_call, nostatus: !client.phone2_valid && !client.phone2_invalid && !client.phone2_do_not_call}"><i class="glyphicon glyphicon-briefcase" style="margin: 0"></i></a>
+				<a ng-href="sip:{{eventConfigs.sip.value}}{{ ((client.phone3_long_distance ? 1 : '') + cleanNumber(getPhoneFromIdx(3))) }}" ng-click="getNumber(3)" class="btn btn-default" ng-class="{active: phone_idx === 3, invalid: client.phone3_invalid, npc: client.phone3_do_not_call, nostatus: !client.phone3_valid && !client.phone3_invalid && !client.phone3_do_not_call}"><i class="glyphicon glyphicon-phone" style="margin: 0"></i></a>
+			</div>
+			
+			<!-- PHONE BOX CONTENT (NAME + PHONE #) -->
+			<p ng-hide="client.call_number !== undefined" class="message bg-success big"><i class="glyphicon glyphicon-arrow-up"></i></p>
+			<p ng-hide="client.call_number === undefined" ng-class="{'bg-success': client.call_number_is_valid, 'bg-danger': !client.call_number_is_valid, 'bg-warning': $eval('!client.phone' + phone_idx + '_valid') && $eval('!client.phone' + phone_idx + '_invalid') && $eval('!client.phone' + phone_idx + '_do_not_call')}" class="message big">
+
+				<span class="name">
+					<span ng-show="client.gender === 'M'">{{t('clients-sidebar-male')}}</span> 
+					<span ng-show="client.gender === 'F'">{{t('clients-sidebar-female')}}</span> 
+					{{client.first_name}} {{client.last_name}}
+				</span>
+				<br />
+
+				<span ng-show="client.is_long_distance">1 </span>
+				
+				<strong ng-show="phone_idx">{{getPhoneFromIdx(phone_idx)}}</strong>
+				<strong ng-hide="phone_idx">{{client.call_number}}</strong>
+			
+				<span ng-show="client.call_number_ext"><br />#{{client.call_number_ext}}</span>
+			</p>
+
+			<!-- PHONE STATUS OPTIONS (VALID/INVALID/NPC/?) -->
+			<div class="btn-group btn-group4" ng-show="phone_idx < 2">
+				<button class="btn btn-default" ng-disabled="locked || phoneIsInvalid(client.call_number) || client.phone1_valid" ng-class="{active: client.phone1_valid && client.call_number !== undefined}" ng-click="setPhoneStatus(1, 'valid', false);"><i class="glyphicon glyphicon-ok"></i>&nbsp;&nbsp;{{t('valid')}}</button>
+				<button class="btn btn-default" ng-disabled="locked || client.phone1_invalid" ng-class="{active: client.phone1_invalid && client.call_number !== undefined && status === 'invalid'}" ng-click="setPhoneStatus(1, 'invalid', false);"><i class="glyphicon glyphicon-trash"></i>&nbsp;&nbsp;{{t('invalid')}}</button>
+				<button class="btn btn-default" ng-disabled="locked || phoneIsInvalid(client.call_number) || client.phone1_do_not_call" ng-class="{active: client.phone1_do_not_call && client.call_number !== undefined}" ng-click="setPhoneStatus(1, 'do_not_call', false);"><i class="glyphicon glyphicon-remove"></i>&nbsp;&nbsp;{{t('npc')}}</button>
+				<button class="btn btn-default unknown" ng-disabled="locked || phoneIsInvalid(client.call_number)" ng-class="{active: !client.phone1_valid && !client.phone1_invalid && !client.phone1_do_not_call && client.call_number !== undefined}" ng-click="setPhoneStatus(1, undefined, false);"><i class="glyphicon glyphicon-question-sign"></i></button>
+			</div>
+			<div class="btn-group btn-group4" ng-show="phone_idx == 2">
+				<button class="btn btn-default" ng-disabled="locked || phoneIsInvalid(client.call_number) || client.phone2_valid" ng-class="{active: client.phone2_valid && client.call_number !== undefined}" ng-click="setPhoneStatus(2, 'valid', false);"><i class="glyphicon glyphicon-ok"></i>&nbsp;&nbsp;{{t('valid')}}</button>
+				<button class="btn btn-default" ng-disabled="locked || client.phone2_invalid" ng-class="{active: client.phone2_invalid && client.call_number !== undefined && status === 'invalid'}" ng-click="setPhoneStatus(2, 'invalid', false);"><i class="glyphicon glyphicon-trash"></i>&nbsp;&nbsp;{{t('invalid')}}</button>
+				<button class="btn btn-default" ng-disabled="locked || phoneIsInvalid(client.call_number) === undefined || client.phone2_do_not_call" ng-class="{active: client.phone2_do_not_call && client.call_number !== undefined}" ng-click="setPhoneStatus(2, 'do_not_call', false);"><i class="glyphicon glyphicon-remove"></i>&nbsp;&nbsp;{{t('npc')}}</button>
+				<button class="btn btn-default unknown" ng-disabled="locked || phoneIsInvalid(client.call_number)" ng-class="{active: !client.phone2_valid && !client.phone2_invalid && !client.phone2_do_not_call && client.call_number !== undefined}" ng-click="setPhoneStatus(2, undefined, false);"><i class="glyphicon glyphicon-question-sign"></i></button>
+			</div>
+			<div class="btn-group btn-group4" ng-show="phone_idx == 3">
+				<button class="btn btn-default" ng-disabled="locked || phoneIsInvalid(client.call_number) || client.phone3_valid" ng-class="{active: client.phone3_valid && client.call_number !== undefined}" ng-click="setPhoneStatus(3, 'valid', false);"><i class="glyphicon glyphicon-ok"></i>&nbsp;&nbsp;{{t('valid')}}</button>
+				<button class="btn btn-default" ng-disabled="locked || client.phone3_invalid" ng-class="{active: client.phone3_invalid && client.call_number !== undefined && status === 'invalid'}" ng-click="setPhoneStatus(3, 'invalid', false);"><i class="glyphicon glyphicon-trash"></i>&nbsp;&nbsp;{{t('invalid')}}</button>
+				<button class="btn btn-default" ng-disabled="locked || phoneIsInvalid(client.call_number) || client.phone3_do_not_call" ng-class="{active: client.phone3_do_not_call && client.call_number !== undefined}" ng-click="setPhoneStatus(3, 'do_not_call', false);"><i class="glyphicon glyphicon-remove"></i>&nbsp;&nbsp;{{t('npc')}}</button>
+				<button class="btn btn-default unknown" ng-disabled="locked || phoneIsInvalid(client.call_number)" ng-class="{active: !client.phone3_valid && !client.phone3_invalid && !client.phone3_do_not_call && client.call_number !== undefined}" ng-click="setPhoneStatus(3, undefined, false);"><i class="glyphicon glyphicon-question-sign"></i></button>
+			</div>
+		</div>
+
+		<!-- ACTIVE STATUS -->
+		<div class="col-sm-4 input-full status">
+			<h3>{{t('active')}}</h3>
+			<ul class="selectors noselect" ng-class="{disabled: locked || status === 'invalid' || phoneIsInvalid(client.call_number)}">
+				<li ng-dblclick="setStatus('bv')" ng-class="{active: status == 'bv'}" class="positive">{{'bv' | toStatusName}} <span class="icon"></span></li>
+				<li ng-dblclick="setStatus('pl')" ng-class="{active: status == 'pl'}" class="positive">{{'pl' | toStatusName}} <span class="icon"></span></li>
+				<li ng-dblclick="setStatus('pd')" ng-class="{active: status == 'pd'}" class="positive">{{'pd' | toStatusName}} <span class="icon"></span></li>
+				<li ng-dblclick="setStatus('pdr')" ng-class="{active: status == 'pdr'}" class="positive">{{'pdr' | toStatusName}} <span class="icon"></span></li>
+				<li ng-dblclick="setStatus('bf')" ng-class="{active: status == 'bf'}" class="positive">{{'bf' | toStatusName}} <span class="icon"></span></li>
+				<li ng-dblclick="setStatus('lo')" ng-class="{active: status == 'lo'}" class="positive">{{'lo' | toStatusName}} <span class="icon"></span></li>
+			</ul>
+		</div>
+		
+		<!-- FINAL STATUS -->
+		<div class="col-sm-4 input-full status">
+			<h3>{{t('final')}}</h3>
+			
+			<!-- FAULTY SHEET -->
+			<h3 class="faulty-sheet" style="right: 0" ng-class="{active: status == 'err'}">
+				<a href ng-click="setFaulty()">
+					<i class="fa fa-remove fa-margin-right"></i>
+					{{t('faulty-sheet')}}
+				</a>
+			</h3>
+			
+			<ul class="selectors noselect" ng-class="{disabled: locked || status === 'invalid' || phoneIsInvalid(client.call_number)}">
+				<li class="positive with-btn-group" ng-class="{active: ['pi', 'pi-npv', 'pi-tl', 'pi-td', 'pi-i', 'pi-a'].indexOf(status) !== -1}">
+					<!-- Split button -->
+					<div class="btn-group">
+						<button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+							{{(currentPiStatus || 'pi') | toStatusName}} <span class="icon"></span>
+							<span class="caret"></span>
+						</button>
+						<ul class="dropdown-menu">
+							<li><a href ng-click="setStatus('pi-npv')">{{'pi-npv' | toStatusName}}</a></li>
+							<li><a href ng-click="setStatus('pi-tl')">{{'pi-tl' | toStatusName}}</a></li>
+							<li><a href ng-click="setStatus('pi-td')">{{'pi-td' | toStatusName}}</a></li>
+							<li><a href ng-click="setStatus('pi-i')">{{'pi-i' | toStatusName}}</a></li>
+							<li><a href ng-click="setStatus('pi-a')">{{'pi-a' | toStatusName}}</a></li>
+						</ul>
+					</div>
+				</li>
+				<li ng-dblclick="setStatus('mec')" ng-class="{active: status == 'mec'}" class="positive">{{'mec' | toStatusName}} <span class="icon"></span></li>
+				<li ng-dblclick="setStatus('nr')" ng-class="{active: status == 'nr'}" class="positive">{{'nr' | toStatusName}} <span class="icon"></span></li>
+				<li ng-dblclick="setStatus('rdc')" ng-class="{active: status == 'rdc'}" class="positive">{{'rdc' | toStatusName}} <span class="icon"></span></li>
+				<li ng-dblclick="setStatus('d')" ng-class="{active: status == 'd'}" class="positive">{{'d' | toStatusName}} <span class="icon"></span></li>
+				<li class="positive with-btn-group" ng-class="{active: ['ap', 'ap-cc', 'ap-ac', 'ap-ae', 'ap-p', 'ap-a'].indexOf(status) !== -1}">
+					<!-- Split button -->
+					<div class="btn-group">
+						<button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+							{{(currentApStatus || 'ap') | toStatusName}} <span class="icon"></span>
+							<span class="caret"></span>
+						</button>
+						<ul class="dropdown-menu">
+							<li><a href ng-click="setStatus('ap-cc')">{{'ap-cc' | toStatusName}}</a></li>
+							<li><a href ng-click="setStatus('ap-ac')">{{'ap-ac' | toStatusName}}</a></li>
+							<li><a href ng-click="setStatus('ap-ae')">{{'ap-ae' | toStatusName}}</a></li>
+							<li><a href ng-click="setStatus('ap-p')">{{'ap-p' | toStatusName}}</a></li>
+							<li><a href ng-click="setStatus('ap-a')">{{'ap-a' | toStatusName}}</a></li>
+						</ul>
+					</div>
+				</li>
+			</ul>
+		</div>
+	</div>
+</fieldset>

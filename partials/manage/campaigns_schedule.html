@@ -1,0 +1,122 @@
+<div class="main row">
+  
+  <div ng-include="'partials/navigation.html'"></div>
+  
+  <div id="manageCampaignsScheduleView" class="col-sm-10" ng-controller="ManageCampaignsScheduleViewController">
+    
+    <div class="box">
+        
+        <p ng-show="has_saved" class="alert alert-success">{{t('schedule-save-success')}}</p>
+        
+        <div class="heading row nopadding_outside filters">
+            <div class="col-sm-5">
+                <select ng-disabled="!has_saved && has_update"
+                    class="form-control input-sm event"
+                    ng-model="selected_event"
+                    ng-change="selectEvent(selected_event)"
+                    ng-options="event.name for event in events">
+
+                    <option value="">- {{t('select-event')}} -</option>
+                </select>
+            </div>
+            <div class="col-sm-2">
+                <div id="schedule_options" class="dropdown">
+                    <a ng-disabled="!selected_event" class="btn btn-default input-sm" role="button" data-toggle="dropdown" data-target="#" href=""><i class="glyphicon glyphicon-wrench"></i> {{t('options')}} <span class="caret"></span></a>
+                    <div class="dropdown-menu" role="menu" aria-labelledby="dLabel">
+                        {{t('schedule-options-from')}}
+                        <input ng-disabled="!selected_event" ng-model="start_hour" ng-change="update()" type="number" class="form-control input-sm" min="0" max="23" value="9" />
+                        {{t('schedule-options-to')}}
+                        <input ng-disabled="!selected_event" ng-model="end_hour" ng-change="update()" type="number" class="form-control input-sm" min="0" max="23" value="21" />
+                        {{t('schedule-options-by')}}
+                        <select ng-disabled="!selected_event" ng-model="hour_slice" ng-change="update()" class="form-control input-sm">
+                            <option value="2">{{t('schedule-options-hour')}}</option>
+                            <option value="1">{{t('schedule-options-half-hour')}}</option>
+                        </select>.
+
+                        <br />
+                        <br />
+                        {{t('schedule-meeting-required')}}
+
+                        <input type="number" ng-model="slot_buffer" ng-change="update()" class="form-control input-sm" min="0" max="25" value="3" />.
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-3">
+                <button type="button" ng-disabled="!has_update" ng-click="save(selected_event, slots, start_hour, end_hour, hour_slice, slot_buffer)" class="btn input-sm" ng-class="{'btn-default': !has_update, 'btn-success': has_update}">{{t('save')}}</button>
+            </div>
+            <div class="col-sm-2">
+                <button type="button" ng-disabled="!has_update" ng-click="reset()" class="btn btn-default input-sm">{{t('cancel')}}</button>
+            </div>
+        </div>
+
+        <div ng-include="'/partials/manage/campaigns_schedule.regular.html'" ng-if="is_automated === '0'"></div>
+        <div ng-include="'/partials/manage/campaigns_schedule.automated.html'" ng-if="is_automated === '1'"></div>
+    </div>
+    
+    <!-- APPLY TO ALL -->
+    <div class="modal" id="apply_to_all" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+            <form ng-submit="applyToAll()">
+                <div class="modal-header">
+                  <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">{{t('close')}}</span></button>
+                  <h4 class="modal-title" id="myModalLabel">{{t('apply-all-lines-columns')}}</h4>
+                </div>
+                <div class="modal-body">
+                    <label>{{t('meetings-available-hour')}}</label>
+                    <input type="number" class="form-control input-sm" min="0" max="99" ng-model="applyToAllNumber" />
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-default" data-dismiss="modal">{{t('cancel')}}</button>
+                  <input type="submit" class="btn btn-primary" value="Appliquer" />
+                </div>
+            </form>
+        </div>
+      </div>
+    </div>
+      
+    <!-- APPLY TO ROW -->
+    <div class="modal" id="apply_to_row" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+            <form ng-submit="applyToRow(applyToRowHour)">
+                <div class="modal-header">
+                  <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">{{t('close')}}</span></button>
+                  <h4 class="modal-title" id="myModalLabel">{{t('apply-all-lines')}}</h4>
+                </div>
+                <div class="modal-body">
+                    <label>{{t('meetings-available-hour')}}</label>
+                    <input type="number" class="form-control input-sm" min="0" max="99" ng-model="applyToRowNumber" />
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-default" data-dismiss="modal">{{t('cancel')}}</button>
+                  <input type="submit" class="btn btn-primary" value="Appliquer" />
+                </div>
+            </form>
+        </div>
+      </div>
+    </div>
+    
+    <!-- APPLY TO COLUMN -->
+    <div class="modal" id="apply_to_column" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+            <form ng-submit="applyToColumn(applyToColumnDate)">
+                <div class="modal-header">
+                  <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">{{t('close')}}</span></button>
+                  <h4 class="modal-title" id="myModalLabel">{{t('apply-all-columns')}}</h4>
+                </div>
+                <div class="modal-body">
+                    <label>{{t('meetings-available-hour')}}</label>
+                    <input type="number" class="form-control input-sm" min="0" max="99" ng-model="applyToColumnNumber" />
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-default" data-dismiss="modal">{{t('cancel')}}</button>
+                  <input type="submit" class="btn btn-primary" value="Appliquer" />
+                </div>
+            </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

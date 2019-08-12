@@ -1,0 +1,364 @@
+<div id="clientContainer" ng-class="{is_affixed: nav_is_affixed}">
+	<div class="inner">
+		<div id="clientNavigation" class="row navigation nopadding">
+			<div class="col-sm-3 left">
+				<a href="" ng-click="goBack(false, false, false, backClientUrl)" class="btn btn-default noborderradius"><i class="glyphicon glyphicon-arrow-left"></i> {{backClientText}}</a>
+			</div>
+			<div class="col-sm-5 middle">
+				<nav class="navbar navbar-default noborderradius" role="navigation">
+					<ul class="nav navbar-nav" id="clientNavSections">
+						<li title="{{t('total-meeting')}}" class="rdv" ng-class="{'not_empty': stats.total_meetings > 0}">
+							{{stats.total_meetings}}
+						</li>
+						<li title="{{t('total-evening-reminder')}}" class="evening" ng-class="{'not_empty': stats.total_postpone_evening > 0}">
+							{{stats.total_postpone_evening}}
+						</li>
+						<li title="{{t('total-postponed-call')}}" class="postpone" ng-class="{'not_empty': stats.total_postpone_date > 0}">
+							{{stats.total_postpone_date}}
+						</li>
+						<li class="next" ng-class="{'not_empty': next_postpone_date}">
+							<span ng-show="next_postpone_date">{{t('next-postponed-call')}} <strong>{{next_postpone_date | normalDateLong}}</strong></span>
+							<span ng-hide="next_postpone_date">{{t('no-futur-postpone-call')}}</span>
+						</li>
+					</ul>
+				</nav>
+			</div>
+			<div class="col-sm-4 right">
+				<button class="btn noborderradius" ng-class="{'btn-default': locked || !canPostpone(), 'btn-warning': !locked && canPostpone()}" ng-click="openPostpone()" ng-disabled="locked || !canPostpone()"><i class="glyphicon glyphicon-time"></i> &nbsp;&nbsp;<span ng-bind-html="t('clients-head-postpone')"></span></button>
+				<button ng-click="next()" ng-show="!is_viewing_client" class="btn noborderradius" ng-class="{'btn-default': !isReadyForNext, 'btn-success': isReadyForNext}" ng-disabled="!isReadyForNext">{{t('clients-head-next')}} &nbsp;&nbsp;<i class="glyphicon glyphicon-arrow-right"></i></button>
+				<button ng-show="is_viewing_client" class="btn noborderradius" ng-class="{'btn-default': !has_update, 'btn-success': has_update}" ng-click="save(client)" ng-disabled="!has_update"><i class="glyphicon glyphicon-floppy-saved"></i> &nbsp;&nbsp;{{t('clients-head-save')}}</button>
+			</div>
+		</div>
+		
+		<div class="row infos">
+			<div class="col-sm-3" id="clientInfos">
+				<div class="content">
+					<div ng-include="'partials/clients_sidebar.html'"></div>
+				</div>
+			</div>
+			
+			<div class="col-sm-9" id="clientDetails">
+				
+				<p class="alert alert-success" ng-show="is_viewing_client && is_saved">{{t('clients-msg-saved')}}</p>
+				<p class="alert alert-danger" ng-show="client.was_postpone_date && !is_viewing_client && datePast(client.was_postpone_date) && clearPostpone"><i class="glyphicon glyphicon-warning-sign" ng-class="{superalert: from_another_list || from_another_event}"></i>&nbsp;&nbsp;&nbsp;<span ng-bind-html="t('clients-msg-postpone', {':date': toCalendar(client.was_postpone_date)})"></span> <u ng-show="from_another_list">{{t('clients-msg-postpone-list')}}</u><u ng-show="from_another_event">{{t('clients-msg-postpone-event')}}</u></p>
+				<p class="alert alert-info" ng-show="client.postpone_evening == 1 && !is_viewing_client"><i class="glyphicon glyphicon-warning-sign"></i>&nbsp;&nbsp;&nbsp;{{t('clients-msg-evening')}}</p>
+				
+				<div ng-include="'partials/clients/block_memo.html'"></div>
+				<div ng-show="client.calls.length" ng-include="'partials/clients/block_history.html'"></div>
+				<div ng-show="twilioCalls.length" ng-include="'partials/clients/block_twilio.html'"></div>
+				<div class="section" data-rel="1" ng-include="'partials/clients/block_campaign.html'"></div>
+				<div class="section" data-rel="2" ng-include="'partials/clients/block_frames.html'"></div>
+				<div class="section" data-rel="3" ng-include="'partials/clients/block_car.html'"></div>
+				
+				<div ng-include="'partials/clients/block_comments.html'"></div>
+				<div class="section" data-rel="4">
+					<div ng-show="showMeetingWithSeller(client)" ng-include="'partials/clients/block_meeting_small.html'"></div>
+					<div ng-show="!client.vouchers && !client.is_from_automated_event" ng-include="'partials/clients/block_meeting.html'"></div>
+					<div ng-show="client.vouchers" ng-include="'partials/clients/block_voucher.html'"></div>
+				</div>
+				
+				<div ng-show="showAutoCSI(client)" ng-include="'partials/clients/block_satisfaction.html'"></div>
+				
+				<div ng-if="!user_infos.is_agent" ng-include="'partials/clients/block_logs.html'"></div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal" id="postpone" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">{{t('modal-close')}}</span></button>
+				<h4 class="modal-title" id="myModalLabel">{{t('clients-modal-postpone-title')}}</h4>
+			</div>
+			<div class="modal-body">
+				<div class="row">
+					<div class="col-sm-8 left">
+						<datepicker ng-model="client.clip_date" init-date="init_clip_date" min-date="minDate" max-date="maxMeetingDate" show-weeks="true" class="well well-sm"></datepicker>
+					</div>
+					<div class="col-sm-4 right">
+						<h2>{{t('clients-modal-postpone-hour')}}</h2>
+						<timepicker ng-model="client.clip_hour" hour-step="1" minute-step="15" show-meridian="ismeridian"></timepicker>
+					</div>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-default" data-dismiss="modal">{{t('modal-cancel')}}</button>
+				<button type="button" class="btn btn-primary" ng-click="postpone(client)" ng-disabled="!client.clip_date || !client.clip_hour">{{t('modal-confirm')}}</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- SKIP ERRORS -->
+<div class="modal" id="client_errors" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">{{t('modal-close')}}</span></button>
+				<h4 class="modal-title" id="myModalLabel">{{t('clients-modal-errors-title')}}</h4>
+			</div>
+			<div class="modal-body">
+				{{t('clients-modal-errors-body')}}
+			</div>
+			<div class="modal-footer">
+				<button ng-hide="direction_path" type="button" class="btn btn-danger continue" ng-click="next(true, true)" data-dismiss="modal">{{t('clients-modal-errors-continue-without')}}</button>
+				<button ng-show="direction_path" ng-click="goBack(true, false, true)" type="button" class="btn btn-danger continue" data-dismiss="modal">{{t('clients-modal-errors-return-without')}}</button>
+				<button type="button" class="btn btn-success fix" data-dismiss="modal">{{t('modal-correct')}}</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- MOVE NUMBER -->
+<div class="modal" id="modal_move_number" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">{{t('modal-close')}}</span></button>
+				<h4 class="modal-title" id="myModalLabel">{{t('move-number')}}</h4>
+			</div>
+			<div class="modal-body">
+				<p>{{t('replace-number')}}
+					<strong>
+						<span ng-show="number_to_move_idx === 1">{{t('home-badge')}}: </span>
+						<span ng-show="number_to_move_idx === 2">{{t('office-badge')}}: </span>
+						<span ng-show="number_to_move_idx === 3">{{t('mobile-badge')}}: </span>
+						{{number_to_move}}
+					</strong> {{t('by:')}}</p>
+				<p>
+					<select ng-model="number_to_move_select" class="input-sm form-control">
+						<option value="">- {{t('select-number')}} -</option>
+						<option value="1" ng-hide="number_to_move_idx === 1">{{t('home-badge')}} : {{client.phone1 || t('no-number')}}</option>
+						<option value="2" ng-hide="number_to_move_idx === 2">{{t('office-badge')}} : {{client.phone2 || t('no-number')}}</option>
+						<option value="3" ng-hide="number_to_move_idx === 3">{{t('mobile-badge')}} : {{client.phone3 || t('no-number')}}</option>
+					</select>
+				</p>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-default" data-dismiss="modal">{{t('modal-cancel')}}</button>
+				<a type="button" class="btn btn-primary" ng-click="moveNumberFinal(number_to_move_select)">{{t('move')}}</a>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div id="client_print">
+	<table class="table table-striped">
+			<tr>
+				<th>Nom complet</th>
+				<td>{{client.first_name}} {{client.last_name}}</td>
+			</tr>
+			<tr>
+				<th>Adresse</th>
+				<td>{{client.address}}</td>
+			</tr>
+			<tr>
+				<th>Ville</th>
+				<td>{{client.city}}</td>
+			</tr>
+			<tr>
+				<th>Code postal</th>
+				<td>{{client.zipcode}}</td>
+			</tr>
+			<tr>
+				<th>Province</th>
+				<td>{{client.province}}</td>
+			</tr>
+			<tr>
+				<th>Téléphone maison</th>
+				<td>
+					<span ng-show="client.phone1_long_distance">(I)</span>
+					{{client.phone1}}
+					<span ng-show="phone1_valid">(VALIDE)</span>
+					<span ng-show="phone1_invalid">(INVALIDE)</span>
+					<span ng-show="phone1_do_not_contact">(NE PAS CONTACTER)</span>
+				</td>
+			</tr>
+			<tr>
+				<th>Téléphone bureau</th>
+				<td>
+					<span ng-show="client.phone2_long_distance">(I)</span>
+					{{client.phone2}}
+					<span ng-show="phone2_valid">(VALIDE)</span>
+					<span ng-show="phone2_invalid">(INVALIDE)</span>
+					<span ng-show="phone2_do_not_contact">(NE PAS CONTACTER)</span>
+				</td>
+			</tr>
+			<tr>
+				<th>Téléphone cellulaire</th>
+				<td>
+					<span ng-show="client.phone3_long_distance">(I)</span>
+					{{client.phone3}} <span ng-show="phone2_ext">#{{phone2_ext}}</span>
+					<span ng-show="phone3_valid">(VALIDE)</span>
+					<span ng-show="phone3_invalid">(INVALIDE)</span>
+					<span ng-show="phone3_do_not_contact">(NE PAS CONTACTER)</span>
+				</td>
+			</tr>
+			<tr>
+				<th>Consentement postal</th>
+				<td>
+					<span ng-show="client.communication_bits_initial.consent_postal && client.consent_postal">Oui</span>
+					<span ng-show="client.communication_bits_initial.consent_postal && !client.consent_postal">Non</span>
+					<span ng-show="!client.communication_bits_initial.consent_postal">Inconnu</span>
+				</td>
+			</tr>
+			<tr>
+				<th>Consentement courriel</th>
+				<td>
+					<span ng-show="client.communication_bits_initial.consent_email && client.consent_email">Oui</span>
+					<span ng-show="client.communication_bits_initial.consent_email && !client.consent_email">Non</span>
+					<span ng-show="!client.communication_bits_initial.consent_email">Inconnu</span>
+				</td>
+			</tr>
+			<tr>
+				<th>Mémos</th>
+				<td>
+					<table class="table table-striped">
+						<thead>
+							<tr>
+								<th class="title">Mémo</th>
+								<th class="date">Date</th>
+								<th class="agent">Agent</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr ng-repeat="memo in client.memos | orderBy: 'created_at':true">
+								<td>{{memo.memo}}</td>
+								<td>{{memo.created_at | normalDateLong}}</td>
+								<td>{{getAgentById(memo.agent_id).complete_name}}</td>
+							</tr>
+						</tbody>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th>Historique des appels</th>
+				<td>
+					<table class="table table-striped">
+						<thead>
+							<tr>
+								<th>Date de l'appel</th>
+								<th>Numéro de téléphone</th>
+								<th>Statut de l'appel</th>
+								<th>Agent</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr ng-repeat="call in filteredCalls = (client.calls | filter: {is_deleted: 0} | orderBy: 'created_at':true)">
+								<td>{{call.created_at | normalDateLong}}</td>
+								<td>
+									<strong>{{call.phone_number | phoneFormat}}</strong>
+								</td>
+								<td>
+									<span>{{call.status | toStatusName}}</span>
+									<span ng-show="call.status === 'rdv' && (toDate(call.rdv_date) > toDate(client.event_startend) || toDate(call.rdv_date) < toDate(client.event_startdate))">hors événement</span>
+									<span class="meeting_date pull-right" ng-show="call.status === 'rdv'"><strong>{{call.meeting_date | normalDateLong}}</strong></span>
+									<span class="postpone_date pull-right" ng-show="call.status === 'ar'"><strong>{{call.postpone_date | normalDateLong}}</strong></span>
+								</td>
+								<td>{{getAgentById(call.agent_id).complete_name}}</td>
+							</tr>
+						</tbody>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<th>Date de l'événement</th>
+				<td>{{client.event_startdate}}</td>
+			</tr>
+			<tr>
+				<th>Directeur de l'événement</th>
+				<td>{{client.event_director_name}}</td>
+			</tr>
+			<tr>
+				<th>Coordonnées</th>
+				<td>
+					{{client.dealer_address}}
+					<br />{{client.dealer_city}}, {{client.dealer_province}} {{client.dealer_zip}}
+					<br />{{client.dealer_phone1}}
+				</td>
+			</tr>
+			<tr>
+				<th>Véhicule</th>
+				<td>{{client.car_brand}} {{client.car_model}} {{client.car_year}}</td>
+			</tr>
+			<tr>
+				<th>En possession du véhicule?</th>
+				<td>
+					<span ng-show="client.car_owns_it === '1'">Oui</span>
+					<span ng-show="client.car_owns_it === '0'">Non</span>
+					<span ng-show="client.car_owns_it === null">Inconnu</span>
+				</td>
+			</tr>
+			<tr>
+				<th>Satisfait?</th>
+				<td>
+					<span ng-show="client.car_is_satisfied === '1'">Oui</span>
+					<span ng-show="client.car_is_satisfied === '0'">Non</span>
+					<span ng-show="client.car_is_satisfied === null">Inconnu</span>
+				</td>
+			</tr>
+			<tr>
+				<th>Kilométrage</th>
+				<td>{{client.car_current_km}}</td>
+			</tr>
+			<tr>
+				<th>Remplacé par</th>
+				<td>{{client.car_replaced_by}}</td>
+			</tr>
+			<tr>
+					<th>Échéance</th>
+					<td>{{client.car_contract_end_date}}</td>
+			</tr>
+			<tr>
+				<th>Représentant</th>
+				<td>{{client.car_seller | ucwords}}</td>
+			</tr>
+			<tr>
+				<th>Terme</th>
+				<td>{{client.car_monthly_payments}}$ par mois pendant {{client.car_terms}} mois</td>
+			</tr>
+			<tr>
+				<th>Numéro VIN</th>
+				<td>{{client.car_vin}}</td>
+			</tr>
+			<tr>
+				<th>Future véhicule</th>
+				<td>{{client.car_futur}}</td>
+			</tr>
+			<tr>
+				<th>Commentaires</th>
+				<td>{{client.comments}}</td>
+			</tr>
+			<tr>
+				<th>Satisfactions</th>
+				<td>
+					<div class="row nopadding" ng-repeat="satisfaction in client.satisfactions">
+						<div class="col-sm-7">
+							<label>{{satisfaction.question_fr}}</label>
+						</div>
+						<div class="col-sm-5 form-inline answers">
+							<label><input type="radio" ng-change="update()" ng-model="satisfaction.answer" value="1" ng-disabled="locked">1</label>
+							<label><input type="radio" ng-change="update()" ng-model="satisfaction.answer" value="2" ng-disabled="locked">2</label>
+							<label><input type="radio" ng-change="update()" ng-model="satisfaction.answer" value="3" ng-disabled="locked">3</label>
+							<label><input type="radio" ng-change="update()" ng-model="satisfaction.answer" value="4" ng-disabled="locked">4</label>
+							<label><input type="radio" ng-change="update()" ng-model="satisfaction.answer" value="5" ng-disabled="locked">5</label>
+							<label><input type="radio" ng-change="update()" ng-model="satisfaction.answer" value="6" ng-disabled="locked">6</label>
+							<label><input type="radio" ng-change="update()" ng-model="satisfaction.answer" value="7" ng-disabled="locked">7</label>
+							<label><input type="radio" ng-change="update()" ng-model="satisfaction.answer" value="8" ng-disabled="locked">8</label>
+							<label><input type="radio" ng-change="update()" ng-model="satisfaction.answer" value="9" ng-disabled="locked">9</label>
+							<label><input type="radio" ng-change="update()" ng-model="satisfaction.answer" value="10" ng-disabled="locked">10</label>
+						</div>
+						<div class="col-sm-12">
+							<input type="text" ng-change="update()" class="form-control input-sm" ng-disabled="locked" ng-model="satisfaction.comments" placeholder="{{t('comments-placeholder')}}..." />
+						</div>
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<th></th>
+				<td></td>
+			</tr>
+	</table>
+</div>

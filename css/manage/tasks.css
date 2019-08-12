@@ -1,0 +1,198 @@
+#manageTasksView .event .event_name {
+  font-weight: bold;
+  width: 32px;
+  white-space: nowrap;
+  float: left;
+  border: #ddd solid 1px;
+  border-left: 0px;
+  border-bottom: 0px;
+}
+#manageTasksView .event .event_name span {
+  -webkit-writing-mode: vertical-lr;
+  -webkit-transform: rotate(180deg);
+  text-align: center;
+  padding: 15px 5px;
+  width: 32px;
+  display: block;
+}
+
+#manageTasksView .event table {
+  float: left;
+  width: calc(100% - 32px)
+}
+#manageTasksView table tr td.agent,
+#manageTasksView table tr th.agent{text-align: center;}
+
+#manageTasksView table tr.inbound td {
+  background-color: white;
+  font-style: italic;
+}
+
+#manageTasksView .heading .btn {
+    width: 100%;
+}
+#manageTasksView .heading {
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: #ccc solid 1px;
+}
+#manageTasksView .heading h2 {
+  margin-top: 1px;
+}
+#manageTasksView .glyphicon-for-input-left .glyphicon {
+  padding-left: 12px;
+}
+#manageTasksView .glyphicon-for-input-left.readjust .glyphicon {
+  padding-left: 26px;
+}
+#manageTasksView table tr.active td {
+  background-color: #428bca;
+  color: white;
+}
+#manageTasksView table tr.not-active td {
+  opacity: 0.25;
+  filter: alpha(opacity=25);
+}
+#manageTasksView .container {
+  overflow: auto;
+  max-width: 100%;
+  padding-bottom: 15px;
+}
+#manageTasksView table tr td.agent,
+#manageTasksView table tr th.agent {
+  max-width: 100%;
+  width: 100%;
+}
+#manageTasksView table tr td.agent span {
+  font-weight: bold;
+  height: 0px;
+  display: block;
+  visibility: hidden;
+  white-space: nowrap;
+}
+#manageTasksView .event {
+  position: relative;
+}
+#manageTasksView .event table {
+  min-height: 150px;
+}
+#manageTasksView .event:after {
+   content: " ";
+   visibility: hidden;
+   display: block;
+   height: 0;
+   clear: both;
+}
+#manageTasksView .event table {
+  margin-left: 32px;
+}
+#manageTasksView .event {
+  margin-bottom: 15px;
+}
+#manageTasksView .event table {
+  border-bottom: #ddd solid 1px;
+}
+#manageTasksView .repeater {display: none;}
+
+#manageTasksView tr.events th {
+  background-color: #2a6496;
+  color: white;
+  font-size: 1.2em;
+}
+#manageTasksView tr.lists th {
+  background-color: #70a8d8;
+  color: white;
+  border: white solid 1px;
+}
+#manageTasksView th.title {
+    border-right: white solid 1px;
+}
+#manageTasksView th.event,
+#manageTasksView .list,
+#manageTasksView .confirm,
+#manageTasksView .automated {
+  text-align: center;
+  white-space: nowrap;
+  max-width: 100px;
+}
+#manageTasksView .agent_name {
+  width: 200px;
+}
+#manageTasksView tr.events th.automated,
+#manageTasksView th.confirm {
+  background-color: white !important;
+  padding: 0px;
+}
+#manageTasksView tr:nth-child(odd) .confirm {
+  background-color: #eff4f9;
+}
+#manageTasksView tr:nth-child(even) .confirm {
+  background-color: #fbfcfd;
+}
+#manageTasksView .confirm select {
+  height: 36px;
+  min-width: 100px;
+}
+#manageTasksView tr.events th.event {
+  border-left: white solid 1px;
+  border-right: 0px;
+}
+#manageTasksView tr.events th.confirm,
+#manageTasksView tr.events th.automated {
+  background-color: #2a6496 !important;
+  line-height: 34px !important;
+  border-left: 0px;
+  font-size: 0.8em;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+#manageTasksView .overflower {
+  width: 100%;
+  overflow: auto;
+  padding-bottom: 15px;
+}
+#manageTasksView table.header th.title,
+#manageTasksView table.header th.agent_name {
+  position: absolute;
+  z-index: 1;
+  min-width: 200px;
+}
+#manageTasksView table.header tbody tr:nth-child(even) th.agent_name {
+  background-color: white;
+}
+#manageTasksView table.header tbody tr:first-child th {
+  border-top: white solid 1px;
+}
+
+#manageTasksView tr td,
+#manageTasksView tr th {
+  padding-left: 15px !important;
+  padding-right: 15px !important;
+  max-width: 100% !important;
+}
+#manageTasksView thead tr:nth-child(even) .confirm {
+  padding: 0px !important;
+}
+#manageTasksView table.header tr th:nth-child(2), #manageTasksView table.header tr td:nth-child(2) {
+  padding-left: 215px !important;
+}
+#manageTasksView table.header thead tr:first-child th {
+    height: 59px;
+}
+#manageTasksView table.header thead  tr:first-child th.title {
+  height: 69px;
+}
+#manageTasksView table.header th.event .date {
+  font-weight: normal;
+  font-size: 0.75em;
+  white-space: pre;
+  display: block;
+}
+#manageTasksView table tr td,
+#manageTasksView table tr th {
+  border-width: 1px;
+}
+#manageTasksView table.header tr th:nth-child(2).confirm,
+#manageTasksView table.header tr td:nth-child(2).confirm {
+  padding-left: 198px !important;
+}

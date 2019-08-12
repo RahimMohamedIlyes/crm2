@@ -1,0 +1,51 @@
+html.login {
+  background-color: #999;
+}
+
+#login {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 300px;
+  margin: 0px auto;
+  margin-left: -150px;
+  margin-top: -200px;
+  
+  -webkit-perspective: 600;
+  -ms-perspective: 600;
+  perspective: 600;
+}
+
+#login > form {
+  background-color: white;
+  border-radius: 15px;
+  box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.25);
+  padding: 30px;
+  -webkit-transform: rotate3d(0, 1, 0, -360deg) scale(0);
+  -ms-transform: rotate3d(0, 1, 0, -360deg) scale(0);
+  transform: rotate3d(0, 1, 0, -360deg) scale(0);
+}
+#login > form.loaded {
+ -webkit-transform: rotate3d(0, 0, 0, 0deg) scale(1);
+ -ms-transform: rotate3d(0, 0, 0, 0deg) scale(1);
+ transform: rotate3d(0, 0, 0, 0deg) scale(1);
+}
+#login > form.success {
+  -webkit-transform: rotate3d(0, 1, 0, 270deg) scale(5);
+  -ms-transform: rotate3d(0, 1, 0, 270deg) scale(5);
+  transform: rotate3d(0, 1, 0, 270deg) scale(5);
+  opacity: 0;
+  filter: alpha(opacity=0);
+}
+
+#login img {
+  max-width: 100%;
+}
+
+#login fieldset {
+  margin-top: 15px;
+}
+#login .actions {
+  text-align: center;
+  margin: 30px 0px 0px 0px;
+}

@@ -1,0 +1,58 @@
+.twilio-backdrop,
+.twilio-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    z-index: 100;
+}
+.twilio-backdrop {
+    z-index: 99;
+    background-color: rgba(0, 255, 0, 0.25);
+    pointer-events: none;
+    height: 100%;
+}
+.twilio-container > .twilio-content {
+    margin: 0 auto;
+    display: inline-block;
+    padding: 15px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border: #428bca solid 1px;
+    border-bottom: 0;
+    border-radius: 5px 5px 0 0;
+    font-size: 1.5em;
+    box-shadow: 0 0 20px 8px rgba(0, 0, 0, 0.15);
+    padding-bottom: 30px;
+    position: relative;
+    top: 15px;
+}
+.twilio-container > .twilio-content .btn {
+    font-size: 1em;
+    margin-left: 15px;
+}
+.twilio-container > .twilio-content .btn .glyphicon {
+    margin-right: 10px;
+}
+.twilio-container > .twilio-content .twilio-client-name {
+    color: #3e8f3e;
+}
+
+.twilio-container > .twilio-content {
+
+    -webkit-animation: shakeVertical 3s infinite;
+    -moz-animation: shakeVertical 3s infinite;
+    -msie-animation: shakeVertical 3s infinite;
+    -o-animation: shakeVertical 3s infinite;
+}
+.twilio-container .dropdown-menu  {
+    text-align: left;
+    width: 300px;
+}
+.twilio-container .dropdown-menu  .btn {
+    width: 100%;
+    margin: 0
+}
+.twilio-container .dropdown-menu .row + .row {
+    margin-top: 15px;
+}

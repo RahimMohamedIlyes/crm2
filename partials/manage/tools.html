@@ -1,0 +1,153 @@
+<div class="main row">
+	
+	<div ng-include="'partials/navigation.html'"></div>
+	
+	<div id="tools" class="col-sm-10" ng-controller="ManageToolsViewController">
+		<div class="box">
+			
+			<div class="row">
+				<div class="col-sm-8">
+					
+					<!-- TWILIO ACCOUNT -->
+					<fieldset>
+						<legend>Twilio accounts</legend>
+						
+						<div class="row">
+							<div class="col-sm-8">
+								<select class="form-control" ng-model="configs.twilio.account" ng-disabled="lists.twilio.accounts.length === 0" ng-options="account as account.name for account in lists.twilio.accounts">
+									<option value="">- Select -</option>
+								</select>
+							</div>
+							<div class="col-sm-4">
+								<button ng-click="accounts.add()" class="btn btn-primary full-width">
+									<i class="glyphicon glyphicon-plus"></i> Create
+								</button>
+							</div>
+						</div>
+						
+						<form ng-show="configs.twilio.account">
+							<div class="form-group">
+								<label>Name</label>
+								<input ng-model="configs.twilio.account.name" type="text" class="form-control" placeholder="ex: My account name">
+							</div>
+							<div class="form-group">
+								<label>SID</label>
+								<input ng-model="configs.twilio.account.twilio_account_sid" type="text" class="form-control" placeholder="Account SID">
+							</div>
+							<div class="form-group">
+								<label>Authorization token</label>
+								<input ng-model="configs.twilio.account.twilio_auth_token" type="password" class="form-control" placeholder="Authorization token">
+							</div>
+							<div class="form-group">
+								<label>Application SID</label>
+								<input ng-model="configs.twilio.account.twilio_app_sid" type="text" class="form-control" placeholder="APP SID">
+							</div>
+							
+							<button ng-click="accounts.save(configs.twilio.account)" class="btn btn-success">
+								<i class="glyphicon glyphicon-save"></i> Save
+							</button>
+							<button ng-click="accounts.remove(configs.twilio.account)" class="btn btn-danger">
+								<i class="glyphicon glyphicon-remove"></i> Remove
+							</button>
+							
+							<span ng-show="saved.account" class="pull-right badge badge-success">Saved!</span>
+						</form>
+					</fieldset>
+					
+					<!-- TWILIO SETTINGS -->
+					<fieldset>
+						<legend>Twilio settings</legend>
+						
+						<div class="row">
+							<div class="col-sm-8">
+								<select class="form-control" ng-model="configs.twilio.settings" ng-disabled="lists.twilio.settings.length === 0" ng-options="setting as setting.name for setting in lists.twilio.settings">
+									<option value="">- Select -</option>
+								</select>
+							</div>
+							<div class="col-sm-4">
+								<button ng-click="settings.add()" class="btn btn-primary full-width">
+									<i class="glyphicon glyphicon-plus"></i> Create
+								</button>
+							</div>
+						</div>
+						
+						<form ng-show="configs.twilio.settings">
+							<div class="form-group">
+								<label>Name</label>
+								<input ng-model="configs.twilio.settings.name" type="text" class="form-control" placeholder="ex: My account name">
+							</div>
+							<div class="form-group">
+								<label>Account</label>
+								<select class="form-control" ng-model="configs.twilio.settings.twilio_account_id" ng-disabled="lists.twilio.accounts.length === 0" ng-options="account.id as account.name for account in lists.twilio.accounts | filter:{id: ''}">
+									<option value="">- Select -</option>
+								</select>
+							</div>
+							<div class="form-group">
+								<label>Number</label>
+								<input ng-model="configs.twilio.settings.twilio_number" type="text" class="form-control" placeholder="ex: (514) 123-4567">
+							</div>
+							<div class="form-group">
+								<label>Number prefix</label>
+								<input ng-model="configs.twilio.settings.twilio_number_prefix" type="text" class="form-control" placeholder="ex: +33">
+							</div>
+							<div class="form-group">
+								<label><input ng-model="configs.twilio.settings.twilio_record" type="checkbox" ng-true-value="1" ng-false-value="0" /> Record phone calls?</label>
+							</div>
+							<div class="form-group">
+								<label><input ng-model="configs.twilio.settings.allow_custom_number" type="checkbox" ng-true-value="1" ng-false-value="0" /> Allow custom numbers to be entered?</label>
+							</div>
+							
+							<button ng-click="settings.save(configs.twilio.settings)" class="btn btn-success">
+								<i class="glyphicon glyphicon-save"></i> Save
+							</button>
+							<button ng-click="settings.remove(configs.twilio.settings)" class="btn btn-danger">
+								<i class="glyphicon glyphicon-remove"></i> Remove
+							</button>
+							
+							<span ng-show="saved.settings" class="pull-right badge badge-success">Saved!</span>
+						</form>
+					</fieldset>
+					
+					<!-- TWILIO EVENTS -->
+					<fieldset>
+						<legend>Twilio events</legend>
+						
+						<div class="row">
+							<div class="col-sm-12">
+								<select class="form-control" ng-model="configs.twilio.event" ng-disabled="lists.twilio.events.length === 0" ng-options="event as event.name for event in lists.twilio.events">
+									<option value="">- Select -</option>
+								</select>
+							</div>
+						</div>
+						
+						<form ng-show="configs.twilio.event">
+							<div class="form-group">
+								<label>Twilio settings</label>
+								<select class="form-control" ng-model="configs.twilio.event.twilio_settings_id" ng-disabled="lists.twilio.settings.length === 0" ng-options="setting.id as setting.name for setting in lists.twilio.settings | filter:{id: ''}">
+									<option value="">- Disabled -</option>
+								</select>
+							</div>
+							<button ng-click="events.save(configs.twilio.event)" class="btn btn-success">
+								<i class="glyphicon glyphicon-save"></i> Save
+							</button>
+							
+							<span ng-show="saved.event" class="pull-right badge badge-success">Saved!</span>
+						</form>
+					</fieldset>
+				</div>
+				<div class="col-sm-4">
+					<fieldset ng-if="user_infos.organization_id == 1 && user_infos.is_admin">
+						<legend>Database</legend>
+						
+						<p ng-show="completed" class="alert alert-success"><i class="glyphicon glyphicon-check"></i>&nbsp;&nbsp;&nbsp;Task completed!</p>
+						
+						<p><button class="btn btn-warning full-width" ng-click="job('reset-tasks-attributions')">Clean attributions</button></p>
+						<p><button class="btn btn-warning full-width" ng-click="job('reset-reservations')">Clean reservations</button></p>
+						<p><button class="btn btn-primary full-width" ng-click="job('clone-database')">Update training database</button></p>
+						<p><button class="btn btn-danger full-width" ng-click="restartMySQL()">Restart MySQL</button></p>
+					</fieldset>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

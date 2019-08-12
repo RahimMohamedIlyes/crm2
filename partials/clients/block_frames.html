@@ -1,0 +1,5 @@
+<fieldset class="box frames" ng-repeat="frame in client.frames">
+    <legend class="client_nav_section">{{frame.title}}</legend>
+    
+    <iframe frameborder="0" ng-src="{{frame.external_url | trustAsResourceUrl}}" style="width: 100%; height: {{frame.frame_height}}px;"></iframe>
+</fieldset>

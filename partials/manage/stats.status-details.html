@@ -1,0 +1,76 @@
+<div class="stats stats_smaller modal no_append_to_body" ng-class="stats.status_details_status" id="stats_status_details" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">{{t('modal-close')}}</span></button>
+        <h4 class="modal-title">
+            <strong>{{stats.status_details_title}}</strong> - <i>{{stats.status_details_status | toStatusName}} ({{stats.status_details.length}})</i>
+        </h4>
+      </div>
+      <div class="modal-body">
+        <form id="searchStatusDetailsSearch" class="form-horizontal" novalidate>
+          <div class="row nopadding_outside">
+            <div class="col-sm-12 glyphicon-for-input-left">
+              <span class="glyphicon glyphicon-search"></span>
+              <input type="text" placeholder="{{t('enter-keywords')}}" class="form-control input-sm search"
+                autofocus="autofocus"
+                ng-model="stats.searchStatusDetailsSearch"
+                ng-model-options="{updateOn: 'blur'}"
+                required>
+            </div>
+          </div>
+        </form>
+
+        <table class="table table-striped lists">
+            <thead class="sortable">
+              <tr>
+                <th class="created_at" ng-class="selectedStatsStatusDetailsCls('created_at')" ng-click="changeStatsStatusDetailsSorting('created_at')">{{t('last-call')}}</th>
+                <th class="first_name" ng-class="selectedStatsStatusDetailsCls('first_name')" ng-click="changeStatsStatusDetailsSorting('first_name')">{{t('first-name')}}</th>
+                <th class="last_name" ng-class="selectedStatsStatusDetailsCls('last_name')" ng-click="changeStatsStatusDetailsSorting('last_name')">{{t('last-name')}}</th>
+                <th class="meeting_date" ng-if="stats.status_details_status === 'rdv'" ng-class="selectedStatsStatusDetailsCls('meeting_date')" ng-click="changeStatsStatusDetailsSorting('meeting_date')">{{t('meeting')}}</th>
+                <th class="postpone_date" ng-if="stats.status_details_status === 'ar'" ng-class="selectedStatsStatusDetailsCls('postpone_date')" ng-click="changeStatsStatusDetailsSorting('postpone_date')">{{t('postponed-call')}}</th>
+                <th class="type" ng-class="selectedStatsStatusDetailsCls('type')" ng-click="changeStatsStatusDetailsSorting('type')">{{t('type')}}</th>
+                <th class="dealer_name" ng-class="selectedStatsStatusDetailsCls('dealer_name')" ng-click="changeStatsStatusDetailsSorting('dealer_name')">{{t('dealer')}}</th>
+                <th class="agent_name" ng-class="selectedStatsStatusDetailsCls('agent_name')" ng-click="changeStatsStatusDetailsSorting('agent_name')">{{t('reserved-to')}}</th>
+                <th class="actions"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr ng-repeat="client in filteredItems = (stats.status_details | filter: stats.searchStatusDetailsSearch | orderBy: statsSortStatusDetails.column : statsSortStatusDetails.descending) | limitTo: 50">
+                <td class="created_at">
+                    <span ng-show="client.created_at">{{client.created_at}}</span>
+                    <span ng-hide="client.created_at">{{t('neved-contacted')}}</span>
+                </td>
+                <td class="first_name">{{client.first_name}}</td>
+                <td class="last_name">{{client.last_name}}</td>
+                <td class="meeting_date" ng-if="stats.status_details_status === 'rdv'">{{client.meeting_date | normalDateLong}}</td>
+                <td class="postpone_date" ng-if="stats.status_details_status === 'ar'">{{client.postpone_date | normalDateLong}}</td>
+                <td class="type">{{client.type || 'Aucun'}}</td>
+                <td class="dealer_name">{{client.dealer_name}}</td>
+                <td class="agent_name">
+                    <select ng-if="client.agent_id"
+                        class="form-control input-sm"
+                        ng-model="client.agent_id"
+                        ng-change="setReservationTo(client.client_action_id, client.agent_id)">
+
+                        <option value="" ng-selected="!client.agent_id">- {{t('person')}} -</option>
+                        <option value="{{a.aid}}" ng-selected="a.aid === client.agent_id" ng-repeat="a in agents | filter: {is_active: 1}">{{a.complete_name}}</option>
+                    </select>
+                    
+                    <span ng-if="!client.agent_id">{{t('person')}}</span>
+                <td class="action">
+                    <a href="/#/client/view/{{client.client_action_id}}" class="btn btn-default" target="_blank">{{t('see')}}</a></td>
+              </tr>
+              <tr ng-show="!filteredItems.length">
+                <td class="empty" colspan="13">{{t('no-status-detail-found')}}</td>
+              </tr>
+            </tbody>
+        </table>
+      </div>
+      <div class="modal-footer">
+        <a ng-click="exportSubstats(stats.status_details_list)" class="btn btn-primary"><i class="fa fa-bar-chart"></i> {{t('export')}}</a>
+        <button type="button" data-dismiss="modal" class="btn btn-default">{{t('close')}}</button>
+      </div>
+    </div>
+  </div>
+</div>

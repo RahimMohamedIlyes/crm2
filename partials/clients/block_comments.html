@@ -1,0 +1,7 @@
+<fieldset class="box comments">
+    <legend class="client_nav_section" id="clientComments" ng-bind-html="t('client-comments-for', {':dealer': client.dealer_name})"></legend>
+    
+    <div class="input-full">
+        <textarea class="form-control" ng-change="update()" placeholder="{{t('write-comments-here')}}" ng-model="client.comments" ng-class="{error: errors.comments}"></textarea>
+      </div>
+</fieldset>

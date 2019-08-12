@@ -1,0 +1,163 @@
+#exportListsSearch {
+  border-bottom: #ccc solid 1px;
+  padding-bottom: 15px;
+}
+#exportListsSearch .glyphicon-for-input-left .glyphicon {
+  padding-left: 12px;
+}
+#exportListsSearch .button input {
+  width: 100%;
+  border-radius: 0px 5px 5px 0px;
+}
+#exportListsView table tr td.date_start,
+#exportListsView table tr td.date_end {
+  width: 165px;
+}
+
+#exportListsView table tr td.options {
+  width: 165px;
+}
+#exportListsView table tr td.options .btn {
+    float: left;
+}
+#exportListsView .dealer_name,
+#exportListsView .data {
+  width: 1px;
+  max-width: 100%;
+  white-space: nowrap;
+  text-overflow: initial;
+}
+#exportListsView .data {
+  width: auto;
+  text-align: center;
+}
+#exportListsView td.data.not_empty {
+  font-weight: bold;
+  color: white;
+  font-size: 1.5em;
+  border: white solid 1px;
+}
+#exportListsView td.data.total_meetings.not_empty {
+  background-color: #3e8f3e;
+}
+#exportListsView td.data.total_meetings_outbound.not_empty {
+  background-color: #3e8f3e;
+}
+#exportListsView td.data.total_mec.not_empty {
+  background-color: olivedrab;
+}
+#exportListsView td.data.total_rdc.not_empty {
+  background-color: red;
+}
+#exportListsView td.data.total_invalid.not_empty {
+  background-color: orange;
+}
+#exportListsView td.data.total_others.not_empty {
+  background-color: gray;
+}
+#exportListsView td.data.total_ap.not_empty {
+  background-color: purple;
+}
+#exportListsView td.data {
+    color: rgba(255, 255, 255, 0.5);
+}
+#exportListsView td.data {
+  color: white;
+  background-color: #aaa;
+  border: white solid 1px;
+}
+
+
+
+
+
+/* VALIDATE */
+#validateSheetsSearch {
+  padding-bottom: 15px;
+  border-bottom: #ccc solid 1px;
+}
+#validateSheetsSearch .glyphicon-for-input-left .glyphicon {
+  padding-left: 12px;
+}
+#validate_sheets .table {margin-bottom: 0px;}
+#validate_sheets form {
+  padding-bottom: 15px;
+  border-bottom: #ccc solid 1px;
+}
+#validate_sheets thead tr {
+    display: block;
+    position: relative;
+}
+#validate_sheets thead tr th {
+    max-width: none;
+}
+#validate_sheets tbody {
+    overflow: auto;
+    max-height: 450px;
+    display: block;
+}
+#validate_sheets .action {
+  width: 52px;
+}
+#validate_sheets .actions {
+  width: 110px;
+}
+#validate_sheets .last_call_attempt,
+#validate_sheets .meeting_date {
+  width: 130px;
+}
+#validate_sheets .status {
+  width: 145px;
+}
+#validate_sheets .first_name,
+#validate_sheets .last_name {
+  width: 175px;
+  max-width: 175px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#validate_sheets .modal-dialog {
+    width: 1100px;
+}
+#validate_sheets .comment {
+  width: 240px;
+}
+#validate_sheets .sent_to_dealer {
+  width: 70px;
+  text-align: center;
+}
+#validate_sheets tbody,
+#validate_sheets .empty {width: 1068px;}
+#validate_sheets .still_owns_car {
+  width: 42px;
+}
+#validate_sheets .last_call_attempt,
+#validate_sheets .meeting_date {
+  width: 110px  
+}
+#validate_sheets .actions .remove i {
+  top: 3px;
+  margin: 0px;
+}
+#validate_sheets .total {
+  margin-top: 5px;
+}
+#exportListsSearch .see_empty {
+  text-align: center;
+}
+#exportListsSearch .see_empty label {
+  margin: 4px 0px;
+}
+#validate_sheets .modal-footer .total {
+  margin-left: 15px;
+  position: relative;
+  top: 2px;
+}
+#validate_sheets .see-empty {
+  margin-left: 30px;
+  position: relative;
+  top: 7px;
+}
+#validate_sheets .see-empty input {
+  margin-right: 5px;
+}

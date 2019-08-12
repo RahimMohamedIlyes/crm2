@@ -1,0 +1,21 @@
+#manageCampaignsSearch {
+  border-bottom: #ccc solid 1px;
+  padding-bottom: 15px;
+}
+#manageCampaignsView table tr td .btn,
+#manageCampaignsView table tr th .btn {
+    width: 100%;
+}
+#manageCampaignsView table tr th.options {
+  width: 150px;
+}
+#manageCampaignsView table tr th.date_start,
+#manageCampaignsView table tr th.date_end {
+  width: 120px;
+}
+#manageCampaignsSearch button {
+  width: 100%;
+}
+#manageCampaignsSearch .glyphicon-for-input-left .glyphicon {
+  padding-left: 12px;
+}

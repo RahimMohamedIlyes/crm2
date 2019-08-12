@@ -1,0 +1,134 @@
+<fieldset class="schedule" ng-hide="!selected_event">
+    
+    <div class="row seller">
+        <div class="col-xs-2">
+            <label>{{t('export-seller')}}</label>
+        </div>
+        <div class="col-xs-3">
+            <select ng-disabled="!has_saved && has_update"
+                class="form-control input-sm event"
+                ng-model="selected_seller"
+                ng-init="selected_seller = 'null'"
+                ng-change="selectSeller(selected_seller)"
+                ng-options="seller.name for seller in sellers">
+
+                <option value="">- {{t('select')}} -</option>
+            </select>
+        </div>
+        <div class="col-xs-7"></div>
+    </div>
+    
+    <ul class="items" ng-show="selected_seller && selected_seller !== 'null'">
+      <li ng-repeat="(date, hours) in slots" ng-class="{today: date === getTodayDate()}">
+        <div class="meeting">
+          <div class="heading" ng-class="{first: $index === 0}">
+              <strong>{{date | momentDayOfWeek}}</strong>
+              <br />{{t('day')}} {{($index + 1)}}
+          </div>
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                  <td ng-if="$index === 0" class="outside">
+                      <button type="button" ng-mouseenter="highlight_all(true)" ng-mouseleave="highlight_all(false)" ng-click="showApplyAllDialog(date)" class="btn btn-default"><i class="glyphicon glyphicon-fullscreen"></i></button>
+                  </td>
+                  <td class="all_vertical" colspan="3">
+                      <button type="button" ng-mouseenter="highlight_col($index)" ng-mouseleave="highlight_col(-1)" ng-click="showApplyColumnDialog(date)" class="btn btn-default"><i class="glyphicon glyphicon-arrow-down"></i></button>
+                  </td>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="cells {{applyHighlite($parent.$parent.$index, $index)}}" ng-if="getScheduleHour($index) >= start_hour && getScheduleHour($index) <= end_hour && ($index % hour_slice === 0)" ng-class="{'holiday': isInHoliday(date, hour, holidays)}" ng-repeat="(hour, value) in hours">
+                <td class="all_horizontal" ng-if="$parent.$parent.$index === 0"><button ng-mouseenter="highlight_row($index)" ng-mouseleave="highlight_row(-1)" ng-click="showApplyRowDialog(hour)" type="button" class="btn btn-default"><i class="glyphicon glyphicon-arrow-right"></i></button></td>
+                <td class="hour">{{getScheduleHour($index, true)}}</td>
+                <td class="slot"><input ng-change="update()" type="number" class="form-control input-sm" min="{{buffer[date][hour] || 0}}" max="99" ng-model="slots[date][hour]" /></td>
+                <td class="buffer">
+                    <span class="badge">{{buffer[date][hour]}}</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </li>
+    </ul>
+    
+    <div class="holidays" ng-show="selected_seller && selected_seller !== 'null'">
+        <h3>{{t('inavailability')}}</h3>
+        
+        <ul class="list">
+            <li ng-if="holiday.is_deleted === 0" ng-repeat="(date, holiday) in holidays"><button class="btn btn-default" ng-click="editHoliday(holiday)"><i class="fa fa-calendar left"></i><span ng-show="holiday.date_start !== holiday.date_end">Du {{holiday.date_start}} {{t('date-to')}} {{holiday.date_end}}</span><span ng-show="holiday.date_start === holiday.date_end">{{holiday.date_start}}</span></button></li>
+            <li><button class="btn btn-primary" ng-click="editHoliday(null)"><i class="fa fa-plus-circle left"></i>Ajouter</button></li>
+        </ul>
+    </div>
+    
+    <div class="legend" ng-show="selected_seller && selected_seller !== 'null'">
+        <h3>{{t('legends')}}</h3>
+        <span class="badge holiday">{{t('inavailability-schedule')}}</span>
+    </div>
+    
+    <!-- EDIT HOLIDAY -->
+    <div class="modal" id="edit_holidays" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+            <form ng-submit="applyHoliday(holiday_edit)">
+                <div class="modal-header">
+                  <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">{{t('modal-close')}}</span></button>
+                  <h4 class="modal-title" id="myModalLabel">{{t('inavailability-schedule')}}</h4>
+                </div>
+                <div class="modal-body">
+                    
+                    <div class="dates">
+                        
+                        <div class="date_exiting" ng-hide="holiday_edit.in_creation">
+                            <p ng-show="holiday_edit.date_start !== holiday_edit.date_end">{{t('from-date')}} {{holiday_edit.date_start}} {{t('to-date')}} {{holiday_edit.date_end}}</p>
+                            <p ng-show="holiday_edit.date_start === holiday_edit.date_end">{{holiday_edit.date_start}}</p>
+                        </div>
+                        
+                        <div class="date_new" ng-show="holiday_edit.in_creation">
+                            {{t('starting-date')}} :
+                            <p class="input-group">
+                              <input ng-model="holiday_edit.date_start" type="text" class="form-control input-sm" clear-text="{{t('cancel')}}" close-text="{{t('close')}}" show-button-bar="false" current-text="{{t('today')}}" datepicker-popup="{{dp.format}}" is-open="dp.is_opened_1" datepicker-options="dp.options" ng-required="true" close-text="{{t('close')}}" />
+                              <span class="input-group-btn">
+                                <button type="button" class="btn btn-default input-sm" ng-click="openDatePicker($event, 1)"><i class="glyphicon glyphicon-calendar"></i></button>
+                              </span>
+                            </p>
+                            {{t('ending-date')}} :
+                            <p class="input-group">
+                              <input ng-model="holiday_edit.date_end" type="text" class="form-control input-sm" clear-text="{{t('cancel')}}" close-text="{{t('close')}}" show-button-bar="false" current-text="{{t('today')}}" datepicker-popup="{{dp.format}}" is-open="dp.is_opened_2" datepicker-options="dp.options" ng-required="true" close-text="{{t('close')}}" />
+                              <span class="input-group-btn">
+                                <button type="button" class="btn btn-default input-sm" ng-click="openDatePicker($event, 2)"><i class="glyphicon glyphicon-calendar"></i></button>
+                              </span>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="meeting">
+                        <table class="table table-striped">
+                          <thead>
+                            <tr>
+                                <td class="all_vertical" colspan="2">
+                                    <button type="button" ng-mouseenter="highlight_holiday = true" ng-mouseleave="highlight_holiday = false" ng-click="toggleHolidays()" class="btn btn-default"><i class="glyphicon glyphicon-arrow-down"></i></button>
+                                </td>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr class="cells" ng-if="getScheduleHour($index) >= start_hour && getScheduleHour($index) <= end_hour && ($index % hour_slice === 0)" ng-class="{'highlight': highlight_holiday}" ng-repeat="(hour, value) in holiday_edit.hours">
+                              <td class="hour">{{getScheduleHour($index, true)}}</td>
+                              <td class="slot">
+                                  <input bs-switch ng-model="holiday_edit.hours[hour]" type="checkbox">
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-default" data-dismiss="modal">{{t('cancel')}}</button>
+                  <button type="button" ng-hide="holiday_edit.in_creation" ng-click="removeHoliday(holiday_edit)" class="btn btn-danger">{{t('clear')}}</button>
+                  <input type="submit" class="btn btn-primary" value="Appliquer" />
+                </div>
+            </form>
+        </div>
+      </div>
+    </div>
+    
+  </fieldset>

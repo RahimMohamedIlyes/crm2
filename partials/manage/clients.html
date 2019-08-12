@@ -1,0 +1,79 @@
+<div class="main row">
+  
+  <div ng-include="'partials/navigation.html'"></div>
+  
+  <div id="manageClientsView" class="col-sm-10" ng-controller="ManageClientsViewController">
+    <div class="box">
+        
+        <p class="alert alert-success" ng-show="!has_modifications && saved">{{t('clients-msg-saved')}}</p>
+        
+        <form id="manageClientsSearch" class="form-horizontal" novalidate>
+          <div class="row nopadding_outside">
+            <div class="col-sm-9 glyphicon-for-input-left">
+              <span class="glyphicon glyphicon-search"></span>
+              <input type="text" placeholder="Entrer une série de mot-clés" class="form-control input-sm search"
+                autofocus="autofocus"
+                ng-model="search"
+                ng-model-options="{updateOn: 'blur'}"
+                required>
+            </div>
+            <div class="col-sm-3">
+                <select name="type" class="form-control input-sm"
+                    ng-model="filter_is_reserved">
+                    <option value="1">{{t('client-reserved-filter')}}</option>
+                    <option value="0">{{t('client-free-filter')}}</option>
+                    <option value="">{{t('all-clients-filter')}}</option>
+                </select>
+            </div>
+            <!--<div class="col-sm-2">
+                <button class="btn btn-primary input-sm" ng-click="createClient()">Créez un client</button>
+            </div>-->
+          </div>
+        </form>
+        
+        <table class="table table-striped">
+          <thead class="sortable">
+            <tr>
+              <th class="reserved_agent_id" ng-class="selectedCls('reserved_agent_id')" ng-click="changeSorting('reserved_agent_id')">{{t('reserved-by')}}</th>
+              <th class="last_name" ng-class="selectedCls('last_name')" ng-click="changeSorting('last_name')">{{t('first-name')}}</th>
+              <th class="first_name" ng-class="selectedCls('first_name')" ng-click="changeSorting('first_name')">{{t('last-name')}}</th>
+              <th class="dealer_name" ng-class="selectedCls('dealer_name')" ng-click="changeSorting('dealer_name')">{{t('event')}}</th>
+              <th class="list_name" ng-class="selectedCls('list_name')" ng-click="changeSorting('list_name')">{{t('list-name')}}</th>
+              <th class="options"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr ng-repeat="client in filteredItems = (clients | filter: search | filter: {is_reserved: filter_is_reserved} | startFrom: current_page * limit | limitTo: limit | orderBy: sort.column : sort.descending)">
+              <td class="reserved_agent_id">{{client.reserved_by_agent_name}}</td>
+              <td class="last_name">{{client.last_name}}</td>
+              <td class="first_name">{{client.first_name}}</td>
+              <td class="dealer_name">
+                  <strong>{{client.dealer_name}}</strong>
+                  <br />{{client.event_date_start}} {{t('date-to')}} {{client.event_date_start}}
+              </td>
+              <td class="list_name">{{client.list_name}}</td>
+              <td class="options">
+                  <a href="#/client/view/{{client.client_action_id}}" class="btn btn-default input-sm" ng-class="{'stick-right': client.is_reserved == 1}">{{t('see')}}</a>
+                  <button class="btn btn-warning input-sm stick-left" ng-show="client.is_reserved" ng-click="free(client)">{{t('free')}}</button>
+                  <span class="badge" ng-hide="client.is_reserved"><i class="glyphicon glyphicon-check"></i> {{t('vacant')}}!</span>
+              </td>
+            </tr>
+            <tr ng-show="!filteredItems.length">
+              <td class="empty" colspan="10">{{t('no-agent-found')}}</td>
+            </tr>
+          </tbody>
+        </table>
+        
+        <div ng-show="total_pages > 1" class="pagination_container">
+        <ul class="pagination">
+          <li ng-class="{disabled: current_page == 0}"><a href="" ng-click="current_page = (current_page - 1 < 1) ? 0 : current_page - 1">&laquo;</a></li>
+          <li ng-repeat="n in [] | range:total_pages" ng-class="{active: current_page == n}"><a href="" ng-click="$parent.current_page = n">{{n + 1}}</a></li>
+          <li ng-class="{disabled: current_page + 1 >= total_pages}"><a href="" ng-click="current_page = (current_page + 1 >= total_pages) ? current_page : current_page + 1">&raquo;</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div ng-include="'partials/manage/clients.free.html'"></div>
+    <div ng-include="'partials/manage/clients.create.html'"></div>
+  </div>
+</div>

@@ -1,0 +1,77 @@
+<div class="modal stats stats_calling_history no_append_to_body" id="stats_calling_history" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">{{t('close')}}</span></button>
+        <h4 class="modal-title" id="myModalLabel"><strong>{{stats.calling_history_agent.first_name}} {{stats.calling_history_agent.last_name}}</strong> - {{t('calling-history')}}</h4>
+      </div>
+      <div class="modal-body">
+          
+          <form id="statsAgentHistoryForm" name="statsAgentHistoryForm" class="form-horizontal" novalidate>
+
+            <div class="row nopadding_outside">
+              <div class="col-sm-12 glyphicon-for-input-left">
+                <span class="glyphicon glyphicon-search"></span>
+                <input name="search" type="text" placeholder="{{t('enter-keywords')}}" class="form-control input-sm"
+                  autofocus="autofocus"
+                  ng-model="stats.statsAgentHistorySearch"
+                  required>
+              </div>
+            </div>
+          </form>
+          
+          <table class="table table-striped lists">
+            <thead class="sortable">
+              <tr>
+                <th class="created_at" ng-class="selectedStatsAgentCallingHistoryCls('created_at')" ng-click="changeStatsAgentCallingHistorySorting('created_at')">{{t('call-date')}}</th>
+                <th class="last_name" ng-class="selectedStatsAgentCallingHistoryCls('last_name')" ng-click="changeStatsAgentCallingHistorySorting('last_name')">{{t('last-name')}}</th>
+                <th class="first_name" ng-class="selectedStatsAgentCallingHistoryCls('first_name')" ng-click="changeStatsAgentCallingHistorySorting('first_name')">{{t('first-name')}}</th>
+                <th class="phone_number" ng-class="selectedStatsAgentCallingHistoryCls('phone_number')" ng-click="changeStatsAgentCallingHistorySorting('phone_number')">{{t('phone')}}</th>
+                <th class="event" ng-class="selectedStatsAgentCallingHistoryCls('event')" ng-click="changeStatsAgentCallingHistorySorting('event')">{{t('event')}}</th>
+                <th class="status" ng-class="selectedStatsAgentCallingHistoryCls('status')" ng-click="changeStatsAgentCallingHistorySorting('status')">{{t('status')}}</th>
+                <th></th>
+            </thead>
+            <tbody>
+              <tr ng-repeat="client in filteredItems = (stats.calling_history | filter: stats.statsAgentHistorySearch | filter: {cal_event_id: statsAgentHistoryFormEvents} | orderBy: statsSortAgentCallingHistory.column : statsSortAgentCallingHistory.descending | startFrom: cch_pagination.current_page * cch_pagination.limit | limitTo: cch_pagination.limit)">
+                <td class="created_at">{{client.created_at | normalDateLong}}</td>
+                <td class="last_name">{{client.last_name}}</td>
+                <td class="first_name">{{client.first_name}}</td>
+                <td class="phone_number">
+                    <span ng-repeat="phone in client.phone_number | split">
+                        {{phone | phoneFormat}}<br />
+                    </span>
+                </td>
+                <td class="event">
+                    <strong>{{client.dealer_name}}</strong>
+                    <span ng-show="client.date_end"><br />{{client.date_start}} {{t('to-date')}} {{client.date_end}}</span>
+                    <br />{{client.service_fmt}}
+                </td>
+                <td class="status">
+                    <span ng-repeat="status in client.status | split">
+                        {{status | toStatusName}} <span ng-show="status === 'rdv' && (toDate(client.rdv_date) > toDate(client.date_end) || toDate(client.rdv_date) < toDate(client.date_start))">{{t('off-event')}}</span><br />
+                    </span>
+                </td>
+                <td class="action">
+                    <a ng-href="/#/client/view/{{client.client_action_id}}" class="btn btn-default" target="_blank">{{t('see-client')}}</a>
+                </td>
+              </tr>
+              <tr ng-show="!filteredItems.length">
+                <td class="empty" colspan="11">{{t('no-call-found')}}</td>
+              </tr>
+            </tbody>
+          </table>
+          
+          <div class="pagination_container">
+              <ul class="pagination" ng-show="cch_pagination.total_pages > 1">
+                <li ng-class="{disabled: cch_pagination.current_page == 0}"><a href="" ng-click="cch_pagination.current_page = (cch_pagination.current_page - 1 < 1) ? 0 : cch_pagination.current_page - 1">&laquo;</a></li>
+                <li ng-repeat="n in [] | range:cch_pagination.total_pages" ng-class="{active: cch_pagination.current_page == n}"><a href="" ng-click="$parent.cch_pagination.current_page = n">{{n + 1}}</a></li>
+                <li ng-class="{disabled: cch_pagination.current_page + 1 >= cch_pagination.total_pages}"><a href="" ng-click="cch_pagination.current_page = (cch_pagination.current_page + 1 >= cch_pagination.total_pages) ? cch_pagination.current_page : cch_pagination.current_page + 1">&raquo;</a></li>
+              </ul>
+          </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" data-dismiss="modal" class="btn btn-default">{{t('close')}}</button>
+      </div>
+    </div>
+  </div>
+</div>

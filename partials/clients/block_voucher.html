@@ -1,0 +1,21 @@
+<fieldset class="box voucher">
+    <legend class="client_nav_section" id="clientVoucher">{{t('vouchers')}}</legend>
+    
+    <table class="table table-striped">
+        <thead>
+          <tr>
+            <th class="date">{{t('date')}}</th>
+            <th class="note">{{t('work-done')}}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="voucher in client.vouchers">
+            <td>{{voucher.date | normalDateLong}}</td>
+            <td>{{voucher.note}}</td>
+          </tr>
+          <tr ng-show="!client.vouchers.length">
+            <td class="empty" colspan="4">{{t('no-voucher-available')}}</td>
+          </tr>
+        </tbody>
+    </table>
+</fieldset>

@@ -1,0 +1,36 @@
+<div ng-init="setNavAffix()" class="col-sm-2">
+  
+    <div id="navigation" ng-class="{disabled: pageHasUpdates}" class="sections">
+        <div class="section">
+          <h2>{{t('nav-gen')}}</h2>
+          <ul class="nav nav-pills nav-stacked">
+            <li ng-class="{active: routeName == 'campaigns'}"><a href="#/campaigns"><i class="glyphicon glyphicon-tasks"></i> {{t('nav-mnu-tasks')}}</a></li>
+            <li ng-class="{active: routeName == 'search_clients'}" ng-show="user_infos.permissions.search_clients"><a href="#/search-clients"><i class="glyphicon glyphicon-search"></i> {{t('nav-mnu-search')}}</a></li>
+            <li ng-class="{active: routeName == 'confirm_meetings'}"><a href="#/confirm-meetings"><i class="glyphicon glyphicon-calendar"></i> {{t('nav-mnu-confirm')}}</a></li>
+            <li ng-class="{active: routeName == 'add_client'}"><a href="#/add-client"><i class="glyphicon glyphicon-plus"></i> {{t('nav-mnu-add')}}</a></li>
+            <li ng-class="{active: routeName == 'export_lists'}" ng-show="user_infos.permissions.export_lists"><a href="#/export-lists"><i class="glyphicon glyphicon-file"></i> {{t('nav-mnu-export')}}</a></li>
+          </ul>
+        </div>
+
+        <div class="section" ng-if="!user_infos.is_agent">
+          <h2>{{t('nav-sup')}}</h2>
+          <ul class="nav nav-pills nav-stacked">
+            <!--<li ng-class="{active: routeName == 'manage_clients'}"><a href="#/manage/clients"><i class="glyphicon glyphicon-asterisk"></i> Clients</a></li>-->
+            <li ng-class="{active: routeName == 'manage_redistributions'}"><a href="#/manage/redistributions"><i class="glyphicon glyphicon-list-alt"></i> {{t('nav-mnu-redist')}}</a></li>
+            <li ng-class="{active: routeName == 'manage_tasks'}"><a href="#/manage/tasks"><i class="glyphicon glyphicon-link"></i> {{t('nav-mnu-attrib')}}</a></li>
+            <li ng-class="{active: routeName == 'manage_lists'}"><a href="#/manage/lists"><i class="glyphicon glyphicon-list"></i> {{t('nav-mnu-lists')}}</a></li>
+            <li ng-class="{active: routeName == 'manage_schedule'}"><a href="#/manage/campaigns/schedule"><i class="glyphicon glyphicon-time"></i> {{t('nav-mnu-schedule')}}</a></li>
+          </ul>
+        </div>
+
+        <div class="section" ng-if="user_infos.is_admin">
+          <h2>{{t('nav-adm')}}</h2>
+          <ul class="nav nav-pills nav-stacked">
+            <li ng-class="{active: routeName == 'manage_agents'}"><a href="#/manage/agents"><i class="glyphicon glyphicon-user"></i> {{t('nav-mnu-agents')}}</a></li>
+            <li ng-class="{active: routeName == 'manage_configurations'}"><a href="#/manage/configurations"><i class="glyphicon glyphicon-wrench"></i> {{t('nav-mnu-config')}}</a></li>
+            <li ng-class="{active: routeName == 'manage_emails'}"><a href="#/manage/emails"><i class="glyphicon glyphicon-envelope"></i> {{t('nav-mnu-email')}}</a></li>
+            <li ng-class="{active: routeName == 'manage_tools'}"><a href="#/manage/tools"><i class="glyphicon glyphicon-briefcase"></i> Outils</a></li>
+          </ul>
+        </div>
+    </div> 
+</div>

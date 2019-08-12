@@ -1,0 +1,59 @@
+<div class="stats stats_smaller modal stats_event_types no_append_to_body" id="stats_event_types" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">{{t('modal-close')}}</span></button>
+        <h4 class="modal-title" id="myModalLabel">
+            <strong>{{stats.event_details.dealer_name}}</strong> - {{t('detailed-stats')}}
+        </h4>
+      </div>
+      <div class="modal-body">
+
+          <ul class="nav event-nav-tabs nav-tabs" role="tablist">
+            <li ng-class="{active: stats_events_details_section === 'type'}"><a href ng-click="stats_events_details_section = 'type'; openEventTypes(stats.event_details, 'event_type')">{{t('by-type_s')}}</a></li>
+            <li ng-class="{active: stats_events_details_section === 'daily'}"><a href ng-click="stats_events_details_section = 'daily'; openEventTypes(stats.event_details, 'event_daily')">{{t('daily')}}</a></li>
+          </ul>
+          
+          <div class="tab-content">
+              
+              <div class="tab-pane active" ng-show="stats_events_details_section === 'type'">
+                  <form id="statsEventTypesSearch" class="form-horizontal" novalidate>
+                    <div class="row nopadding_outside">
+                      <div class="col-sm-12 glyphicon-for-input-left">
+                        <span class="glyphicon glyphicon-search"></span>
+                        <input type="text" placeholder="{{t('enter-keywords')}}" class="form-control input-sm search"
+                          autofocus="autofocus"
+                          ng-model="stats.searchEventsTypes"
+                          ng-model-options="{updateOn: 'blur'}"
+                          required>
+                      </div>
+                    </div>
+                  </form>
+                  
+                  <div ng-include="'partials/manage/stats.events.details.types.html'"></div>
+              </div>
+              
+              <div class="tab-pane active" ng-show="stats_events_details_section === 'daily'">
+                  <form id="statsEventDailySearch" class="form-horizontal" novalidate>
+                    <div class="row nopadding_outside">
+                      <div class="col-sm-12 glyphicon-for-input-left">
+                        <span class="glyphicon glyphicon-search"></span>
+                        <input type="text" placeholder="{{t('enter-keywords')}}" class="form-control input-sm search"
+                          autofocus="autofocus"
+                          ng-model="stats.searchEventsDaily"
+                          ng-model-options="{updateOn: 'blur'}"
+                          required>
+                      </div>
+                    </div>
+                  </form>
+                  
+                  <div ng-include="'partials/manage/stats.events.details.daily.html'"></div>
+              </div>
+          </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" data-dismiss="modal" class="btn btn-default">{{t('close')}}</button>
+      </div>
+    </div>
+  </div>
+</div>

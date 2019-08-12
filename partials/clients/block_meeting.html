@@ -1,0 +1,124 @@
+<div class="heading_meeting form-inline row">
+    <div class="col-sm-8">
+        <h2 class="client_nav_section" id="clientCustomMeeting">
+            {{t('meeting-with', {':person': client.event_director_name || t('to-determine')})}}
+​
+            <br />
+            <small ng-hide='locked'>
+                {{t('or')}} <a href="" data-toggle="modal" class="btn btn-primary" data-target="#meeting_outbound">{{t('create-off-event-meeting')}}</a>
+                <span ng-show="is_viewing_client && client.selectedSlot && !user_infos.is_agent"><br /><br />{{t('or')}} <a href="" ng-click="cancelMeetingClient(client)" class="btn btn-warning">{{t('cancel-meeting')}}</a></span>
+            </small>
+        </h2>
+    </div>
+    <div ng-dblclick="cancelMeetingClient(client, true)" class="col-sm-4 rdv" ng-show="client.selectedSlot && client.selectedSlot !== 'undefined'">
+        {{t('meeting')}} <span ng-show="toDate(client.selectedSlot.date) > toDate(client.event_startend) || toDate(client.selectedSlot.date) < toDate(client.event_startdate)">(HE) </span><strong>{{getScheduleReadableDate(client.selectedSlot)}}</strong>
+        <span class="icon"></span>
+    </div>
+</div>
+​
+<div class="box meetings slide" ng-show="client.selectedSlot || slots">
+    <fieldset class="schedule">
+        <div class="confirm" ng-show="client.selectedSlot">
+            
+            <div class="field">
+                <label><input id="must_confirm_id" ng-change="update()" ng-disabled="locked || (status === 'invalid' && !client.selectedSlot)" type="checkbox" ng-model="meeting_options.must_confirm" ng-true-value="1" ng-false-value="0" /> {{t('confirm-meeting?')}}</label>
+            </div>
+            
+            <div class="field">
+                <select ng-change="update();clear_status_email_sms();"  ng-disabled="locked || (status === 'invalid' && !client.selectedSlot) || !meeting_options.must_confirm" class="form-control input-sm" ng-model="meeting_options.telephone_preference_choice" >                
+                    <option value="">- {{t('select-preference-number')}} -</option>
+                    <!-- /*ibm*/ -->
+                    <option value="phone1" ng-show="isValidPhoneNumber(client.phone1)" ng-selected="selectedPreferance == '1'">Tél {{t('home:')}} {{client.phone1}}</option>
+                    <option value="phone2"  ng-show="isValidPhoneNumber(client.phone2)" ng-selected="selectedPreferance == '2'">Tél {{t('office:')}} {{client.phone2}}</option>
+                    <option value="phone3"  ng-show="isValidPhoneNumber(client.phone3)" ng-selected="selectedPreferance == '3'">Tél {{t('mobile:')}} {{client.phone3}}</option>
+                    <option value="sms" ng-show="isShown === 1"  ng-selected="selectedPreferance == '5'" >SMS</option>
+                    <option value="email" ng-show="isShown === 1" " ng-selected="selectedPreferance == '4'">Email</option>
+                    <option value="other" ng-selected="selectedPreferance == '6'">&gt; {{t('other-number')}}</option>
+                </select>
+            </div>
+           
+            <div class="field other">
+                <input ng-change="update()" ng-show="!locked && client.selectedSlot && meeting_options.must_confirm && meeting_options.telephone_preference_choice === 'other'" placeholder="{{t('other-preference-number')}}" class="form-control input-sm" type="phone" ng-model="meeting_options.telephone_preference_other" />
+            </div>
+           
+            <div class="sendSMS" ng-if = "meeting_options.telephone_preference_choice === 'sms'">
+               <button id="sendSMS" ng-click="sendSMS()"  >Envoyer l'SMS</button>
+            </div>
+            <div class="sendEmail" ng-if = "meeting_options.telephone_preference_choice === 'email'">
+              <button id="sendEmail" ng-click="sendEmail()">Envoyer l'Email</button>
+            </div>
+            <div  ng-if = "meeting_options.telephone_preference_choice === 'email' || meeting_options.telephone_preference_choice === 'sms' ">
+              <p ng-style="textColor" >{{PostDataResponse}}</p>
+            </div>
+          
+​
+         </div>
+        
+        
+      <ul ng-show="slots" class="items">
+        <li ng-if="toDate(date) >= toDate(getTodayDate()) || is_viewing_client" ng-repeat="(date, hours) in slots" ng-class="{today: date === getTodayDate()}">
+            <div class="meeting" ng-class="{locked: locked || status === 'invalid'}">
+            <div class="heading">
+                <strong>{{date | momentDayOfWeek}}</strong>
+                <br />{{date}}
+            </div>
+            <table class="table table-striped">
+              <tbody>
+                <tr ng-if="getScheduleHour($index) >= slots_start_hour && getScheduleHour($index) <= slots_end_hour && ($index % slots_hour_slice === 0)" ng-repeat="(hour, value) in hours" ng-dblclick="selectSlot(date, hour)" ng-class="{locked: slots[date][hour] <= 0 || date < getTodayDate() || (date === getTodayDate() && isHourBelowOrEqualsNow(hour)), selected: isSlotSelected(date, hour), buffer: slots_buffer[date][hour]}">
+                  <td class="hour">{{getScheduleHour($index, true)}}</td>
+                  <td class="slot">
+                      <span ng-hide="isSlotSelected(date, hour)">
+                          <span ng-hide="slots_buffer[date][hour]">{{slots[date][hour]}}</span>
+                          <span ng-show="slots_buffer[date][hour]">{{slots_buffer[date][hour]}}</span>
+                      </span>
+                      <span ng-show="isSlotSelected(date, hour)" class="icon"></span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </li>
+      </ul>
+        
+    <div class="appointment_url" ng-show="showAutoCalendarLink(client) && client.appointment_url">
+        <a ng-href="{{client.appointment_url}}" target="_blank"><i class="fa fa-external-link"></i> &nbsp;{{t('schedule-meeting-website')}}</a>
+    </div>
+    
+    </fieldset>
+</div>
+​
+<!-- OUTBOUND MEETING -->
+<div class="modal" id="meeting_outbound" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">{{t('modal-close')}}</span></button>
+        <h4 class="modal-title" id="myModalLabel">{{t('create-off-event-meeting2')}}</h4>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+            
+          <div class="col-sm-8 left">
+            <datepicker ng-model="client.meeting_date" init-date="init_meeting_date" min-date="minDate" max-date="maxMeetingDate" show-weeks="true" class="well well-sm"></datepicker>
+          </div>
+          <div class="col-sm-4 right">
+              <h2>{{t('Hour:')}}</h2>
+              <timepicker ng-model="client.meeting_hour" hour-step="1" minute-step="15" show-meridian="ismeridian"></timepicker>
+          </div>
+        </div>
+        <div class="row margin-top-sm">
+            
+          <div class="col-sm-12 left">
+              {{t('meeting-with', {':person': client.event_salesrep_name})}}
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">{{t('modal-cancel')}}</button>
+        <button type="button" class="btn btn-primary" ng-click="setOutboundMeeting(client.meeting_date, client.meeting_hour)" ng-disabled="!client.meeting_date || !client.meeting_hour">{{t('continue')}}</button>
+      </div>
+    </div>
+  </div>
+</div>
+​
+<p class="alert alert-warning" style="margin-top: 15px;" ng-show="no_slots">{{t('event-ended-no-more-slot')}}</p>

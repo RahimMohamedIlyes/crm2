@@ -1,0 +1,11 @@
+#tools .row + form {
+  background-color: #f6f6f6;
+  padding: 15px;
+  border: #ccc solid 1px;
+  margin-top: 15px;
+}
+#tools fieldset .badge.pull-right {
+  margin-top: 6px;
+  font-size: 1em;
+  padding: 5px 10px;
+}

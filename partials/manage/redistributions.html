@@ -1,0 +1,146 @@
+<div class="main row">
+  
+  <div ng-include="'partials/navigation.html'"></div>
+  
+  <div id="manageRedistributionsView" class="col-sm-10" ng-controller="ManageRedistributionsViewController">
+    <div class="box">
+        
+        <p ng-show="is_saved && !has_update" class="alert alert-success">{{t('modification-success')}}</p>
+        <p ng-show="deleted && !has_update" class="alert alert-warning">{{t('removed-list-alert')}}</p>
+        
+        <div class="row heading">
+            <div class="col-sm-6">
+                
+                <div class="row">
+                    <div class="col-sm-4">
+                        <h3>{{t('agent')}} (A)</h3>
+                    </div>
+                    <div class="col-sm-4">
+                        <select ng-disabled="!is_saved && has_update"
+                            class="form-control input-sm"
+                            ng-model="selected_agent_a"
+                            ng-change="loadClients(selected_agent_a, 'a')"
+                            ng-options="agent.complete_name for agent in agents | filter: {is_active: 1} | filter: not(selected_agent_b)">
+                            
+                            <option value="">- {{t('select-agent')}} -</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-4">
+                        <select ng-disabled="!is_saved && has_update || !selected_agent_a"
+                            class="form-control input-sm"
+                            ng-model="redist_a_type">
+                            <option value="">- {{t('all-types-filter')}} -</option>
+                            <option value="1">{{t('call-postponed-filter')}}</option>
+                            <option value="2">{{t('recall-evening-filter')}}</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="list left" ng-class="{enabled: selected_agent_a}">
+                    <table class="table table-striped">
+                        <thead class="sortable">
+                            <tr>
+                                <th class="first_name" ng-class="selectedCls1('first_name')" ng-click="changeSorting1('first_name')">{{t('first-name')}}</th>
+                                <th class="last_name" ng-class="selectedCls1('last_name')" ng-click="changeSorting1('last_name')">{{t('last-name')}}</th>
+                                <th class="event" ng-class="selectedCls1('event')" ng-click="changeSorting1('event')">{{t('event')}}</th>
+                                <th class="type" ng-class="selectedCls1('type')" ng-click="changeSorting1('type')">{{t('type')}}</th>
+                                <th class="service" ng-class="selectedCls1('service')" ng-click="changeSorting1('service')">{{t('service')}}</th>
+                                <th class="last_call_attempt" ng-class="selectedCls1('last_call_attempt')" ng-click="changeSorting1('last_call_attempt')">{{t('last-call')}}l</th>
+                                <th class="options" ng-class="selectedCls1('options')" ng-click="changeSorting1('options')"></th>
+                            </tr>
+                        </thead>
+                        <tbody red-sortable id="agent_a_clients" collection="agent_a_clients" class="clients">
+                            <tr id="agentaclients_{{client.id}}" ng-repeat="client in filtered_agent_a_clients = (agent_a_clients | redistType: redist_a_type | orderBy: sort1.column : sort1.descending | limitTo: totalDisplayed) track by $index">
+                                <td class="first_name">{{client.first_name}}</td>
+                                <td class="last_name">{{client.last_name}}</td>
+                                <td class="event">
+                                    <strong>{{client.event}}</strong>
+                                    
+                                    <span ng-show="client.is_automated"><br />{{client.event_auto_date}}</span>
+                                    <span ng-hide="client.is_automated"><br />{{client.event_date_start}} {{t('date-to')}} {{client.event_date_end}}</span>
+                                    
+                                </td>
+                                <td class="type">{{client.type}}</td>
+                                <td class="service">{{client.service}}</td>
+                                <td class="last_call_attempt">{{client.last_call_attempt | normalDateLong}}</td>
+                                <td class="options"><a target="_blank" href="#/client/view/{{client.client_action_id}}" class="btn btn-default glyphicon glyphicon-eye-open"></a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="stats">
+                        <span ng-show="filtered_agent_a_clients.length > 1" ng-bind-html="t('list-count-msg_plural', {':amount' : filtered_agent_a_clients.length})"></span>
+                        <span ng-show="filtered_agent_a_clients.length === 1" ng-bind-html="t('list-count-msg')"></span>
+                        <span ng-show="filtered_agent_a_clients.length === 0" ng-bind-html="{{t('list-count-msg_empty')}}"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                
+                <div class="row">
+                    <div class="col-sm-4">
+                        <h3>{{t('agent')}} (B)</h3>
+                    </div>
+                    <div class="col-sm-4">
+                        <select ng-disabled="!is_saved && has_update || !selected_agent_a"
+                                ng-options="agent.complete_name for agent in agents | filter: {is_active: 1} | filter: not(selected_agent_a)"
+                                class="form-control input-sm"
+                                ng-change="loadClients(selected_agent_b, 'b')"
+                                ng-model="selected_agent_b">
+                            <option value="">- {{t('select-agent')}} -</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-4">
+                        <select ng-disabled="!is_saved && has_update || !selected_agent_a || !selected_agent_b"
+                            class="form-control input-sm"
+                            ng-model="redist_b_type">
+                            <option value="">- {{t('all-types-filter')}} -</option>
+                            <option value="1">{{t('call-postponed-filter')}}</option>
+                            <option value="2">{{t('recall-evening-filter')}}</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="list right" ng-class="{enabled: selected_agent_b}">
+                    <table class="table table-striped">
+                        <thead class="sortable">
+                            <tr>
+                                <th class="first_name" ng-class="selectedCls2('first_name')" ng-click="changeSorting2('first_name')">{{t('first-name')}}</th>
+                                <th class="last_name" ng-class="selectedCls2('last_name')" ng-click="changeSorting2('last_name')">{{t('last-name')}}</th>
+                                <th class="event" ng-class="selectedCls2('event')" ng-click="changeSorting2('event')">{{t('events')}}</th>
+                                <th class="last_call_attempt" ng-class="selectedCls2('last_call_attempt')" ng-click="changeSorting2('last_call_attempt')">{{t('last-call')}}</th>
+                                <th class="type" ng-class="selectedCls2('type')" ng-click="changeSorting2('type')">{{t('type')}}</th>
+                                <th class="options" ng-class="selectedCls2('options')" ng-click="changeSorting2('options')"></th>
+                            </tr>
+                        </thead>
+                        <tbody red-sortable id="agent_b_clients" collection="agent_b_clients" class="clients">
+                            <tr id="agentbclients_{{client.id}}" ng-repeat="client in filtered_agent_b_clients = (agent_b_clients | redistType: redist_b_type | orderBy: sort2.column : sort2.descending | limitTo: totalDisplayed) track by $index ">
+                                <td class="first_name">{{client.first_name}}</td>
+                                <td class="last_name">{{client.last_name}}</td>
+                                <td class="event">
+                                    {{client.event}}
+                                    <br />{{client.event_date_start}} {{t('date-to')}} {{client.event_date_end}}
+                                </td>
+                                <td class="last_call_attempt">{{client.last_call_attempt | normalDateLong}}</td>
+                                <td class="type">{{client.type}}</td>
+                                <td class="options"><a target="_blank" href="#/client/view/{{client.client_action_id}}" class="btn btn-default glyphicon glyphicon-eye-open"></a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="stats">
+                        <span ng-show="filtered_agent_b_clients.length > 1" ng-bind-html="t('list-count-msg_plural', {':amount' : filtered_agent_b_clients.length})"></span>
+                        <span ng-show="filtered_agent_b_clients.length === 1" ng-bind-html="t('list-count-msg')"></span>
+                        <span ng-show="filtered_agent_b_clients.length === 0" ng-bind-html="t('list-count-msg_empty')"></span>
+                    </div>
+                </div>
+                
+                <div class="actions">
+                    <button ng-click="cancel()" ng-disabled="!has_update" ng-class="{'btn-default': !has_update, 'btn-warning': has_update}" class="btn">{{t('cancel')}}</button>
+                    <button ng-click="save(selected_agent_a, agent_a_clients, selected_agent_b, agent_b_clients)" ng-disabled="!has_update" ng-class="{'btn-default': !has_update, 'btn-success': has_update}" class="btn">{{t('save')}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+  </div>
+</div>

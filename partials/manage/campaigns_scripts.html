@@ -1,0 +1,56 @@
+<div class="main row">
+  
+  <div ng-include="'partials/navigation.html'"></div>
+  
+  <div id="manageCampaignsScriptsView" class="col-sm-10" ng-controller="ManageCampaignsScriptsViewController">
+    
+    <p class="return"><a href="#/manage/campaigns"><i class="glyphicon glyphicon-arrow-left"></i> {{t('return-campaign-manage')}}</a></p>
+    
+    <div ng-include="'partials/manage/campaign_info.html'"></div>
+    
+    <div class="box">
+    
+      <ul class="nav nav-tabs" role="tablist">
+        <li class="active"><a href="#manage_script_location">{{t('renting')}}</a></li>
+        <li><a href="#manage_script_financement">{{t('funding')}}</a></li>
+        <li><a href="#manage_script_service">{{t('service')}}</a></li>
+        <li><a href="#manage_script_conquete">{{t('conquest')}}</a></li>
+        <li><a href="#manage_script_media_poste">{{t('media-role')}}</a></li>
+      </ul>
+      
+      <div class="tab-content">
+        <div ng-class="{'active': l == 'location'}" ng-repeat="l in list" class="tab-pane" id="manage_script_{{l}}">
+          <form ng-submit="save(l)">
+            <textarea name="manageCampaignsScripts_{{l}}" id="manageCampaignsScripts_{{l}}"></textarea>
+            
+            <table>
+              <tr>
+                <td class="code_title"><strong>{{t('campaign-code-title-client')}}</strong></td>
+                <td class="codes"><span ng-repeat="code in client_codes">[<span ng-click="addCode(code, l)">{{code}}</span>]</span></td>
+                <td class="actions">
+                  <input class="btn btn-primary input-sm" ng-disabled="!update[l]" type="submit" value="Sauvegarder" />
+                  <button class="btn btn-default input-sm" ng-disabled="!update[l]" ng-click="cancel(l)">{{t('cancel')}}</button>
+                </td>
+              <tr>
+              <tr>
+                <td class="code_title"><strong>{{t('campaign-code-title-car')}}</strong></td>
+                <td class="codes"><span ng-repeat="code in car_codes">[<span ng-click="addCode(code, l)">{{code}}</span>]</span></td>
+                <td></td>
+              <tr>
+              <tr>
+                <td class="code_title"><strong>{{t('campaign-code-title-cotation')}}</strong></td>
+                <td class="codes"><span ng-repeat="code in cotation_codes">[<span ng-click="addCode(code, l)">{{code}}</span>]</span></td>
+                <td></td>
+              <tr>
+              <tr>
+                <td class="code_title"><strong>{{t('campaign-code-title-event')}}</strong></td>
+                <td class="codes"><span ng-repeat="code in campaign_codes">[<span ng-click="addCode(code, l)">{{code}}</span>]</span></td>
+                <td></td>
+              <tr>
+            </table>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

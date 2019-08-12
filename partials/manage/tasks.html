@@ -1,0 +1,106 @@
+<div class="main row">
+  
+  <div ng-include="'partials/navigation.html'"></div>
+  
+  <div id="manageTasksView" class="col-sm-10" ng-controller="ManageTasksViewController">
+    <div class="box">
+        
+        <p ng-show="has_saved && !has_update" class="alert alert-success">{{t('modification-success')}}</p>
+        
+        <form id="manageTasksSearch" class="form-horizontal" ng-submit="save(tasks, agents)" novalidate>
+            <div class="heading row nopadding_outside">
+                <div class="col-sm-3 glyphicon-for-input-left">
+                    <span class="glyphicon glyphicon-search"></span>
+                    <input type="text" placeholder="{{t('enter-agent-name')}}" class="form-control input-sm search"
+                      autofocus="autofocus"
+                      ng-model="filter.agent"
+                      ng-model-options="{updateOn: 'blur'}"
+                      required>
+                </div>
+                <div class="col-sm-4 glyphicon-for-input-left readjust">
+                    <select class="form-control input-sm"
+                        ng-model="filter.event"
+                        ng-change="getTasks(filter.event)"
+                        ng-options="event.complete_name for event in events | orderBy: event">
+
+                        <option value="">- {{t('all-events-filter')}} -</option>
+                    </select>
+                </div>
+                <!--<div class="col-sm-2 glyphicon-for-input-left readjust">
+                    <select class="form-control input-sm"
+                        ng-model="filter.type">
+
+                        <option value="">- Tous les types -</option>
+                        <option value="list">Listes</option>
+                        <option value="auto">Services automatisés</option>
+                        <option value="confirm">Confirmations</option>
+                    </select>
+                </div>-->
+                <div class="col-sm-3">
+                    <input type="submit" ng-disabled="!has_update" value="{{t('save')}}" class="btn input-sm" ng-class="{'btn-default': !has_update, 'btn-success': has_update}" />
+                </div>
+                <div class="col-sm-2">
+                    <button type="button" ng-disabled="!has_update" ng-click="cancel()" class="btn btn-default input-sm">{{t('cancel')}}</button>
+                </div>
+            </div>
+        </form>
+        <div class="overflower">
+            
+            <p class="alert alert-warning nomargin" ng-show="!tasks.length && Array.isArray(tasks)">
+                {{t('task-alert-you-need')}}
+                <a href="#/manage/lists">{{t('task-alert-create-list')}}</a> 
+                {{t('task-alert-before-affecting')}}
+            </p>
+            <p class="alert alert-info" ng-show="!filter.event">{{t('select-event')}}</p>
+            <p class="alert alert-info" ng-show="(filter.event && !tasks.length) || (filter.agent && !filteredAgents.length)">{{t('no-assignment-terms-found')}}</p>
+            
+            <table class="header table table-striped" ng-show="tasks.length && filteredAgents.length">
+                <thead>
+                    <tr class="events">
+                        <th class="title">{{t('events')}} :</th>
+                        <td class="repeater" ng-if="false" ng-repeat-start="event in tasks"></td>
+                        <th ng-if="filter.type === '' || (filter.type === 'auto' && event.automated) || (filter.type === 'list' && event.date_end) || filter.type === 'confirm'" class="event" colspan="{{((filter.type === '' || filter.type === 'list') ? getLength(event.lists) : 1) + (((filter.type === '' || filter.type === 'auto') && event.automated > 0) ? 1 : 0)}}">
+                            {{event.name}}
+                            <span ng-if="event.date_end"><br /><span class="date">{{event.date_start}} {{t('date-to')}} {{event.date_end}}</span></span>
+                            <span ng-if="!event.date_end"><br /><span class="date">{{t('automated-service')}}</span></span>
+                        </th>
+                        <th class="automated" ng-if="event.automated && (filter.type === '' || filter.type === 'auto')" ng-repeat="auto in createArraySize(event.automated.length - (event.lists.length === 0 ? 1 : 0))">SA</th>
+                        <th class="confirm" ng-if="hasListOrAuto(event) && (filter.type === '' || filter.type === 'confirm')">{{t('confirmation')}}</th>
+                        <td class="repeater divider" ng-if="false" ng-repeat-end></td>
+                    </tr>
+                    <tr class="lists">
+                        <th class="title">{{t('lists')}} :</th>
+                        <th class="repeater" ng-if="false" ng-repeat-start="event in tasks"></th>
+                        <th class="list" ng-repeat="list in event.lists" ng-if="(filter.type === '' || filter.type === 'list')">{{list.name}}</th>
+                        <th class="automated" colspan="{{(filter.type === 'auto' && $index === 1) ? 2 : 1}}" ng-if="event.automated && (filter.type === '' || filter.type === 'auto')" ng-repeat="auto in event.automated">{{auto.service_fmt}}</th>
+                        <th class="confirm" colspan="{{(filter.type === 'confirm') ? 2 : 1}}" ng-if="hasListOrAuto(event) && (filter.type === '' || filter.type === 'confirm')">
+                            <select class="form-control input-sm"
+                                ng-model="event.confirm_date"
+                                ng-options="date.title for date in dates"
+                                ng-init="event.confirm_date = event.confirm_date || dates[0]">
+                            </select>
+                        </th>
+                        <th class="repeater divider" ng-if="false" ng-repeat-end></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="agent in filteredAgents = (agents | filter: filter.agent)">
+                        <th class="agent_name">{{agent.complete_name}}</th>
+                        <td class="repeater" ng-if="false" ng-repeat-start="event in tasks"></td>
+                        <td class="list" ng-repeat="list in event.lists" ng-if="(filter.type === '' || filter.type === 'list')">
+                            <input type="checkbox" ng-true-value="1" ng-false-value="0" ng-change="set_change()" ng-model="list.agents[agent.aid]" />
+                        </td>
+                        <td class="automated" colspan="{{(filter.type === 'auto' && $index === 1) ? 2 : 1}}" ng-if="event.automated && (filter.type === '' || filter.type === 'auto')" ng-repeat="(key, auto) in event.automated">
+                            <input type="checkbox" ng-true-value="1" ng-false-value="0" ng-change="set_change()" ng-model="event.automated[key].agents[agent.aid]" />
+                        </td>
+                        <td class="confirm" colspan="{{(filter.type === 'confirm') ? 2 : 1}}" ng-if="hasListOrAuto(event) && (filter.type === '' || filter.type === 'confirm')">
+                            <input ng-disabled="!event.confirm_date" type="checkbox" ng-true-value="1" ng-false-value="0" ng-change="set_change()" ng-model="event.agents_confirm[event.confirm_date.date][agent.aid]" />
+                        </td>
+                        <td class="repeater divider" ng-if="false" ng-repeat-end></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+  </div>
+</div>

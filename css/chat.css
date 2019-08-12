@@ -1,0 +1,103 @@
+#chat_windows {
+  position: fixed;
+  bottom: 0px;
+  right: 15px;
+  margin: 0px;
+  list-style-type: none;
+  padding: 0px;
+}
+#chat_windows > li {
+  float: left;
+  margin-right: 15px;
+  border: #ccc solid 1px;
+  border-bottom: 0px;
+  background-color: white;
+  position: absolute;
+  bottom: 0px;
+}
+#chat_windows > li .header,
+#chat_windows > li .messages,
+#chat_windows > li .footer {
+  padding: 5px 10px;
+  width: 200px;
+  overflow: hidden;
+}
+#chat_windows > li .messages {
+  padding: 0px;
+  word-wrap: break-word;
+}
+#chat_windows > li .messages.empty {
+    display: none;
+}
+#chat_windows > li .header a {
+  color: rgba(255, 255, 255, 0.5);
+}
+#chat_windows > li .header a:hover {
+  color: rgba(255, 255, 255, 1);
+}
+#chat_windows > li .header .title {
+  float: left;
+  width: 150px;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre;
+  padding-left: 18px;
+}
+#chat_windows > li .header .actions {
+  float: right;
+  width: 30px;
+  margin: 0px;
+}
+#chat_windows > li .header a:last-child {
+  margin-left: 5px;
+}
+#chat_windows > li .header a i {
+  margin: 0px;
+}
+#chat_windows > li .header {
+  background-color: #ccc;
+}
+#chat_windows > li.logged .header {
+  background-color: #428bca;
+  color: white;
+}
+#chat_windows > li .footer {
+  padding: 0px;
+}
+#chat_windows > li .footer input {
+  border-radius: 0px;
+  border: 0px;
+  border-top: #ccc solid 1px;
+}
+#chat_windows li .messages ul {
+  list-style-type: none;
+  max-height: 200px;
+  overflow: auto;
+  margin: 0px;
+  padding: 10px;
+  padding-right: 20px;
+}
+#chat_windows li .messages ul li {
+  margin-top: 10px;
+  margin: 0px 0px 0px 30px;
+  text-align: right;
+}
+#chat_windows li .messages ul li.self {
+  font-weight: bold;
+  text-align: left;
+  margin: 0px 30px 0px 0px;
+}
+#chat_windows li .messages ul li:first-child {
+  margin-top: 0px;
+}
+#chat_windows > li .header .title .status {
+  font-size: 3em;
+  position: absolute;
+  top: -14px;
+  left: 10px;
+  color: #999;
+}
+#chat_windows > li.logged .header .title .status {
+  color: white;
+}

@@ -1,0 +1,79 @@
+<div class="main row">
+  
+  <div ng-include="'partials/navigation.html'"></div>
+  
+  <div id="manageCampaignsView" class="col-sm-10" ng-controller="ManageCampaignsViewController">
+    <div class="box">
+      
+      <form id="manageCampaignsSearch" name="manageCampaignsSearch" class="form-horizontal" novalidate>
+        
+        <div class="row nopadding_outside">
+          
+          <div class="col-sm-9 glyphicon-for-input-left">
+            <span class="glyphicon glyphicon-search"></span>
+            <input type="text" placeholder="{{t('enter-keywords')}}" class="form-control input-sm search"
+              autofocus="autofocus"
+              ng-model="search"
+              ng-model-options="{updateOn: 'blur'}"
+              required>
+          </div>
+            
+          <div class="col-sm-3">
+            <select class="form-control input-sm"
+              ng-model="filter_dealer">
+              <option value="">{{t('all-events-filter')}}</option>
+              <option ng-repeat="dealer in dealers" value="{{dealer}}">{{dealer}}</option>
+            </select>
+          </div>
+        </div>
+      </form>
+      
+      <table class="table table-striped">
+        <thead class="sortable">
+          <tr>
+            <th class="dealer_name" ng-class="selectedCls('dealer_name')" ng-click="changeSorting('dealer_name')">{{t('event')}}</th>
+            <th class="date_start" ng-class="selectedCls('date_start')" ng-click="changeSorting('date_start')">{{t('starting-date')}}</th>
+            <th class="date_end" ng-class="selectedCls('date_end')" ng-click="changeSorting('date_end')">{{t('ending-date')}}</th>
+            <th class="options"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="campaign in filteredItems = (campaigns | filter: search | filter: {dealer_name: filter_dealer} | orderBy: sort.column : sort.descending)">
+            <td>{{campaign.dealer_name}} <strong class="badge pull-right">{{dayDiff(campaign.date_start, campaign.date_end)}} {{t('days')}}</strong></td>
+            <td>{{campaign.date_start | date:'yyyy-MM-dd'}}</td>
+            <td>{{campaign.date_end | date:'yyyy-MM-dd'}}</td>
+            <td class="options">
+              <!--<a class="btn btn-primary input-sm" href="#/manage/campaigns/plan/{{campaign.id}}">Planifier</a>-->
+              <a class="btn btn-default input-sm" href="#/manage/campaigns/schedule/{{campaign.id}}">{{t('edit')}}</a>
+              <!--<a class="btn btn-default input-sm" href="#/manage/campaigns/scripts/{{campaign.id}}">Scripts</a>-->
+              <!--<a class="btn btn-danger input-sm" ng-click="delete(campaign, false)">Effacer</a>-->
+            </td>
+          </tr>
+          <tr ng-show="!filteredItems.length">
+            <td class="empty" colspan="5">{{t('no-campaign-found')}}</td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <!-- DELETE CAMPAIGN -->
+      <div class="modal" id="delete_campaign" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">{{t('modal-close')}}</span></button>
+              <h4 class="modal-title" id="myModalLabel">{{t('remove-a-campaign')}}</h4>
+            </div>
+            <div class="modal-body">
+              {{t('remove-campaign-confirm', {dealer: erase.dealer_name, date: erase.date_start})}}
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-default" data-dismiss="modal">{{t('modal-cancel')}}</button>
+              <button type="button" class="btn btn-primary" ng-click="delete(erase, true)">{{t('modal-confirm')}}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</div>

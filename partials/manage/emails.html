@@ -1,0 +1,63 @@
+<div id="emails" class="main row">
+  
+  <div ng-include="'partials/navigation.html'"></div>
+
+  <div id="emailsView" class="col-sm-10" ng-controller="EmailsViewController">
+    <div class="box">
+        
+      <form id="emailsSearch" name="emailsSearch" class="form-horizontal" novalidate>
+        
+        <div class="row heading">
+            <div class="col-sm-12 glyphicon-for-input-left">
+            <span class="glyphicon glyphicon-search"></span>
+            <input name="search" type="text" placeholder="{{t('enter-keywords')}}" class="form-control input-sm"
+              autofocus="autofocus"
+              ng-model="filters.search"
+              ng-model-options="{updateOn: 'blur'}"
+              required>
+            </div>
+        </div>
+      </form>
+      
+      <table class="all_emails table table-striped">
+        <thead class="sortable">
+          <tr>
+              <th class="created_at" ng-class="pagination.select('created_at')" ng-click="pagination.change('created_at')">{{t('date')}}</th>
+              <th class="emails" ng-class="pagination.select('to')" ng-click="pagination.change('to')"><u>{{t('email-to')}}</u> & {{t('email-cc')}}</th>
+              <th class="subject" ng-class="pagination.select('subject')" ng-click="pagination.change('subject')">{{t('email-subject')}}</th>
+              <th class="body" ng-class="pagination.select('body')" ng-click="pagination.change('body')">{{t('email-msg')}}</th>
+              <th class="agent" ng-class="pagination.select('agent_name')" ng-click="pagination.change('agent_name')">{{t('agent')}}</th>
+              <th class="filepath" ng-class="pagination.select('filepath')" ng-click="pagination.change('filepath')">{{t('files')}}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="email in filteredItems = (emails | filter: filters.search | orderBy: pagination.sort.column : pagination.sort.descending) | startFrom: pagination.current_page * pagination.limit | limitTo: pagination.limit track by $index">
+              <td class="created_at">{{email.created_at}}</td>
+              <td class="emails selectall">
+                  <u>{{email.to}}</u>
+                  <span ng-repeat="cc in email.cc track by $index"><br ng-if="$index > 0" />{{cc}}</span>
+              </td>
+              <td class="subject selectall"><strong>{{email.subject}}</strong></td>
+              <td class="body selectall" ng-bind-html="email.body"></td>
+              <td class="agent selectall">{{email.agent_name}}</td>
+              <td class="filepath">
+                  <p ng-show="email.filepath"><a class="btn btn-default" ng-href="{{email.filepath}}" target="_blank">{{t('download')}}</a></p>
+                  <p><a href="" ng-click="resend(email)"><i class="glyphicon glyphicon-envelope"></i>{{t('resend')}}</a></p>
+              </td>
+          </tr>
+          <tr ng-show="!filteredItems.length">
+            <td class="empty" colspan="6">{{t('no-email-found')}}</td>
+          </tr>
+        </tbody>
+      </table>
+        
+      <div class="pagination_container">
+          <ul class="pagination" ng-show="pagination.total_pages > 1">
+            <li ng-class="{disabled: pagination.current_page == 0}"><a href="" ng-click="pagination.current_page = (pagination.current_page - 1 < 1) ? 0 : pagination.current_page - 1">&laquo;</a></li>
+            <li ng-repeat="n in [] | range:pagination.total_pages" ng-class="{active: pagination.current_page == n}"><a href="" ng-click="$parent.pagination.current_page = n">{{n + 1}}</a></li>
+            <li ng-class="{disabled: pagination.current_page + 1 >= pagination.total_pages}"><a href="" ng-click="pagination.current_page = (pagination.current_page + 1 >= pagination.total_pages) ? pagination.current_page : pagination.current_page + 1">&raquo;</a></li>
+          </ul>
+      </div>
+    </div>
+  </div>
+</div>

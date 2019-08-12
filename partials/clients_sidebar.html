@@ -1,0 +1,219 @@
+<form name="clientInfos" class="form-horizontal" novalidate onsubmit="return false">
+	<h2 class="first">{{t('clients-sidebar-infos')}}</h2>
+	<div class="infos">
+		<div class="row top nopadding">
+			
+			<!-- SEX -->
+			<div class="col-sm-4">
+				<label ng-class="{error: errors.gender}"><input type="radio" ng-change="update()" ng-model="client.gender" value="M" /> {{t('clients-sidebar-male')}}</label>
+				<br /><label ng-class="{error: errors.gender}"><input type="radio" ng-change="update()" ng-model="client.gender" value="F" /> {{t('clients-sidebar-female')}}</label>
+			</div>
+			
+			<!-- LANGUAGE -->
+			<div class="col-sm-5">
+				<label ng-class="{error: errors.language}"><input type="radio" ng-change="update()" ng-model="client.language" value="FR" /> {{t('clients-sidebar-french')}}</label>
+				<br /><label ng-class="{error: errors.language}"><input type="radio" ng-change="update()" ng-model="client.language" value="EN" /> {{t('clients-sidebar-english')}}</label>
+			</div>
+		</div>
+		
+		<div class="row middle nopadding">
+			
+			<!-- FIRST NAME -->
+			<div class="col-sm-12">
+				<input type="text" placeholder="{{t('clients-sidebar-first-name')}}" class="form-control input-sm"
+					ng-model="client.first_name"
+					ng-model-options="{updateOn: 'blur'}"
+					ng-change="update()"
+					ng-class="{error: errors.first_name}"
+					title="{{t('clients-sidebar-first-name')}}"
+					disabled
+					required>
+			</div>
+			<div class="col-sm-12">
+				
+				<!-- LAST NAME -->
+				<input type="text" placeholder="{{t('clients-sidebar-last-name')}}" class="form-control input-sm"
+					ng-model="client.last_name"
+					ng-model-options="{updateOn: 'blur'}"
+					ng-change="update()"
+					ng-class="{error: errors.last_name}"
+					title="{{t('clients-sidebar-last-name')}}"
+					disabled
+					required>
+			</div>
+			<div class="col-sm-12">
+				
+				<!-- COMPANY NAME -->
+				<input type="text" placeholder="{{t('clients-sidebar-company-name')}}" class="form-control input-sm"
+					ng-model="client.NomEntreprise"
+					ng-model-options="{updateOn: 'blur'}"
+					ng-change="update()"
+					ng-class="{error: errors.NomEntreprise}"
+					title="{{t('clients-sidebar-company-name')}}">
+			</div>
+			<div class="col-sm-12">
+				
+				<!-- ADDRESS -->
+				<div class="input-group">
+					<input type="text" placeholder="{{t('clients-sidebar-address')}}" class="form-control input-sm"
+						ng-model="client.address"
+						ng-model-options="{updateOn: 'blur'}"
+						ng-change="update()"
+						ng-class="{error: errors.address}"
+						title="{{t('clients-sidebar-address')}}"
+						required>
+						
+					<!-- FIND ADDRESS BUTTON -->
+					<span class="input-group-addon" id="basic-addon2">
+						<a ng-click="findPlace.show()"><i class="glyphicon glyphicon-search nomargin"></i></a>
+					</span>
+				</div>
+				<div class="find-place-section">
+					<div class="find-place" ng-show="findPlace.visible">
+						<strong class="pull-left">{{ t('clients-find-place-title') }}</strong>
+						<input type="text" id="clientsFindPlace" ng-model="findPlace.query" class="form-control" google-address place-changed="findPlace.placeChanged" placeholder="{{ t('clients-find-place-placeholder') }}" />
+						
+						<div class="actions">
+							<button ng-click="findPlace.cancel()" class="btn btn-default">{{ t('cancel') }}</button>
+							<button ng-click="findPlace.apply()" class="btn btn-primary">{{ t('apply') }}</button>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="col-sm-12">
+				
+				<!-- CITY -->
+				<input type="text" placeholder="{{t('clients-sidebar-city')}}" class="form-control input-sm"
+					ng-model="client.city"
+					ng-model-options="{updateOn: 'blur'}"
+					ng-change="update()"
+					ng-class="{error: errors.city}"
+					title="{{t('clients-sidebar-city')}}"
+					required>
+			</div>
+			<div class="col-sm-4">
+				
+				<!-- ZIP CODE -->
+				<input type="text" placeholder="{{t('clients-sidebar-zip')}}" class="form-control input-sm"
+					ng-model="client.zipcode"
+					ng-model-options="{updateOn: 'blur'}"
+					ng-change="update()"
+					ng-class="{error: errors.zipcode}"
+					title="{{t('clients-sidebar-zip')}}"
+					required>
+			</div>
+			<div class="col-sm-8">
+				
+				<!-- PROVINCE -->
+				<input type="text" placeholder="{{t('clients-sidebar-region')}}" class="form-control input-sm"
+					ng-model="client.province"
+					ng-model-options="{updateOn: 'blur'}"
+					ng-change="update()"
+					ng-class="{error: errors.province}"
+					title="{{t('clients-sidebar-region')}}"
+					required>
+			</div>
+		</div>
+	</div>
+	
+	<h2>{{t('clients-sidebar-comm')}}</h2>
+	<div class="communications">
+		
+		<!-- COMMUNICATIONS -->
+		<div class="row nopadding heading">
+			<div class="col-sm-1 ld"><span title="{{t('clients-sidebar-i')}}">I</span></div>
+			<div class="col-sm-6 number">{{t('clients-sidebar-number')}}</div>
+			<div class="col-sm-3 number">{{t('clients-sidebar-ext')}}</div>
+			<div class="col-sm-1 annotation" title="{{t('clients-sidebar-state')}}">E</div>
+			<div class="col-sm-1 preference"><span title="{{t('clients-sidebar-pref')}}">P</span></div>
+		</div>
+		
+		<!-- PHONE FIELDS -->
+		<div class="telephones">
+			<div class="row nopadding data">
+				<div class="col-sm-1 ld">
+					<input type="checkbox" ng-change="update()" ng-model="client.phone1_long_distance" />
+				</div>
+				<div class="col-sm-9"><input ng-change="update()" type="phone" ng-class="{'selected': phone_idx === 1, 'good': client.phone1_valid, 'bad': client.phone1_invalid || client.phone1_do_not_call, 'nostatus': !client.phone1_valid && !client.phone1_invalid && !client.phone1_do_not_call}" ng-model="client.phone1" class="home form-control input-sm stick-right" title="{{t('clients-sidebar-phone-home-title')}}" placeholder="{{t('clients-sidebar-phone-home-placeholder')}}" /></div>
+				<div class="col-sm-1 annotation">
+					<button type="button" class="glyphicon" ng-click="switchStatus('phone1');" ng-class="{error: errors.phone_state_1, 'glyphicon-ok': client.phone1_valid, 'glyphicon-trash': client.phone1_invalid, 'glyphicon-remove': client.phone1_do_not_call, 'glyphicon-question-sign': (!client.phone1_valid && !client.phone1_invalid && !client.phone1_do_not_call)}"></button>
+				</div>
+				<div class="col-sm-1 preference">
+					<input type="radio" ng-change="update()" ng-click="togglePreference(1)" ng-model="client.telephone_preference_key" value="1" />
+				</div>
+				<div class="more" ng-hide="!isValidPhoneNumber(client.phone1)">
+					<a class="open" ng-click="toggleTooltip('phone1')">...</a>
+					<ul ng-show="show_tooltip === 'phone1'">
+						<li><a href="" ng-click="moveNumber(1);">{{t('move-to...')}}</a></li>
+					</ul>
+				</div>
+			</div>
+			<div class="row nopadding data">
+				<div class="col-sm-1 ld">
+					<input type="checkbox" ng-change="update()" ng-model="client.phone2_long_distance" />
+				</div>
+				<div class="col-sm-6"><input ng-change="update()" ng-class="{'selected': phone_idx === 2, 'good': client.phone2_valid, 'bad': client.phone2_invalid || client.phone2_do_not_call, 'nostatus': !client.phone2_valid && !client.phone2_invalid && !client.phone2_do_not_call}" type="phone" ng-model="client.phone2" class="office phone form-control input-sm stick-right" title="{{t('clients-sidebar-phone-office-title')}}" placeholder="{{t('clients-sidebar-phone-office-placeholder')}}" /></div>
+				<div class="col-sm-3"><input ng-change="update()" ng-class="{'selected': phone_idx === 2, 'good': client.phone2_valid, 'bad': client.phone2_invalid || client.phone2_do_not_call, 'nostatus': !client.phone2_valid && !client.phone2_invalid && !client.phone2_do_not_call}" type="text" ng-model="client.phone2_ext" class="office ext form-control input-sm stick-left stick-right" title="{{t('clients-sidebar-phone-office-ext-title')}}" placeholder="{{t('clients-sidebar-phone-office-ext-placeholder')}}" /></div>
+				<div class="col-sm-1 annotation">
+					<button type="button" class="glyphicon" ng-click="switchStatus('phone2');" ng-class="{error: errors.phone_state_2, 'glyphicon-ok': client.phone2_valid, 'glyphicon-trash': client.phone2_invalid, 'glyphicon-remove': client.phone2_do_not_call, 'glyphicon-question-sign': (!client.phone2_valid && !client.phone2_invalid && !client.phone2_do_not_call)}"></button>
+				</div>
+				<div class="col-sm-1 preference">
+					<input type="radio" ng-change="update()" ng-click="togglePreference(2)" ng-model="client.telephone_preference_key" value="2" />
+				</div>
+				<div class="more" ng-hide="!isValidPhoneNumber(client.phone2)">
+					<a class="open" ng-click="toggleTooltip('phone2')">...</a>
+					<ul ng-show="show_tooltip === 'phone2'">
+						<li><a href="" ng-click="moveNumber(2);">{{t('move-to...')}}</a></li>
+					</ul>
+				</div>
+			</div>
+			<div class="row nopadding data">
+				<div class="col-sm-1 ld">
+					<input type="checkbox" ng-change="update()" ng-model="client.phone3_long_distance" />
+				</div>
+
+				<!-- /*ibm*/ add ids -->
+				<div class="col-sm-9"><input id = "sms_send_to" ng-change="update()" ng-class="{'selected': phone_idx === 3, 'good': client.phone3_valid, 'bad': client.phone3_invalid || client.phone3_do_not_call, 'nostatus': !client.phone3_valid && !client.phone3_invalid && !client.phone3_do_not_call}" type="phone" ng-model="client.phone3" class="mobile form-control input-sm stick-right" title="{{t('clients-sidebar-phone-mobile-title')}}" placeholder="{{t('clients-sidebar-phone-mobile-placeholder')}}" /></div>
+				<div class="col-sm-1 annotation">
+					<button type="button" class="glyphicon" ng-click="switchStatus('phone3');" ng-class="{error: errors.phone_state_3, 'glyphicon-ok': client.phone3_valid, 'glyphicon-trash': client.phone3_invalid, 'glyphicon-remove': client.phone3_do_not_call, 'glyphicon-question-sign': (!client.phone3_valid && !client.phone3_invalid && !client.phone3_do_not_call)}"></button>
+				</div>
+				<div class="col-sm-1 preference">
+					<input type="radio" ng-change="update()" ng-click="togglePreference(3)" ng-model="client.telephone_preference_key" value="3" />
+				</div>
+				<div class="more" ng-hide="!isValidPhoneNumber(client.phone3)">
+					<a class="open" ng-click="toggleTooltip('phone3')">...</a>
+					<ul ng-show="show_tooltip === 'phone3'">
+						<li><a href="" ng-click="moveNumber(3);">{{t('move-to...')}}</a></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		
+		<div class="row nopadding data">
+			<div class="col-sm-1 ld">
+				
+			</div>
+			<div class="col-sm-9"><input id = "email_send_to" ng-change="update()" type="text" ng-model="client.email" title="{{t('clients-sidebar-email-title')}}" class="form-control input-sm stick-right" ng-class="{'good': client.email_valid, 'bad': client.email_invalid || client.email_do_not_contact}" placeholder="{{t('clients-sidebar-email-placeholder')}}" /></div>
+			<div class="col-sm-1 annotation">
+				<button type="button" class="glyphicon" ng-click="switchStatus('email');" ng-class="{'glyphicon-ok': client.email_valid, 'glyphicon-trash': client.email_invalid, 'glyphicon-remove': client.email_do_not_contact, 'glyphicon-question-sign': (!client.email_valid && !client.email_invalid && !client.email_do_not_contact)}"></button>
+			</div>
+			<!--<div class="col-sm-1 preference">
+				<input type="radio" ng-change="update()" ng-model="client.communication_preference" />
+			</div>-->
+		</div>
+		<div class="row nopadding bottom">
+			<div class="col-sm-1">
+				
+			</div>
+			<div class="col-sm-11">
+				<button type="button" class="btn btn-default input-sm consent_postal" ng-click="toggleConsentPostal()" ng-class="{unknown: !client.communication_bits_initial.consent_postal, accept: client.consent_postal}">
+					<i class="glyphicon glyphicon-envelope"></i>
+				</button>
+				
+				<button type="button" class="btn btn-default input-sm consent_email" ng-click="toggleConsentEmail()" ng-class="{unknown: !client.communication_bits_initial.consent_email, accept: client.consent_email}">
+					<i class="glyphicon">@</i>
+				</button>
+			</div>
+		</div>
+	</div>
+</form>

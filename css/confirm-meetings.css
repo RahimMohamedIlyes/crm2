@@ -1,0 +1,72 @@
+#confirmMeetingsSearch {
+  border-bottom: #ccc solid 1px;
+  padding-bottom: 15px;
+}
+#confirmMeetingsSearch .glyphicon-for-input-left .glyphicon {
+  padding-left: 12px;
+}
+#confirmMeetingsSearch .button input {
+  width: 100%;
+  border-radius: 0px 5px 5px 0px;
+}
+#confirmMeetingsView table th.options {
+  width: 100px;
+}
+#confirmMeetingsView table tr td.options {
+  width: 190px;
+  text-align: center;
+}
+#confirmMeetingsView table tr td.phone_numbers .badge {
+    display: inline-block;
+    width: 25px;
+}
+#confirmMeetingsView table tr td.options .btn {
+  float: left;
+}
+#confirmMeetingsView table tr td.options .badge {
+    margin-top: 5px;
+    margin-left: 5px;
+}
+#confirmMeetingsView .phone_numbers .selected strong {
+  color: #3e8f3e;
+  font-size: 1.2em;
+}
+#confirmMeetingsView .phone_numbers .selected .badge {
+  background-color: #3e8f3e;
+}
+#confirm_meeting .right {
+  text-align: center;
+  padding-top: 30px;
+}
+#confirm_meeting .right table {
+  margin: 0px auto;
+}
+#confirmMeetingsView tr.infos.surround {
+  border: #ccc solid 3px;
+  border-bottom: 0px;
+}
+#confirmMeetingsView tr.memos.surround {
+  border: #ccc solid 3px;
+  border-top: 0px;
+}
+#confirmMeetingsView tr.memos .table {
+  border: #ccc solid 1px;
+}
+#confirmMeetingsView tr.memos .see_all {
+  margin: 0px;
+  text-align: right;
+}
+#confirmMeetingsView tr.infos.surround.hover,
+#confirmMeetingsView tr.memos.surround.hover {
+  border-color: #428bca; 
+  position: relative;
+}
+#confirmMeetingsView tr.memos.surround.nobottomborder {
+  border-bottom: 0px;
+}
+#confirmMeetingsView tr td.meeting_date {
+    width: 175px;
+}
+#confirmMeetingsView .dealer_name {
+  min-width: 200px;
+}

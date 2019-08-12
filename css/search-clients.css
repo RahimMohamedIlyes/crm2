@@ -1,0 +1,56 @@
+#searchClientsSearch .glyphicon-for-input-left .glyphicon-search {
+  padding-left: 12px;
+}
+#searchClientsSearch .button input {
+  width: 100%;
+}
+#searchClientsView table th.options {
+  width: 70px;
+}
+#searchClientsView table th.last_name,
+#searchClientsView table th.first_name {
+  width: 200px;
+}
+#searchClientsView table th.code {
+  width: 100px;
+}
+#searchClientsView table tr td.last_name,
+#searchClientsView table tr td.first_name {
+  width: 12.5%;
+}
+#searchClientsView table tr td.car {
+  width: 10%;
+}
+#searchClientsView table tr td.phone {
+  min-width: 150px;
+}
+#searchClientsView table tr td.events {
+  min-width: 200px;
+}
+#searchClientsView table tr td.phone .badge {
+  width: 25px;
+  margin-right: 5px;
+  display: inline-block;
+}
+#searchClientsView table tr td.mode {
+  width: 100px;
+}
+#searchClientsView table tr td.type {
+  white-space: nowrap;
+}
+#searchClientsView .phone .selected strong {
+  color: #3e8f3e;
+  font-size: 1.2em;
+}
+#searchClientsView .phone .selected .badge {
+  background-color: #3e8f3e;
+}
+#searchClientsView .subfilters {
+  border-bottom: #ccc solid 1px;
+  padding-bottom: 15px;
+  margin-bottom: 15px;
+}
+#searchClientsView .subfilters .left {
+  padding-top: 6px;
+  text-align: right;
+}

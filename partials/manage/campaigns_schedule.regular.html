@@ -1,0 +1,56 @@
+<fieldset class="schedule" ng-hide="!selected_event">
+    <ul class="items">
+      <li ng-repeat="(date, hours) in slots" ng-class="{today: date === getTodayDate()}">
+        <div class="meeting">
+          <div class="heading" ng-class="{first: $index === 0}">
+              <strong>{{date | momentDayOfWeek}}</strong>
+              <br />{{date}}
+          </div>
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                  <td ng-if="$index === 0" class="outside">
+                      <button type="button" ng-mouseenter="highlight_all(true)" ng-mouseleave="highlight_all(false)" ng-click="showApplyAllDialog(date)" class="btn btn-default"><i class="glyphicon glyphicon-fullscreen"></i></button>
+                  </td>
+                  <td class="all_vertical" colspan="3">
+                      <button type="button" ng-mouseenter="highlight_col($index)" ng-mouseleave="highlight_col(-1)" ng-click="showApplyColumnDialog(date)" class="btn btn-default"><i class="glyphicon glyphicon-arrow-down"></i></button>
+                  </td>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="cells" ng-if="getScheduleHour($index) >= start_hour && getScheduleHour($index) <= end_hour && ($index % hour_slice === 0)" ng-class="applyHighlite($parent.$parent.$index, $index)" ng-repeat="(hour, value) in hours">
+                <td class="all_horizontal" ng-if="$parent.$parent.$index === 0"><button ng-mouseenter="highlight_row($index)" ng-mouseleave="highlight_row(-1)" ng-click="showApplyRowDialog(hour)" type="button" class="btn btn-default"><i class="glyphicon glyphicon-arrow-right"></i></button></td>
+                <td class="hour">{{getScheduleHour($index, true)}}</td>
+                <td class="slot"><input ng-change="update()" type="number" class="form-control input-sm" min="{{buffer[date][hour] || 0}}" max="99" ng-model="slots[date][hour]" /></td>
+                <td class="buffer">
+                    <span class="badge">{{buffer[date][hour]}}</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+          <div class="total">
+              <span class="badge">
+                  <span ng-show="buffer[date].total > 0">{{t('total')}} : {{buffer[date].total}}</span>
+                  <span ng-hide="buffer[date].total > 0">{{t('no-meeting')}}</span>    
+              </span>
+          </div>
+      </li>
+    </ul>
+  </fieldset>
+
+  <fieldset ng-show="outbound_buffer">
+      <legend>{{t('meeting-event-outbound')}}</legend>
+
+      <ul>
+          <li ng-repeat="(date,hour) in outbound_buffer">
+              <strong>{{date}}</strong>
+              <ul>
+                  <li ng-repeat="(h,amount) in hour">
+                      {{h}} <span class="badge">{{amount}}</span>
+                  </li>
+              </ul>
+          </li>
+      </ul>
+  </fieldset>

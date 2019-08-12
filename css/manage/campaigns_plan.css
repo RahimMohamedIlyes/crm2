@@ -1,0 +1,6 @@
+#manageCampaignsPlanView table tr td .block {
+  display: inline-block;
+  font-size: 0.75em;
+  text-align: center;
+  color: #ccc;
+}

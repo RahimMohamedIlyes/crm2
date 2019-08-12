@@ -1,0 +1,283 @@
+.clear {clear: both;}
+.page label {
+    width: 3cm;
+    display: inline-block;
+    font-weight: bold;
+}
+.page .infos .car .right {
+    text-align: left;
+    width: 45%;
+}
+.box.questions .field label {
+    width: 100%;
+  }
+  .box.questions .field.inline label {
+    width: 70%;
+  }
+  .box.questions .field.inline .value {
+    display: inline-block;
+  }
+  .box.questions .field {
+    margin-bottom: 10px;
+  }
+  .box.questions .field.last {
+    margin-bottom: 0px;
+  }
+  .box.questions .field.inline p {margin: 0px;}
+
+  fieldset legend {
+    background-color: white;
+    padding: 0px 15px;
+    font-weight: bold;
+  }
+  .box.meeting .left,
+    .box.meeting .middle,
+    .box.meeting .right,
+    .box.status .left,
+    .box.status .middle,
+    .box.status .right{
+      width: 30%;
+    }
+    body {
+    margin-top: 120px;
+  }
+  #steps {
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    text-align: center;
+    background-color: black;
+    color: white;
+    padding: 15px;
+    z-index: 5;
+    box-shadow: 0px 5px 0px rgba(0, 0, 0, 0.15);
+  }
+  #steps .middle {
+    float: none;
+    width: 100%;
+  }
+  #steps .right {
+    position: absolute;
+    right: 15px;
+    top: 0px;
+  }
+  #steps .left {
+    position: absolute;
+    left: 15px;
+    top: 0px;
+    width: auto;
+  }
+  #steps .btn {
+    margin-top: 15px;
+    font-size: 1em;
+    padding: 15px 15px;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+.btn {
+  display: inline-block;
+  border: white solid 1px;
+  color: white;
+  text-decoration: none;
+}
+.btn:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+.page .admin {
+  list-style-type: none;
+  margin: 0px;
+  padding: 0px;
+  position: absolute;
+  top: 127px;
+  right: 2cm;
+  margin-top: 10px;
+  z-index: 1;
+}
+.page .admin .btn {
+  text-decoration: none;
+  border: #ccc solid 1px;
+  color: black;
+  padding: 5px 15px;
+  color: white;
+  background-color: black;
+  border-radius: 0px 0px 5px 5px;
+}
+.page .admin .btn:hover {
+  background-color: #333;
+}
+.central {
+  max-width: 960px;
+  margin: 0px auto;
+}
+.central .field {
+  margin-bottom: 15px;
+}
+.central .field label {
+  width: 200px;
+  display: inline-block;
+}
+.central .field input {
+  width: 755px;
+  border-radius: 5px;
+  padding: 10px;
+  font-size: 0.9em;
+  border: #999 solid 1px;
+}
+.btn.bold {
+  color: black;
+  border-color: black;
+  display: inline-block;
+  padding: 10px 15px;
+}
+.central.center {
+  text-align: center;
+}
+.btn.bold:hover {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+#back {
+  position: fixed;
+  bottom: 15px;
+  left: 15px;
+  text-decoration: none;
+  background-color: black;
+  color: white;
+  padding: 5px 15px;
+  border-radius: 5px;
+  z-index: 1;
+}
+#back:hover {
+  background-color: #333;
+}
+.btn.danger {
+  background-color: red;
+}
+#step3 .central h2 {
+  padding-bottom: 15px;
+  border-bottom: #ccc solid 1px;
+  margin-bottom: 15px;
+}
+#step3 .central .left,
+#step3 .central .right,
+#step3 .central .bottom {
+  padding: 30px;
+  text-align: left;
+  background-color: white;
+  border-radius: 5px;
+  box-shadow: 0px 10px 30px -10px rgba(0, 0, 0, 0.5);
+  border: 1px #D3D3D3 solid;
+  width: calc(50% - 15px);
+  margin-bottom: 30px;
+}
+#step3 .central .right {
+    margin-right: 0px;
+}
+#step3 .central .bottom {
+    clear: both;
+    width: 100%;
+}
+#step3 .central .left {
+  margin-right: 30px;
+}
+#step3 .central label {
+  font-weight: bold;
+  width: 100%;
+}
+#step3 .central .field.inline label {
+  width: 40%;
+  display: inline-block;
+  float: left;
+  margin-bottom: 15px;
+}
+#step3 .central .field > div {
+  margin-top: 15px;
+}
+#step3 .central .field.inline .limited {
+  display: inline-block;
+  float: left;
+  margin: 0px;
+  text-overflow: ellipsis;
+  width: 60%;
+  overflow: hidden;
+  margin-bottom: 15px;
+}
+.alert {
+  display: block;
+  border-radius: 5px;
+  margin-bottom: 45px;
+  padding: 15px;
+  margin-top: 0px;
+  border: white solid 1px;
+  font-weight: bold;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.25);
+}
+.alert.alert-success {
+  color: #3c763d;
+  background-color: #dff0d8;
+  border-color: #d6e9c6;
+}
+.box.meeting .right,
+.box.status .right{
+  text-align: left;
+}
+.box.questions .field.inline label {
+  width: 100%;
+  margin-bottom: 5px;
+  font-weight: normal;
+  font-size: 12px;
+}
+.box.questions .field.inline .answer {
+  display: inline-block;
+  text-decoration: underline;
+}
+.box.questions .field.inline .answer.full {
+  width: 100%;
+  margin-top: 5px;
+}
+.box.questions .field.inline .value {
+  font-size: 0.8em;
+}
+.box.questions .field {clear: both;}
+.box.questions .field .left {
+  width: 70%;
+  padding-top: 5px;
+}
+.box.questions .field .right {
+  width: 30%;
+  text-align: left;
+  padding-top: 5px;
+}
+hr {
+  width: 100%;
+  display: block;
+  margin: 15px 0px;
+}
+.x {
+  background-color: red;
+  color: white;
+  display: inline-block;
+  padding: 2px 5px;
+  border-radius: 20px;
+  height: 1.5em;
+  width: 1.5em;
+  font-size: 0.8em;
+  text-align: center;
+}
+.infos .x {
+    margin-left: -25px;
+}
+@media print {
+    .page .admin,
+    #back,
+    #steps {
+        display: none;
+    }
+}
+.page .header .left {
+  width: 35%;
+}
+.page .header .right {
+  width: 65%;
+}

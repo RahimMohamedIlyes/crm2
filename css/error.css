@@ -1,0 +1,13 @@
+#server_error {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 600px;
+  margin-left: -316px;
+  margin-top: -65px;
+  text-align: center;
+  border: #333 solid 1px;
+  background-color: #f6f6f6;
+  padding: 15px;
+  border-radius: 4px;
+}

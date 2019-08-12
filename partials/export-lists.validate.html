@@ -1,0 +1,141 @@
+<div class="modal validate_sheets_modal" id="validate_sheets" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">{{t('modal-close')}}</span></button>
+        <h4 class="modal-title" id="myModalLabel"><strong>{{to_validate_event_name}}</strong> - {{t('Vérifier les fiches-client')}}</h4>
+      </div>
+      <div class="modal-body">
+          <form id="validateSheetsSearch" name="validateSheetsSearch" class="form-horizontal" novalidate>
+
+            <div class="row nopadding_outside">
+              <div class="col-sm-4 glyphicon-for-input-left">
+                <span class="glyphicon glyphicon-search"></span>
+                <input name="search_client" type="text" placeholder="{{t('enter-keywords')}}" class="form-control input-sm"
+                  autofocus="autofocus"
+                  ng-model="filters.search"
+                  ng-model-options="{updateOn: 'blur'}"
+                  required>
+              </div>
+                <div class="col-sm-2">
+                <select class="form-control input-sm"
+                    ng-model="filters.type">
+                    <option value="">- {{t('all-types-filter')}} -</option>
+                    <option value="{{type}}" ng-repeat="type in filter_types">{{type}}</option>
+                  </select>
+              </div>
+              <div class="col-sm-2">
+                <select class="form-control input-sm"
+                    ng-model="filters.validated">
+                    <option value="">{{t('verified-or-not-filter')}}</option>
+                    <option value="0">{{t('not-verified-filter')}}</option>
+                    <option value="1">{{t('verified-filter')}}</option>
+                  </select>
+              </div>
+              <div class="col-sm-2">
+                <select class="form-control input-sm"
+                    ng-model="filters.sent">
+                    <option value="">{{t('processed-or-not-filter')}}</option>
+                    <option value="null">{{t('not-proccessed-filter')}}</option>
+                    <option value="{{date}}" ng-repeat="date in sent_filter_dates">{{t('processed-at-filter')}} {{date}}</option>
+                  </select>
+              </div>
+              <div class="col-sm-2">
+                <select class="form-control input-sm"
+                    ng-model="filters.status">
+                    <option value="">{{t('all-status-filter')}}</option>
+                    <option value="{{status}}" ng-repeat="(k, status) in validate.status_all | distinct | orderBy: status:true track by $index">{{status | toStatusName}}</option>
+                  </select>
+              </div>
+            </div>
+          </form>
+
+          <table class="table table-striped">
+            <thead class="sortable">
+              <tr>
+                <th class="action">
+                    <input type="checkbox" ng-checked="isAllChecked(validate.clients, 'verify')" ng-click="validateCheckAll(validate.clients, 'verify')" />
+                    <input type="checkbox" ng-checked="isAllChecked(validate.clients, 'export')" ng-click="validateCheckAll(validate.clients, 'export')" />
+                </th>
+                <th class="last_call_attempt" ng-class="selectedValidateClientCls('last_call_attempt')" ng-click="changeValidateClientSorting('last_call_attempt')">{{t('last-call')}}</th>
+                <th class="meeting_date" ng-class="selectedValidateClientCls('meeting_date')" ng-click="changeValidateClientSorting('meeting_date')">{{t('meeting')}}</th>
+                <th class="first_name" ng-class="selectedValidateClientCls('first_name')" ng-click="changeValidateClientSorting('first_name')">{{t('first-name')}}</th>
+                <th class="comment" ng-class="selectedValidateClientCls('comment')" ng-click="changeValidateClientSorting('comment')">{{t('comments_s')}}</th>
+                <th class="status" ng-class="selectedValidateClientCls('all_status')" ng-click="changeValidateClientSorting('all_status')">{{t('status_s')}}</th>
+                <th class="still_owns_car" ng-class="selectedValidateClientCls('still_owns_car')" ng-click="changeValidateClientSorting('still_owns_car')" data-popup="Toujours en possession du véhicule?" data-placement="bottom">{{t('pv_abbr')}}?</th>
+                <th class="sent_to_dealer" ng-class="selectedValidateClientCls('sent_to_dealer')" ng-click="changeValidateClientSorting('sent_to_dealer')">{{t('processed')}}?</th>
+                <th class="actions">
+
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="validate_{{client.client_action_id}}" ng-repeat="client in filteredValidatedItems = (validate.clients | has_one_of_all_status: filters.status | hasSentFilter:filters.sent | filter: filters.search | filter: {client_type: filters.type} | seeEmpty:validate.seeEmpty | filter: {validated: filters.validated} | orderBy: validate.sort.column : validate.sort.descending) | startFrom: validate.current_page * validate.limit | limitTo: validate.limit track by $index">
+                <td class="action">
+                    <input ng-if="!client.removed" type="checkbox" ng-true-value="1" ng-false-value="0" ng-model="client.validated" ng-click="applyValidated(client)" />
+                    <input ng-if="!client.removed" type="checkbox" ng-true-value="1" ng-false-value="0" ng-disabled="client.validated !== '1'" ng-model="client.export" ng-click="client.is_updated = true;" />
+                </td>
+                <td class="last_call_attempt">
+                    <span ng-show="client.last_call_attempt">{{client.last_call_attempt | normalDateLong}}</span>
+                    <span ng-show="!client.last_call_attempt">Jamais contacté</span>
+                </td>
+                <td class="meeting_date">
+                    <span ng-show="client.meeting_date">
+                        {{client.meeting_date | normalDateLong}}
+                    </span>
+                    <span ng-hide="client.meeting_date">-</span>
+                </td>
+                <td class="first_name">{{client.first_name}} {{client.last_name}}</td>
+                <td class="comment">
+                    {{client.comment}}
+                    <span ng-show="!client.comment">-</span>
+                </td>
+                <td class="status">
+                    {{getClientStatus(client)}}
+                </td>
+                <td class="still_owns_car">
+                    <span ng-show="client.still_owns_car === 1">{{t('yes')}}</span>
+                    <span ng-show="client.still_owns_car === 0">{{t('no')}}</span>
+                    <span ng-show="client.still_owns_car === null">-</span>
+                </td>
+                <td class="sent_to_dealer">
+                    <span ng-show="client.sent_to_dealer && client.sent_to_dealer !== '0000-00-00 00:00:00'">{{t('yes')}}</span>
+                    <span ng-hide="client.sent_to_dealer && client.sent_to_dealer !== '0000-00-00 00:00:00'">{{t('no')}}</span>
+                </td>
+                <td class="actions">
+                    <a ng-hide="client.removed" class="btn btn-default input-sm" href="#/client/view/{{client.client_action_id}}" target="_blank">{{t('see')}}</a>
+                    <a ng-hide="client.removed" class="remove" href="" ng-click="remove(client)"><i class="glyphicon glyphicon-remove"></i></a>
+                    <span ng-show="client.removed" class="badge">{{t('clear')}}</span>
+                    <a ng-show="client.removed" class="remove" href="" ng-click="cancelRemove(client)"><i class="glyphicon glyphicon-refresh"></i></a>
+                </td>
+              </tr>
+              <tr ng-show="!filteredValidatedItems.length">
+                <td class="empty" colspan="9">{{t('no-export-found-criteria')}}</td>
+              </tr>
+            </tbody>
+          </table>
+          
+            <div class="pagination_container">
+              <ul class="pagination" ng-show="validate.total_pages > 1">
+                <li ng-class="{disabled: validate.current_page == 0}"><a href="" ng-click="validate.current_page = (validate.current_page - 1 < 1) ? 0 : validate.current_page - 1">&laquo;</a></li>
+                <li ng-repeat="n in [] | range:validate.total_pages" ng-class="{active: validate.current_page == n}"><a href="" ng-click="$parent.validate.current_page = n">{{n + 1}}</a></li>
+                <li ng-class="{disabled: validate.current_page + 1 >= validate.total_pages}"><a href="" ng-click="validate.current_page = (validate.current_page + 1 >= validate.total_pages) ? validate.current_page : validate.current_page + 1">&raquo;</a></li>
+              </ul>
+          </div>
+      </div>
+      <div class="modal-footer">
+        
+        <button type="button" class="btn btn-danger pull-left" ng-click="resetSelected(validate.clients)">{{t('reset')}}</button>
+        <button type="button" class="btn btn-danger pull-left" ng-show="!hasRemoveAll" ng-click="removeAll(validate.clients)">{{t('clean')}}</button>
+        <span class="pull-left total">{{filteredValidatedItems.length}} {{t('export_s')}}</span>
+        <label class="pull-left see-empty">
+          <input type="checkbox" ng-model="validate.seeEmpty" />{{t('export-see-empty')}}
+        </label>
+        
+        <button type="button" class="btn btn-default" data-dismiss="modal">{{t('cancel')}}</button>
+        <button type="button" class="btn btn-warning" ng-show="hasRemoveAll" ng-click="cancelRemoveAll(validate.clients)">{{t('cancel-cleaning')}}</button>
+        <button type="button" class="btn btn-success" ng-click="applyValidation(validate.clients)">{{t('save')}}</button>
+      </div>
+    </div>
+  </div>
+</div>

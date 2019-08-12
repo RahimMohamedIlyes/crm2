@@ -1,0 +1,24 @@
+#manageClientsView .glyphicon-for-input-left .glyphicon {
+  padding-left: 12px;
+}
+#manageClientsSearch {
+    border-bottom: #ccc solid 1px;
+    padding-bottom: 15px;
+}
+#manageClientsView table tr .options .btn {
+  float: left;
+}
+#manageClientsView table tr .options .badge {
+  margin-top: 5px;
+  margin-left: 5px;
+}
+#manageClientsView table tr .options {
+  width: 150px;
+}
+#manageClientsView .reserved_agent_id {
+  min-width: 120px;
+  width: 180px;
+}
+#manageClientsSearch .btn {
+  width: 100%;
+}

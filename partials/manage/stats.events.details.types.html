@@ -1,0 +1,66 @@
+<table class="table table-striped lists">
+    <thead class="sortable">
+      <tr>
+        <th class="type" ng-class="selectedStatsEventTypesCls('type')" ng-click="changeStatsEventTypesSorting('type')">{{t('client-type')}}</th>
+
+        <th class="total_clients data" ng-class="selectedStatsEventTypesCls('total_clients')" ng-click="changeStatsEventTypesSorting('total_clients')" title="{{t('total-clients')}}">C</th>
+        <th class="total_npv data" ng-class="selectedStatsEventTypesCls('total_npv')" ng-click="changeStatsEventTypesSorting('total_npv')" title="{{t('total-clients-no-car')}}">NPV</th>
+
+        <th class="total_meetings data" ng-class="selectedStatsEventTypesCls('total_meetings')" ng-click="changeStatsEventTypesSorting('total_meetings')" titlte="{{t('status-rdv')}}">RDV</th>
+        <th class="total_mec data" ng-class="selectedStatsEventTypesCls('total_mec')" ng-click="changeStatsEventTypesSorting('total_mec')" title="{{t('status-mec')}}">MEC</th>
+        <th class="total_invalid data" ng-class="selectedStatsEventTypesCls('total_invalid')" ng-click="changeStatsEventTypesSorting('total_invalid')" title="{{t('status-invalid')}}">I</th>
+        <th class="total_rdc data" ng-class="selectedStatsEventTypesCls('total_rdc')" ng-click="changeStatsEventTypesSorting('total_rdc')" title="{{t('status-rdc')}}">RDC</th>
+        <th class="total_pi data" ng-class="selectedStatsEventTypesCls('total_pi')" ng-click="changeStatsEventTypesSorting('total_pi')" title="{{t('status-pi')}}">PI</th>
+        <th class="total_nr data" ng-class="selectedStatsEventTypesCls('total_nr')" ng-click="changeStatsEventTypesSorting('total_nr')" title="{{t('status-nr')}}">NR</th>
+        <th class="total_d data" ng-class="selectedStatsEventTypesCls('total_d')" ng-click="changeStatsEventTypesSorting('total_d')" title="{{t('status-d')}}">D</th>
+        <th class="total_ap data" ng-class="selectedStatsEventTypesCls('total_ap')" ng-click="changeStatsEventTypesSorting('total_ap')" title="{{t('status-ap')}}">AP</th>
+
+        <th class="total_empty data" ng-class="selectedStatsEventTypesCls('total_empty')" ng-click="changeStatsEventTypesSorting('total_empty')" title="{{t('status-virgin')}}">V</th>
+        <th class="total_has_status data" ng-class="selectedStatsEventTypesCls('total_has_status')" ng-click="changeStatsEventTypesSorting('total_has_status')" title="{{t('active')}}">A</th>
+        <th class="total_postpone data" ng-class="selectedStatsEventTypesCls('total_postpone')" ng-click="changeStatsEventTypesSorting('total_postpone')" title="{{t('status-ar')}}">AR</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr ng-init="type = countStats(type)" ng-repeat="type in filteredItems = (stats.event_types | filter: stats.searchEventsTypes | orderBy: statsSortEventTypes.column : statsSortEventTypes.descending)">
+        <td class="type">{{type.type}}</td>
+        <td class="total_clients data" ng-class="{'not_empty': type.total_clients > 0}" ng-click="openSubstats(type.total_clients_idx, stats.event_types[0].dealer_name + ' - ' + type.type, 'c')">{{type.total_clients}}</td>
+        <td class="total_npv data" ng-class="{'not_empty': type.total_npv > 0}" ng-click="openSubstats(type.total_npv_idx, stats.event_types[0].dealer_name + ' - ' + type.type, 'npv')">{{type.total_npv}}</td>
+
+        <td class="total_meetings data" ng-class="{'not_empty': type.total_meetings > 0}" ng-click="openSubstats(type.total_meetings_idx, stats.event_types[0].dealer_name + ' - ' + type.type, 'rdv')">{{type.total_meetings}}</td>
+        <td class="total_mec data" ng-class="{'not_empty': type.total_mec > 0}" ng-click="openSubstats(type.total_mec_idx, stats.event_types[0].dealer_name + ' - ' + type.type, 'mec')">{{type.total_mec}}</td>
+        <td class="total_invalid data" ng-class="{'not_empty': type.total_invalid > 0}" ng-click="openSubstats(type.total_invalid_idx, stats.event_types[0].dealer_name + ' - ' + type.type, 'invalid')">{{type.total_invalid}}</td>
+        <td class="total_rdc data" ng-class="{'not_empty': type.total_rdc > 0}" ng-click="openSubstats(type.total_rdc_idx, stats.event_types[0].dealer_name + ' - ' + type.type, 'rdc')">{{type.total_rdc}}</td>
+        <td class="total_pi data" ng-class="{'not_empty': type.total_pi > 0}" ng-click="openSubstats(type.total_pi_idx, stats.event_types[0].dealer_name + ' - ' + type.type, 'pi')">{{type.total_pi}}</td>
+        <td class="total_nr data" ng-class="{'not_empty': type.total_nr > 0}" ng-click="openSubstats(type.total_nr_idx, stats.event_types[0].dealer_name + ' - ' + type.type, 'nr')">{{type.total_nr}}</td>
+        <td class="total_d data" ng-class="{'not_empty': type.total_d > 0}" ng-click="openSubstats(type.total_d_idx, stats.event_types[0].dealer_name + ' - ' + type.type, 'd')">{{type.total_d}}</td>
+        <td class="total_ap data" ng-class="{'not_empty': type.total_ap > 0}" ng-click="openSubstats(type.total_ap_idx, stats.event_types[0].dealer_name + ' - ' + type.type, 'ap')">{{type.total_ap}}</td>
+
+        <td class="total_empty data" ng-class="{'not_empty': type.total_empty > 0}" ng-click="openSubstats(type.total_empty_idx, stats.event_types[0].dealer_name + ' - ' + type.type, 'empty')">{{type.total_empty}}</td>
+        <td class="total_has_status data" ng-class="{'not_empty': type.total_has_status > 0}" ng-click="openSubstats(type.total_has_status_idx, stats.event_types[0].dealer_name + ' - ' + type.type, 'has_status')">{{type.total_has_status}}</td>
+        <td class="total_postpone data" ng-class="{'not_empty': type.total_postpone > 0}" ng-click="openSubstats(type.total_postpone_idx, stats.event_types[0].dealer_name + ' - ' + type.type, 'ar')">{{type.total_postpone}}</td>
+      </tr>
+      <tr ng-show="!filteredItems.length">
+        <td class="empty" colspan="16">{{t('no-event-type-found')}}</td>
+      </tr>
+    </tbody>
+    <tfoot>
+        <tr>
+            <th class="total">{{t('totals')}} :</th>
+            <td class="total_clients data">{{getTotal(filteredItems, 'total_clients', true)}}</td>
+            <td class="total_npv data">{{getTotal(filteredItems, 'total_npv', true)}}</td>
+
+            <td class="total_meetings data">{{getTotal(filteredItems, 'total_meetings')}}</td>
+            <td class="total_mec data">{{getTotal(filteredItems, 'total_mec')}}</td>
+            <td class="total_invalid data">{{getTotal(filteredItems, 'total_invalid')}}</td>
+            <td class="total_rdc data">{{getTotal(filteredItems, 'total_rdc')}}</td>
+            <td class="total_pi data">{{getTotal(filteredItems, 'total_pi')}}</td>
+            <td class="total_nr data">{{getTotal(filteredItems, 'total_nr')}}</td>
+            <td class="total_d data">{{getTotal(filteredItems, 'total_d')}}</td>
+            <td class="total_ap data">{{getTotal(filteredItems, 'total_ap')}}</td>
+
+            <td class="total_empty data">{{getTotal(filteredItems, 'total_empty')}}</td>
+            <td class="total_has_status data">{{getTotal(filteredItems, 'total_has_status')}}</td>
+            <td class="total_postpone data">{{getTotal(filteredItems, 'total_postpone')}}</td>
+        </tr>
+    </tfoot>
+</table>

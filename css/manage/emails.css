@@ -1,0 +1,21 @@
+#emailsSearch .glyphicon-for-input-left .glyphicon {
+  padding-left: 12px;
+}
+#emailsSearch {
+  border-bottom: #ccc solid 1px;
+  padding-bottom: 15px;
+}
+#emailsView .created_at {
+  min-width: 100px;
+}
+#emailsView .emails {
+  max-width: 250px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+#emailsView .subject {
+  min-width: 200px;
+}
+#emailsView .filepath {
+  text-align: center;
+}

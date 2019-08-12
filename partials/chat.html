@@ -1,0 +1,22 @@
+<ul id="chat_windows">
+    <li style="right: {{$index * (215) + 15}}px" ng-class="{is_new: agent.is_new, logged: agent.is_logged}" ng-repeat="agent in chatWindows | orderBy: 'chat_opened_at':false">
+        <form ng-submit="sendChatMessage(agent)" novalidate>
+            <div class="header">
+                <span class="title"><span class="status">&#8226;</span> {{agent.complete_name}}</span>
+                <div class="actions">
+                    <a href="" ng-click="closeChat(agent)"><i class="glyphicon glyphicon-remove"></i></a>
+                </div>
+            </div>
+            <div class="messages" ng-class="{empty: isEmptyObject(agent.messages)}">
+                <ul id="chat_window_messages_{{agent.aid}}">
+                    <li ng-repeat="message in agent.messages | orderBy: created_at | limitTo: 50" ng-class="{self: message.from_user_id === user_infos.id}">
+                        {{message.content}}
+                    </li>
+                </ul>
+            </div>
+            <div class="footer">
+                <input type="text" id="chat_window_input_{{agent.aid}}" class="form-control input-sm" placeholder="Écrivez votre message ici..." ng-model="agent.send_message" />
+            </div>
+        </form>
+    </li>
+</ul>

@@ -1,0 +1,56 @@
+<div class="modal alerts" id="alerts" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">{{t('modal-close')}}</span></button>
+				<h4 class="modal-title" id="myModalLabel">{{t('alert_s')}}</h4>
+			</div>
+			<div class="modal-body clearfix">
+				<div ng-show="alerts.lost_postponed">
+					<table class="table table-striped">
+						<thead class="sortable">
+							<tr>
+								<th class="postpone_date" ng-class="selectedAlertPostponeCls('postpone_date')" ng-click="changeAlertPostponeSorting('postpone_date')">{{t('recall-date')}}</th>
+								<th class="dealer_name" ng-class="selectedAlertPostponeCls('dealer_name')" ng-click="changeAlertPostponeSorting('dealer_name')">{{t('event')}}</th>
+								<th class="list_name" ng-class="selectedAlertPostponeCls('list_name')" ng-click="changeAlertPostponeSorting('list_name')">{{t('list-name')}}</th>
+								<th class="first_name" ng-class="selectedAlertPostponeCls('first_name')" ng-click="changeAlertPostponeSorting('first_name')">{{t('client-name')}}</th>
+								<th class="agent">{{t('affected-to')}}</th>
+								<th class="options"></th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr ng-repeat="alert in filteredItems = (alerts.lost_postponed | filter: search_alerts_postponed | orderBy: alerts_postponed_sort.column : alerts_postponed_sort.descending) | slice:(alertPagination.pagination.currentPage * alertPagination.pagination.rowLimit):((alertPagination.pagination.currentPage * alertPagination.pagination.rowLimit) + alertPagination.pagination.rowLimit) track by $index">
+								<td class="postpone_date">{{alert.postpone_date | normalDateLong}}</td>
+								<td class="dealer_name"><strong>{{alert.dealer_name}}</strong></td>
+								<td class="list_name"><strong>{{alert.list_name || t('automated-service')}}</strong></td>
+								<td class="first_name">{{alert.first_name}} {{alert.last_name}}</td>
+								<td class="agent">
+										<select
+											class="form-control input-sm"
+											ng-model="alert.reserved_agent"
+											ng-change="setAlertReservationTo(alert, alert.reserved_agent)"
+											ng-options="agent.complete_name for agent in agents | filter: {is_active: 1}">
+											
+											<option value="">- {{t('person')}} -</option>
+									</select>
+								</td>
+								<td class="options">
+									<a class="btn btn-default" target="_blank" href="#/client/view/{{alert.client_action_id}}">{{t('see')}}</a>
+									<a class="btn btn-danger" href="" ng-click="dismissAlert(alert)"><i class="fa fa-remove"></i></a>
+								</td>
+							</tr>
+							<tr ng-show="!filteredItems.length">
+								<td class="empty" colspan="9">{{t('no-client-found')}}</td>
+							</tr>
+						</tbody>
+					</table>
+					
+					<pages ng-model="alertPagination.pagination.pages" on-change="alertPagination.setPage" row-limit="alertPagination.pagination.rowLimit" page-limit="alertPagination.pagination.pageLimit" total-items="alertPagination.pagination.totalItems"></pages>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-default" data-dismiss="modal">{{t('modal-close')}}</button>
+			</div>
+		</div>
+	</div>
+</div>

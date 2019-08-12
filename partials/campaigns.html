@@ -1,0 +1,146 @@
+<div id="welcome" class="main row">
+  
+  <div ng-include="'partials/navigation.html'"></div>
+
+  <div id="campaignsView" class="col-sm-10" ng-controller="CampaignsViewController">
+    <div class="box">
+      <form id="campaignsSearch" name="campaignsSearch" class="form-horizontal" novalidate>
+        
+        <div class="row nopadding_outside">
+          <div class="col-sm-12 glyphicon-for-input-left">
+            <span class="glyphicon glyphicon-search"></span>
+            <input name="search" type="text" placeholder="{{t('enter-keywords')}}" class="form-control input-sm"
+              autofocus="autofocus"
+              ng-model="search"
+              ng-model-options="{updateOn: 'blur'}"
+              required>
+          </div>
+        </div>
+      </form>
+      
+      <table class="table table-striped">
+        <thead class="sortable">
+          <tr>
+            <th class="dealer_name" ng-class="selectedCls('dealer_name')" ng-click="changeSorting('dealer_name')">{{t('event')}}</th>
+            <th class="list_name" ng-class="selectedCls('list_name')" ng-click="changeSorting('list_name')">{{t('list-name')}}</th>
+            <th class="total_meetings data" ng-class="selectedCls('total_meetings')" ng-click="changeSorting('total_meetings')">{{t('meeting_s')}}</th>
+            <th class="total_postpone_evening data" ng-class="selectedCls('total_postpone_evening')" ng-click="changeSorting('total_postpone_evening')">{{t('evening_reminder_s')}}</th>
+            <th class="total_clients_completed data" ng-class="selectedCls('total_clients_completed')" ng-click="changeSorting('total_clients_completed')">{{t('completed_s')}}</th>
+            <th class="total_clients_contacted data" ng-class="selectedCls('total_clients_contacted')" ng-click="changeSorting('total_clients_contacted')">{{t('contacted_s')}}</th>
+            <th class="total_clients_postponed data" ng-class="selectedCls('total_clients_postponed')" ng-click="changeSorting('total_clients_postponed')">{{t('postponed_s')}}</th>
+            <th class="action"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="list in filteredItems = (lists | filter: search | orderBy: sort.column : sort.descending)">
+            <td class="dealer_name">
+                <strong>{{list.dealer_name}}</strong>
+                <span ng-show="list.date_end"><br >{{list.date_start}} {{t('date-to')}} {{list.date_end}}</span>
+                <span ng-show="list.list_type"><br >{{list.list_type}}</span>
+            </td>
+            <td class="list_name">
+                {{list.list_name}}
+                <span ng-show="list.total_clients_completed == list.total_clients && !isDatePast(list.date_end)" class="badge pull-right"><i class="glyphicon glyphicon-check"></i> {{t('completed')}}</span>
+                <span ng-show="isDatePast(list.date_end)" class="badge pull-right"><i class="glyphicon glyphicon-exclamation-sign"></i> {{t('done')}}</span>
+            </td>
+            <td class="data total_meetings" ng-class="{'not_empty': list.total_meetings > 0}">
+                {{list.total_meetings}}
+            </td>
+            <td class="data total_postpone_evening" ng-class="{'not_empty': list.total_postpone_evening > 0}">
+                {{list.total_postpone_evening}}
+            </td>
+            <td class="data total_clients_completed" ng-class="{'not_empty': list.total_clients_completed > 0}">
+                {{list.total_clients_completed}}
+            </td>
+            <td class="data total_clients_contacted" ng-class="{'not_empty': list.total_clients_contacted > 0}">
+                {{list.total_clients_contacted}}
+            </td>
+            <td class="data total_clients_postponed" ng-class="{'not_empty': list.total_clients_postponed > 0}">
+                {{list.total_clients_postponed}}
+            </td>
+            <td class="action">
+                
+                <a href="" ng-class="{'stick-right half': list.total_clients_completed != list.total_clients}" ng-click="searchClient(list)" ng-show="list.total_clients_contacted != 0" class="btn btn-default"><i class="fa fa-search"></i></a>
+                
+                <a href="#/campaigns/do/{{list.lid}}/{{list.event_id}}" ng-hide="list.total_clients_completed == list.total_clients" class="btn" ng-class="{'btn-default': list.total_clients_contacted == 0, 'stick-left half btn-primary': list.total_clients_contacted != 0}">
+                    <span ng-show="list.total_clients_contacted == 0">{{t('start')}}</span>
+                    <span ng-show="list.total_clients_contacted != 0">{{t('continue')}}</span>
+                </a>
+            </td>
+          </tr>
+          <tr ng-show="!filteredItems.length">
+            <td class="empty" colspan="10">{{t('no-list-found')}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+      
+      
+    <!-- FIND CLIENT -->
+    <div class="modal" id="find_client" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">{{t('modal-close')}}</span></button>
+            <h4 class="modal-title" id="myModalLabel">
+                <span ng-show="clients.length"><strong>{{clients[0].dealer_name}}</strong> - {{clients[0].list_name}}</span>
+                <span ng-show="!clients.length">{{t('find-client')}} *</span>
+            </h4>
+          </div>
+          <div class="modal-body">
+              
+              <form id="campaignsClientsSearch" name="campaignsClientsSearch" class="form-horizontal" novalidate>
+                
+                <div class="row nopadding_outside">
+                  <div class="col-sm-12 glyphicon-for-input-left">
+                    <span class="glyphicon glyphicon-search"></span>
+                    <input name="search_client" type="text" placeholder="{{t('enter-keywords')}}" class="form-control input-sm"
+                      autofocus="autofocus"
+                      ng-model="search_client"
+                      ng-model-options="{updateOn: 'blur'}"
+                      required>
+                  </div>
+                </div>
+              </form>
+              
+              <table class="table table-striped">
+                <thead class="sortable">
+                  <tr>
+                    <th class="first_name" ng-class="selectedClientCls('first_name')" ng-click="changeClientSorting('first_name')">{{t('first-name')}}</th>
+                    <th class="last_name" ng-class="selectedClientCls('last_name')" ng-click="changeClientSorting('last_name')">{{t('last-name')}}</th>
+                    <th class="status" ng-class="selectedClientCls('status')" ng-click="changeClientSorting('status')">{{t('status')}}</th>
+                    <th class="created_at" ng-class="selectedClientCls('created_at')" ng-click="changeClientSorting('created_at')">{{t('processed-at')}}</th>
+                    <th class="action"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr ng-repeat="client in filteredItems = (clients | filter: search_client | orderBy: client_sort.column : client_sort.descending)">
+                    <td class="first_name">{{client.first_name}}</td>
+                    <td class="last_name">{{client.last_name}}</td>
+                    <td class="status">
+                        <span ng-show="client.status_phone_1"><span class="badge">M</span> {{client.status_phone_1 | toStatusName}}<br /></span>
+                        <span ng-show="client.status_phone_2"><span class="badge">B</span> {{client.status_phone_2 | toStatusName}}<br /></span>
+                        <span ng-show="client.status_phone_3"><span class="badge">C</span> {{client.status_phone_3 | toStatusName}}</span>
+                    </td>
+                    <td class="created_at">{{client.created_at}}</td>
+                    <td class="action">
+                        <a href="/#/client/view/{{client.client_action_id}}" class="btn btn-default">{{t('modify')}}</a>
+                    </td>
+                  </tr>
+                  <tr ng-show="!filteredItems.length">
+                    <td class="empty" colspan="5">{{t('no-client-found')}}</td>
+                  </tr>
+                </tbody>
+              </table>
+              
+              <p><br /><i>* {{t('search-day-only')}}</i></p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-dismiss="modal">{{t('modal-close')}}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+      
+  </div>
+</div>

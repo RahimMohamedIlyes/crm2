@@ -1,0 +1,56 @@
+<div id="login" class="transition_all_50_ease">
+  <form name="loginForm" class="form-horizontal" novalidate shake-that
+    ng-controller="LoginFormController"
+    autocomplete="off"
+    ng-class="{loaded: isLoaded, success: isLogged}">
+    
+    <img src="images/logo.png" alt="Logo Groupe FMT 2001" />
+    
+    <fieldset>
+      <legend>{{t('control-panel')}}</legend>
+      
+      <div class="top" ng-class="{'has-error': submitted && loginForm.$invalid}">
+        <span class="help-inline general" ng-show="submitted && loginForm.$error.NO_MATCH">{{t('login-wrong-informations')}}</span>
+        <span class="help-inline general" ng-show="submitted && loginForm.$error.SERVER_ERROR">{{t('login-server-error')}}</span>
+        
+        <div class="form-group">
+          <div class="col-sm-12" ng-class="{'has-error': submitted && loginForm.username.$invalid}">
+            <input name="username" type="text" placeholder="{{t('username')}}" class="form-control"
+              autofocus="autofocus"
+              ng-model="user.username"
+              ng-model-options="{updateOn: 'blur'}"
+              required>
+            
+            <span class="help-inline" ng-show="submitted && loginForm.username.$error.required">{{t('login-enter-username')}}</span>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <div class="col-sm-12" ng-class="{'has-error': submitted && loginForm.password.$invalid}">
+            <input name="password" type="password" placeholder="{{t('password')}}" class="form-control"
+              ng-model="user.password"
+              ng-model-options="{updateOn: 'blur'}"
+              required>
+              
+            <span class="help-inline" ng-show="submitted && loginForm.password.$error.required">{{t('login-enter-password')}}</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <div class="col-sm-12">
+          <label class="checkbox">
+            <input type="checkbox" ng-model="user.remember"> {{t('login-stay-connected')}}
+          </label>
+        </div>
+      </div>
+      
+      <div class="form-group actions">
+        <div class="col-sm-12">
+          <button class="btn btn-primary" ng-click="submitted=true"><i class="glyphicon glyphicon-hand-right"></i>&nbsp;&nbsp;&nbsp;{{t('login-submit')}}</button>
+        </div>
+      </div>
+  
+    </fieldset>
+  </form>
+</div>

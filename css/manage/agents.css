@@ -1,0 +1,30 @@
+#manageAgentsView .glyphicon-for-input-left .glyphicon {
+  padding-left: 12px;
+}
+#manageAgentsView table td button,
+#manageAgentsView table td input[type=submit] {
+  width: 100%;
+  padding-top: 4px;
+}
+#manageAgentsView table tbody td.options button {
+  width: 100%;
+  float: left;
+  margin-right: 5px;
+}
+#manageAgentsView table tbody td.options button:last-child {
+  margin-right: 0px;
+}
+#manageAgentsSearch {
+  border-bottom: #ccc solid 1px;
+  padding-bottom: 15px;
+}
+#manageAgentsSearch button {width: 100%;}
+#manageAgentsView table td.password {
+  width: 120px;
+}
+#manageAgentsView table td.in_training,
+#manageAgentsView table td.search_clients,
+#manageAgentsView table td.is_supervisor,
+#manageAgentsView table td.is_active {
+  width: 30px;
+}

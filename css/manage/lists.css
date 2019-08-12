@@ -1,0 +1,254 @@
+#manageListsView .filters {
+  margin: 0px;
+  padding: 0px;
+}
+#manageListsView .list {
+  border: #ccc solid 1px;
+  margin-top: 15px;
+}
+#manageListsView .list table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow-x: auto;
+  display: block;
+}
+#manageListsView .list table thead,
+#manageListsView .list table tbody {
+  display: block;
+  width: 100%;
+}
+#manageListsView .list table td,
+#manageListsView .list table th {
+  width: 125px;
+  min-width: 125px;
+  max-width: 125px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+#manageListsView .list table tbody {
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: 515px;
+}
+#manageListsView .list.right table tbody {
+  height: 456px;
+}
+#manageListsView .actions {
+  margin: 0px;
+}
+#manageListsView .filters th {
+  padding: 5px 15px;
+  border-right: #eee solid 1px;
+  background-color: #eee;
+  max-width: 100%;
+}
+#manageListsView .filters th:hover {
+  background-color: #eee;
+}
+#manageListsView .filters th:first-child {
+  border-left: 0px;
+}
+#manageListsView .actions button {
+  width: 25%;
+  margin: 0px;
+  float: left;
+  border-radius: 0px;
+  font-size: 0.8em;
+  padding-left: 0px;
+  padding-right: 0px;
+}
+#manageListsView .clients {
+  list-style-type: none;
+  margin: 0px;
+  padding: 0px;
+}
+#manageListsView .clients td {
+  padding: 5px 15px;
+  border: #eee solid 1px;
+  background-color: white;
+}
+#manageListsView .list.drag_drop tr:hover td {
+  background-color: #f9f9f9;
+  cursor: move;
+}
+#manageListsView .create_list button,
+#manageListsView .create_list input {
+  width: 100%;
+}
+#manageListsView .create_list .add input {
+    border-radius: 0px;
+}
+#manageListsView .create_list .cancel button {
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
+}
+#manageListsView .create_list input {
+    border-top-right-radius: 0px;
+    border-bottom-right-radius: 0px;
+}
+#manageListsView .list {
+  background-color: #eee;
+}
+#manageListsView .list {
+    opacity: 0.5;
+}
+#manageListsView .list.enabled {
+    opacity: 1;
+}
+#manageListsView .selected td {
+    font-weight: bold;
+    background-color: #eee !important;
+}
+#manageListsView tr.dragged {display: none;}
+#manageListsView .list .options {
+  width: 50px;
+  padding: 0px;
+  min-width: 40px;
+}
+#manageListsView .list .options .btn {
+  border-radius: 0px;
+  height: 29px;
+  line-height: 20px;
+}
+#manageListsView .list .stats {
+  padding: 5px 15px;
+  text-align: center;
+  background-color: white;
+  border-top: #ccc solid 1px;
+}
+#manageListsView .row.heading h3 {
+  margin-bottom: 0px;
+  margin-top: 4px;
+}
+#manageListsView a.assign {
+  width: 100%;
+  border-radius: 0px 0px 5px 5px;
+}
+#manageListsView .list table .meeting_date {
+  width: 190px;
+  min-width: 190px;
+  max-width: 190px;
+}
+#manageListsView .list table .status,
+#manageListsView .list table .type,
+#manageListsView .list table .car_model {
+  width: 200px;
+  min-width: 200px;
+  max-width: 200px;
+}
+#manageListsView .list .stats .more {
+  margin: 0px;
+  padding: 0px;
+  list-style-type: none;
+  text-align: left;
+  margin-top: 5px;
+  border-top: #ccc solid 1px;
+  padding: 10px 0px 5px 0px;
+  overflow: hidden;
+}
+#manageListsView .list .stats .more li {
+  width: 50%;
+  float: left;
+  padding: 0px 5px;
+}
+#manageListsView .list .stats .more li strong,
+#manageListsView .list .stats .more li .value {
+  float: left;
+  height: 1.5em;
+  width: 25%;
+  text-align: center;
+}
+#manageListsView .list .stats .more li strong {
+    width: 75%;
+}
+#manageListsView .list .stats .more li strong {
+  background-color: #ccc;
+  border-radius: 5px 0px 0px 5px;
+}
+#manageListsView .list .stats .more li .value {
+  background-color: #eee;
+  border-radius: 0px 5px 5px 0px;
+}
+#manageListsView .filters {text-align: right;}
+#manageListsView .filters .btn {
+  padding: 5px 10px;
+}
+
+
+#list_filters .modal-dialog {
+  width: 300px;
+}
+#list_filters .modal-footer {
+  text-align: center;
+}
+
+#list_filters .custom_filters {
+  list-style-type: none;
+  margin: 0px;
+  padding: 0px;
+}
+#list_filters .custom_filters li {
+  padding: 5px 15px;
+  border-radius: 5px;
+  border: #ccc solid 1px;
+  margin-bottom: 5px;
+}
+#list_filters .custom_filters li:last-child {
+  margin-bottom: 0px;
+}
+#list_filters .custom_filters li:hover {
+  background-color: #eee;
+  cursor: move;
+}
+#list_filters .custom_filters li .sort {
+  margin: -5px -15px;
+  border-top: 0px;
+  border-left: 0px;
+  border-bottom: 0px;
+  float: left;
+  border-radius: 3px 0px 0px 3px;
+  background-position: center center;
+  background-color: white;
+  background-repeat: no-repeat;
+  margin-right: 16px;
+}
+#list_filters .custom_filters li .sort:hover {
+  background-color: #ccc;
+}
+#list_filters .custom_filters li .sort-asc {
+  background-image: url('../../images/asc.png');
+}
+#list_filters .custom_filters li .sort-desc {
+  background-image: url('../../images/desc.png');
+}
+#list_filters .custom_filters li.ui-sortable-placeholder {
+  height: 32px !important;
+  background-color: #eee !important;
+  visibility: visible !important;
+}
+#list_filters .custom_filters li.ui-sortable-helper {
+  background-color: white;
+}
+#list_filters .custom_filters li.ui-sortable-helper li {
+  margin: 0px;
+  padding: 0px;
+  border: 0px;
+}
+#manageListsView fieldset.stats {
+  margin-top: 15px;
+  border: #ccc solid 1px;
+  padding: 15px;
+  border-radius: 5px;
+}
+#manageListsView fieldset.stats legend {
+  border: 0px;
+  margin-bottom: 0px;
+  font-size: 1.3em;
+  padding: 0px 15px;
+  display: inline-block;
+  width: auto;
+}
+#manageListsView .selection_total {
+  margin-top: 5px;
+  text-align: center;
+}

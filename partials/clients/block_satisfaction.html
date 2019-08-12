@@ -1,0 +1,24 @@
+<fieldset class="box satisfaction" ng-show="client.satisfactions && client.satisfactions.length > 0">
+    <legend class="client_nav_section" id="clientSatisfaction">{{t('client-satisfaction')}}</legend>
+    
+    <div class="row nopadding" ng-repeat="satisfaction in client.satisfactions">
+        <div class="col-sm-7">
+          <label>{{satisfaction.question}}</label>
+        </div>
+        <div class="col-sm-5 form-inline answers">
+          <label><input type="radio" ng-change="update()" ng-model="satisfaction.answer" value="1" ng-disabled="locked">1</label>
+          <label><input type="radio" ng-change="update()" ng-model="satisfaction.answer" value="2" ng-disabled="locked">2</label>
+          <label><input type="radio" ng-change="update()" ng-model="satisfaction.answer" value="3" ng-disabled="locked">3</label>
+          <label><input type="radio" ng-change="update()" ng-model="satisfaction.answer" value="4" ng-disabled="locked">4</label>
+          <label><input type="radio" ng-change="update()" ng-model="satisfaction.answer" value="5" ng-disabled="locked">5</label>
+          <label><input type="radio" ng-change="update()" ng-model="satisfaction.answer" value="6" ng-disabled="locked">6</label>
+          <label><input type="radio" ng-change="update()" ng-model="satisfaction.answer" value="7" ng-disabled="locked">7</label>
+          <label><input type="radio" ng-change="update()" ng-model="satisfaction.answer" value="8" ng-disabled="locked">8</label>
+          <label><input type="radio" ng-change="update()" ng-model="satisfaction.answer" value="9" ng-disabled="locked">9</label>
+          <label><input type="radio" ng-change="update()" ng-model="satisfaction.answer" value="10" ng-disabled="locked">10</label>
+        </div>
+        <div class="col-sm-12">
+          <input type="text" ng-change="update()" class="form-control input-sm" ng-disabled="locked" ng-model="satisfaction.comments" placeholder="{{t('enter-comments-here...')}}" />
+        </div>
+    </div>
+</fieldset>
